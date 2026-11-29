@@ -144,7 +144,7 @@ What remains outside the guard:
 | G14 | **Background sessions get the background service's environment, not the caller's** | Reference project, 2026-10-30: sessions ran with another task's credentials | Credentials and token go in a per-session settings file (`~/.wbank-mcp-dispatch/sessions/<ID>.json`, mode 600, unreadable by sessions); `claude` itself runs with no `AWS_*` or `GH_TOKEN`. |
 | G15 | **Sessions act as your GitHub user**, so GitHub doesn't notify you of their PRs | The token is yours | macOS notifications for blocked and stale sessions; bookmark the "ready to review" search (runbook §5). |
 | G16 | **Evaluation runs hit the public endpoint from your Mac's IP** | Design §8.1: 300 requests per 5 minutes per IP | The harness paces tool calls to stay under 200 per 5 minutes (MCP-121). In the first week the per-IP rules only count. |
-| G17 | **Evaluation runs cost Bedrock spend** (Sonnet 5.5 as the agent, Opus 5.5 as the judge; 41 cases × 3 runs) | Design §10.3 | Runs happen only in the tasks that say so (MCP-150, MCP-171) or when you ask in a PR comment. Never scheduled or in CI (A7 rejected). |
+| G17 | **Evaluation runs cost API spend** (Gemini 3.8 Flash as the agent on the Gemini API, Haiku 5.5 as the judge on the Claude API; 41 cases × 3 runs) and **need the two API keys** | Design §10.3 | You run them on your Mac (MCP-150, MCP-171 and fix-task re-runs); sessions can't read the keys or reach the APIs. Never scheduled or in CI (A7 rejected). |
 | G18 | **`documents1.worldbank.org` access could change** | Design §12, top risk | MCP-102 checks it first; any failure there is reported to you before the tool code depends on it. |
 | G19 | **Upstream content is untrusted** (World Bank document text, API fields) | Design §7 | Sessions treat it as data. Unit tests use recorded fixtures, never the network. |
 | G20 | **A stalled session looks taken forever** (crashed, or waiting on a question) | — | Stale check: no commit and no PR activity for `stale_hours` → notification. Blocked sessions also notify. The dispatcher never restarts a task from scratch. |
@@ -171,9 +171,9 @@ What remains outside the guard:
              │
  Wave 4   local (infra): 135 vocabulary snapshot (from 114, 130) ─► 140 rate limits + monitoring (from 115)
              │
- Wave 5   local: 150 evaluation run 1 (needs 121, 134, 140) ─► human: 151 review ─► fix tasks 16x (added by you)
+ Wave 5   human: 150 evaluation run 1 (needs 121, 134, 140) ─► human: 151 review ─► fix tasks 16x (added by you)
              │
- Wave 6   local: 170 hardening (infra) ─► 171 launch evaluation ─► human: 172 acceptance + sign-off ─► 180 least privilege
+ Wave 6   local: 170 hardening (infra) ─► human: 171 launch evaluation ─► 172 acceptance + sign-off ─► 180 least privilege
 ```
 
 ---
@@ -494,19 +494,27 @@ Design §10.3.
 `.github/workflows/ci.yml` (lint and unit tests only, path-gated on `evaluation/`).
 
 **Acceptance:**
-1. `npm run eval -- --dry-run` validates every case and prints the run plan without calling Bedrock or
-   the server.
-2. The agent under test is Claude Sonnet 5.5 on Bedrock (a pinned model ID), connected to
-   `https://worldbank-mcp.manzia.com/mcp` with the official MCP client SDK. It is given only the
-   server's tools and the case's turns: **no system prompt and no skill**.
-3. The judge is Claude Opus 5.5 on Bedrock (pinned). It scores each answer against the case's rubric
-   and reference answer and returns pass/fail per rubric part with reasons, in a fixed structure.
+1. `npm run eval -- --dry-run` validates every case and prints the run plan without reading a
+   secret or calling either model or the server.
+2. The agent under test is **Gemini 3.8 Flash** (`gemini-3.8-flash`, pinned) through the Gemini API,
+   connected to `https://worldbank-mcp.manzia.com/mcp` with the official MCP client SDK. It is given
+   only the server's tools and the case's turns: **no system instruction and no skill**, default model
+   settings. Its replies, thought signatures included, go back into the history unchanged. The API key
+   is read at run time from the Secrets Manager secret `wbank-documents-reports-mcp/gemini/access`
+   (`arn:aws:secretsmanager:us-east-1:365677123675:secret:wbank-documents-reports-mcp/gemini/access-WdKi1A`),
+   field `gemini-api-key`.
+3. The judge is **Claude Haiku 5.5** (`claude-haiku-5-5`, pinned) through the Claude API, with the key
+   from `wbank-documents-reports-mcp/claude/access`, field `claude-api-key` (the server's key, OPS-001).
+   Its effort is set explicitly (the default is `medium`). It scores each answer against the case's
+   rubric and reference answer and returns pass/fail per rubric part with reasons, in a fixed structure.
+   The harness, not the judge, decides the overall pass.
 4. Each case runs 3 times by default and passes when at least 2 of 3 pass. `--case <ID>` and
    `--runs <n>` limit a run.
 5. Tool calls are paced to at most 200 per 5 minutes (G16), with at most 2 cases in flight.
 6. A run writes `evaluation/results/<date>-<label>/` with one JSON file per case (turns, tool calls,
    answers, judge verdicts) and a `summary.md` (pass count, per-case table, failures by rubric part).
-7. Unit tests mock Bedrock and the MCP server; coverage ≥ 80% (D2). No real evaluation run in this task.
+7. Unit tests mock both model APIs, Secrets Manager and the MCP server; coverage ≥ 80% (D2). No real
+   evaluation run in this task (a session can't make one: design §10.3, "Where it runs").
 
 ### 5.5 Wave 3 — Tool code (design §5, §7, §14 step 3)
 
@@ -687,10 +695,13 @@ monthly AWS Budgets alert.
 
 | ID | Title | Runs | Depends on | Infra |
 |---|---|---|---|---|
-| MCP-150 | Evaluation run 1 and failure analysis | 💻 (after deploy) | 121, 134, 140 | no |
+| MCP-150 | Evaluation run 1 and failure analysis | 👤 (after deploy) | 121, 134, 140 | no |
 | MCP-151 | Review evaluation run 1 | 👤 | 150 | no |
 
-#### MCP-150 — Evaluation run 1 and failure analysis (💻, after deploy)
+#### MCP-150 — Evaluation run 1 and failure analysis (👤, after deploy)
+
+Yours, on your Mac (design §10.3, "Where it runs"; OPS-004): sessions can't read the model API keys.
+A session can help with the failure analysis from the committed results if you ask it to.
 
 **Owns:** `evaluation/results/<date>-run1/`; record.
 
@@ -715,7 +726,8 @@ monthly AWS Budgets alert.
 
 ### 5.8 Fix tasks (added after MCP-151)
 
-None yet. Each fix task follows §5 and ends in a re-run of the affected cases (`--case`), never the
+None yet. Each fix task follows §5 and ends in a re-run of the affected cases (`--case`), which you
+run on your Mac and attach to the PR (sessions can't run evaluations), never the
 full set, unless you ask.
 
 ### 5.9 Wave 6 — Harden, accept, launch (design §14 step 6)
@@ -723,7 +735,7 @@ full set, unless you ask.
 | ID | Title | Runs | Depends on | Infra |
 |---|---|---|---|---|
 | MCP-170 | Hardening | 💻 | 151 (and the fix tasks) | yes |
-| MCP-171 | Launch evaluation run | 💻 (after deploy) | 170 | no |
+| MCP-171 | Launch evaluation run | 👤 (after deploy) | 170 | no |
 | MCP-172 | Launch acceptance and sign-off | 👤 | 171 | no |
 | MCP-180 | Least-privilege deploy role | 👤 | 172 | no |
 
@@ -740,7 +752,9 @@ full set, unless you ask.
 3. The `diagnostic` tool is removed; `tools/list` returns the five tools.
 4. `README.md` has the one-page guide from design §4.1 and the "unofficial, not affiliated" notice.
 
-#### MCP-171 — Launch evaluation run (💻, after deploy)
+#### MCP-171 — Launch evaluation run (👤, after deploy)
+
+Yours, on your Mac, like MCP-150.
 
 **Owns:** `evaluation/results/<date>-launch/`; record.
 
@@ -838,7 +852,7 @@ self-test; then install the `launchd` agent. Steps are in the runbook §2.1.
 | `local_capacity` 2 | At most two sessions at once; the evaluation set and the tool modules interleave with the skeleton |
 | Verification waits for your approval | `after_deploy` tasks start only after the deploy for the head of `main` is green |
 | The Mac must be awake | No overnight progress unless the Mac stays awake (`caffeinate -i`) |
-| Evaluation runs cost Bedrock spend | Two full runs are planned (MCP-150, MCP-171); fix tasks re-run only affected cases |
+| Evaluation runs cost API spend and need you | Two full runs are planned (MCP-150, MCP-171), both yours on your Mac; fix tasks re-run only affected cases |
 | Merges drive everything | The plan moves as fast as you review, merge and approve |
 
 ---

@@ -435,11 +435,12 @@ A case passes only if **all** of the following hold:
 
 ### 10.3 Harness and launch gate
 
-- **Agent under test:** a fixed reference agent connects to `https://worldbank-mcp.manzia.com/mcp` and answers each case using **only what the server provides**: tools, descriptions and `retrieve_skill`, with nothing installed and no extra prompt, exactly as users have it. The default is Claude Sonnet 5.5 on Bedrock, pinned to a version.
-- **Judge:** a judge model (Claude Opus 5.5 on Bedrock) scores each answer against the rubric and the reference answer. **A person reviews every failure and at least 25% of passes** before sign-off.
+- **Agent under test:** a fixed reference agent connects to `https://worldbank-mcp.manzia.com/mcp` and answers each case using **only what the server provides**: tools, descriptions and `retrieve_skill`, with nothing installed and no extra prompt, exactly as users have it. The model is **Gemini 3.8 Flash** (`gemini-3.8-flash`) through the **Gemini API**, pinned, at its default settings. The harness reads the API key at run time from the Secrets Manager secret `wbank-documents-reports-mcp/gemini/access` (field `gemini-api-key`).
+- **Judge:** a judge model, **Claude Haiku 5.5** (`claude-haiku-5-5`) through the **Claude API**, scores each answer against the rubric and the reference answer. It uses the same key as the server's Haiku calls (§7): secret `wbank-documents-reports-mcp/claude/access`, field `claude-api-key`. **A person reviews every failure and at least 25% of passes** before sign-off.
+- *Changed 2026-11-29 (OPS-004):* the agent was Claude Sonnet 5.5 and the judge Claude Opus 5.5, both on Bedrock, which still refuses Claude 5.5 for this account (MCP-102 F1).
 - **Stability:** each case runs **3 times**, and passes if at least 2 of 3 runs pass.
 - **Launch gate:** **at least 37 of 41 cases (≥ 90%)** pass on the production stack. In addition, a manual acceptance test covers requirement 1: someone adds the URL as a custom connector in the **Claude, ChatGPT and Gemini web apps**, confirms the tools appear, and completes one query from each tier with citations.
-- **Where it runs:** on demand, before launch and before releases. It is not part of the production stack.
+- **Where it runs:** on demand, before launch and before releases, on the operator's Mac with the `wb-mcp` profile, which can read both secrets. It is not part of the production stack. Dispatcher sessions can't run it: their policy denies Secrets Manager and their sandbox can't reach either API. They can read and analyse the results files.
 
 ---
 
