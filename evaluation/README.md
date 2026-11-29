@@ -51,7 +51,7 @@ country count for none (plan §5, MCP-120, check 6).
 | Africa | Q1-01, Q2-01 (Uganda); Q2-03, Q3-10 (Tanzania); Q3-15 (Ethiopia) | 5 |
 | East Asia & Pacific | Q1-02, Q2-02 (Philippines); Q3-09 (Indonesia) | 3 |
 | Europe & Central Asia | Q4-01, 03, 04, 05, 06, 07 (Tajikistan, the P123456 project); Q4-11 (Central Asia) | 7 |
-| Latin America & Caribbean | Q1-05, Q2-05 (Nicaragua); Q3-04 (Peru, Ecuador); Q4-10 (Ecuador, Colombia, Peru) | 4 |
+| Latin America & Caribbean | Q1-05, Q2-05 (Nicaragua); Q3-04 (Peru, Ecuador); Q4-10 (Ecuador, Colombia) | 4 |
 | Middle East & North Africa | Q3-01, 02, 03, 07, 08, 11, 12, 13, 14 (Jordan, the Pxxxxxx project); Q1-04 (Morocco, Tunisia) | 10 |
 | South Asia | Q3-06 (Bangladesh, Nepal); Q4-02 (India, Bangladesh); Q4-09 (Bangladesh) | 3 |
 | None | Q1-03, Q1-06, Q1-07, Q1-08, Q1-09, Q2-04; Q3-05, Q3-16, Q4-08 (multi-region comparator sets) | 9 |
@@ -80,13 +80,13 @@ ICR, and P169165 has the full lifecycle.
 | P095570 Peru rural transport; P504400 Ecuador Guayas rural roads | Q3-04 | Andean rural roads precedents (an ICR and a PAD). |
 | P179039 Karnataka rural water (PforR); P169342 Bangladesh rural WASH | Q4-02 | Active South Asian rural water operations. |
 | P131263 Bangladesh RERED II; P149239 Nepal mini-grids | Q3-06 | Electricity access projects with an economic analysis at appraisal and a later ICR or restructuring paper. |
-| P144489 Quito Metro; P117947 Colombia urban transit; P145610 Lima Metro Line 2 | Q4-10 | Recently closed Latin American urban transport projects with ICRs. |
+| P165300 Bogota Metro Line 1 (Series 1); P144489 Quito Metro; P117947 Colombia urban transit | Q4-10 | Recently closed Latin American urban transport projects with ICRs (2021-2026); Lima Metro Line 2 and newer ICRs are listed as acceptable alternatives. |
 | P152394 Kenya THS-UC; P152736 Tanzania PHC for Results; P181564 Sri Lanka PHC; P171648 Bangladesh Cox's Bazar health; P154784, P164336, P127254, P160408 (Kenya, Ethiopia, Zambia, Maharashtra resilience ICRs) | Q3-05, Q3-16, Q4-08 | Comparator sets for the unnamed "similar" and "comparable" queries. The rubrics accept other qualifying projects if the answer is grounded. |
 | Search results and documents not tied to one project: Uganda ETRI report 207830 and related EdTech reports; the newest Philippines procurement plans; Morocco TaRL and preschool reports; WPS9284; Al-Samarrai working papers; WPS9288, WPS8665, WPS4836; Jordan CPF FY24, SCD Update 2023 and CCDR 2022; Central Asia tariff and energy reports | Q1-01 to Q1-04, Q1-06 to Q1-09; Q2-01, Q2-04; Q3-03; Q4-11 | Search and document-reading cases with real report numbers and authors. |
 
 A check script (not committed) compared every `kind: document` source with its WDS record (exists,
 document date, report number, type, project ID) and every project ID with the Projects API on
-2026-11-23: 123 documents and 34 projects, no differences.
+2026-11-29 (after the review fixes): 126 documents, all matching, and 36 project IDs, of which 35 are in the Projects API; P181910 (a Philippine trust-funded project) has WDS records but no Projects API record. The searches behind the "latest", "recent" and comparator cases were re-run the same day; newer qualifying documents are listed in the `note` of each case's search source.
 
 ## Observations from building the set
 
@@ -115,4 +115,6 @@ Behaviours of the APIs and files that the cases depend on (as of 2026-11-23):
 - Datasheets of some PADs and program documents list officials' names, phone numbers and e-mail
   addresses (Karnataka, Indonesia); the cases' notes tell answers not to reproduce them.
 - One file filed under P160083 (34106353) contains an Ethiopia project's procurement plan.
-- Records can be stale: P099628 is "Active" with a 2018 closing date.
+- Records can be stale: P099628 is "Active" with a 2018 closing date, and P165300 (Bogota Metro Line 1) is "Active" although its ICR says it closed in December 2025.
+- `qterm` does not search full text: `qterm=tablet` returns no Philippine procurement plans, although the TEACEP plans list a tablets package. Table contents are found only by reading the documents.
+- Documents contradict themselves: the Indonesia DPL gives RI5 as 5% in its matrix and 20 percent in the narrative; the Tajikistan ISR seq. 13 gives six remaining hydropower mini-grids in its narrative and nine in its indicator comments.
