@@ -50,11 +50,11 @@ tasks:
   - { id: MCP-140, title: Rate limits and monitoring,                           runs: local, depends: [MCP-115, MCP-135], infra: true }
 
   # Wave 5: evaluate and iterate (design §14 step 5); fix tasks MCP-16x are added here by Roy after MCP-151
-  - { id: MCP-150, title: Evaluation run 1 and failure analysis,                runs: local, depends: [MCP-121, MCP-134, MCP-140], after_deploy: true }
+  - { id: MCP-150, title: Evaluation run 1 and failure analysis,                runs: human, depends: [MCP-121, MCP-134, MCP-140], after_deploy: true }
   - { id: MCP-151, title: Review evaluation run 1,                              runs: human, depends: [MCP-150] }
 
   # Wave 6: harden, accept, launch (design §14 step 6)
   - { id: MCP-170, title: Hardening,                                            runs: local, depends: [MCP-151], infra: true }
-  - { id: MCP-171, title: Launch evaluation run,                                runs: local, depends: [MCP-170], after_deploy: true }
+  - { id: MCP-171, title: Launch evaluation run,                                runs: human, depends: [MCP-170], after_deploy: true }
   - { id: MCP-172, title: Launch acceptance and sign-off,                       runs: human, depends: [MCP-171] }
   - { id: MCP-180, title: Least-privilege deploy role,                          runs: human, depends: [MCP-172] }

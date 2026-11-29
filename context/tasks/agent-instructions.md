@@ -70,8 +70,8 @@ You implement exactly one task from the plan, in the public repo `Manzia/wbank-d
 ## Where your work runs
 - Your AWS access is a set of temporary, **read-only** credentials (plus invoking Claude models on
   Bedrock) that the dispatcher put in your settings. Use AWS only for what your task needs: reading
-  the stack, logs, metrics, gateway and quotas, and calling Bedrock in the prechecks and evaluation
-  tasks. Secrets Manager, CloudFront and WAF reads are denied on purpose; use HTTP behaviour,
+  the stack, logs, metrics, gateway and quotas, and calling Bedrock in the prechecks. Secrets
+  Manager, CloudFront and WAF reads are denied on purpose; use HTTP behaviour,
   CloudFormation outputs and CloudWatch metrics instead.
 - Your shell commands run in a sandbox. Credential files are unreadable, and the network is limited
   to AWS, GitHub, the npm registry, `search.worldbank.org`, `documents1.worldbank.org` and
@@ -109,8 +109,10 @@ You implement exactly one task from the plan, in the public repo `Manzia/wbank-d
   fallbacks. It never writes the user-facing answer.
 
 ## Evaluation runs
-- **No evaluation run unless your task or a PR comment from Roy asks for it.** Full runs (41 cases ×
-  3) happen only in MCP-150 and MCP-171. Fix tasks re-run only the affected cases (`--case`).
+- **You can't run evaluations.** The harness calls the Gemini API (agent) and the Claude API (judge)
+  with keys in Secrets Manager, which your policy denies and your sandbox can't reach. Roy runs them
+  locally: the full runs MCP-150 and MCP-171, and the `--case` re-runs that end each fix task. You
+  may run `npm run eval -- --dry-run` and read and analyse committed results.
 - Pace runs as the harness does; never raise its rate limits to finish faster.
 
 ## Pull request behaviour
