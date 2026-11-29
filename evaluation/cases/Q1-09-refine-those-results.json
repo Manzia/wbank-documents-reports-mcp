@@ -28,7 +28,7 @@
     { "kind": "document", "turn": 2, "document_id": "33340768", "report_number": "162391", "document_type": "Report", "document_date": "2022-03-30", "title": "Remote Learning During the Global School Lockdown : Multi-Country Lessons (Vol. 2 of 2)", "role": "In results 11-20", "required": false }
   ],
   "reference_answer": {
-    "review": "pending",
+    "review": "done",
     "as_of": "2026-11-22",
     "turns": [
       {

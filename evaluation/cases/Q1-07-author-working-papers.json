@@ -27,7 +27,7 @@
     { "kind": "document", "document_id": "30931290", "report_number": "135590", "document_type": "Working Paper", "document_date": "2019-01-01", "title": "Gender Equity and Fee-Free Basic Education in Tanzania", "role": "Fee-free basic education policy", "required": false }
   ],
   "reference_answer": {
-    "review": "pending",
+    "review": "done",
     "as_of": "2026-11-22",
     "turns": [
       {

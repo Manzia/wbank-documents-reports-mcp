@@ -18,7 +18,7 @@
     { "kind": "project", "project_id": "P180770", "role": "Bolivia Road Sector Climate Resilience Program SOP-1; an acceptable further comparator", "required": false }
   ],
   "reference_answer": {
-    "review": "pending",
+    "review": "done",
     "as_of": "2026-11-23",
     "turns": [
       {

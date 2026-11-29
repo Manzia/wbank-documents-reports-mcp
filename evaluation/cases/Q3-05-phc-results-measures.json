@@ -20,7 +20,7 @@
     { "kind": "document", "project_id": "P152394", "document_id": "34327185", "report_number": "ICR6313", "document_type": "Implementation Completion and Results Report", "document_date": "2024-05-29", "role": "Kenya THS-UC ICR (achieved values)", "required": false }
   ],
   "reference_answer": {
-    "review": "pending",
+    "review": "done",
     "as_of": "2026-11-23",
     "turns": [
       {

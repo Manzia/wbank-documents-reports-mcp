@@ -17,7 +17,7 @@
     { "kind": "document", "project_id": "P176619", "document_id": "34071081", "report_number": "PAD5170", "document_type": "Project Appraisal Document", "document_date": "2023-05-24", "pages": "6-7, 21, 24", "role": "Original PDO, components, PBCs and closing date for comparison" }
   ],
   "reference_answer": {
-    "review": "pending",
+    "review": "done",
     "as_of": "2026-11-23",
     "turns": [
       {

@@ -17,7 +17,7 @@
     { "kind": "document", "project_id": "P163732", "document_id": "33943976", "report_number": "PAD4856", "document_type": "Program Document", "document_date": "2022-11-18", "pages": "35-37, 102-104", "role": "Additional financing program document (P177128): revised DLIs 1-8 and new DLIs 9 and 10 with their verification protocols", "note": "The July 2025 restructuring paper (RES00976, 40034835, p. 7) confirms the ten DLIs." }
   ],
   "reference_answer": {
-    "review": "pending",
+    "review": "done",
     "as_of": "2026-11-22",
     "turns": [
       {

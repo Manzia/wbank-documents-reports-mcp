@@ -19,7 +19,7 @@
     { "kind": "document", "project_id": "P174677", "document_id": "33920124", "report_number": "STEP71173", "document_type": "Procurement Plan", "document_date": "2022-10-18", "pages": "3-4", "role": "Later version" }
   ],
   "reference_answer": {
-    "review": "pending",
+    "review": "done",
     "as_of": "2026-11-23",
     "turns": [
       {

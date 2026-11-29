@@ -17,7 +17,7 @@
     { "kind": "document", "project_id": "P170132", "document_id": "40078322", "report_number": "ISR06374", "document_type": "Implementation Status and Results Report", "document_date": "2025-12-22", "pages": "4-5", "role": "Previous ISR, same indicators in a readable row layout", "required": false }
   ],
   "reference_answer": {
-    "review": "pending",
+    "review": "done",
     "as_of": "2026-11-23",
     "turns": [
       {

@@ -17,7 +17,7 @@
     { "kind": "document", "project_id": "P176619", "document_id": "34118460", "document_type": "Loan Agreement", "document_date": "2023-07-16", "pages": "4, 6-10, 16-18", "role": "Signed Loan Agreement for Loan 9560-JO and TF0C1892" }
   ],
   "reference_answer": {
-    "review": "pending",
+    "review": "done",
     "as_of": "2026-11-23",
     "turns": [
       {

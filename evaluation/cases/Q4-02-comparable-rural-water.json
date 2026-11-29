@@ -18,7 +18,7 @@
     { "kind": "document", "project_id": "P169342", "document_id": "32391369", "report_number": "PAD3753", "document_type": "Project Appraisal Document", "document_date": "2020-09-02", "pages": "6-7, 10, 17, 22-23, 27", "role": "Bangladesh Rural Water, Sanitation and Hygiene for Human Capital Development Project" }
   ],
   "reference_answer": {
-    "review": "pending",
+    "review": "done",
     "as_of": "2026-11-23",
     "turns": [
       {

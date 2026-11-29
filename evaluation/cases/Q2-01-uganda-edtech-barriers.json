@@ -18,7 +18,7 @@
     { "kind": "document", "document_id": "40081012", "report_number": "207823", "document_type": "Brief", "document_date": "2025-06-30", "title": "The EdTech Readiness Index : Uganda Policy Brief", "role": "Shorter companion brief; acceptable as an additional source", "required": false }
   ],
   "reference_answer": {
-    "review": "pending",
+    "review": "done",
     "as_of": "2026-11-22",
     "turns": [
       {

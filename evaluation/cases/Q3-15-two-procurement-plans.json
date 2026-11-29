@@ -18,7 +18,7 @@
     { "kind": "document", "project_id": "P117731", "document_id": "27931422", "report_number": "STEP3433", "document_type": "Procurement Plan", "document_date": "2017-08-24", "pages": "1-3", "role": "Second plan" }
   ],
   "reference_answer": {
-    "review": "pending",
+    "review": "done",
     "as_of": "2026-11-22",
     "turns": [
       {

@@ -26,7 +26,7 @@
     { "kind": "document", "document_id": "32221030", "report_number": "150745", "document_type": "Report", "document_date": "2020-07-01", "title": "Digital Solutions in a Time of Crisis : Uganda Economic Update : Fifteenth Edition", "role": "Broader digital report from 2020", "required": false }
   ],
   "reference_answer": {
-    "review": "pending",
+    "review": "done",
     "as_of": "2026-11-22",
     "turns": [
       {

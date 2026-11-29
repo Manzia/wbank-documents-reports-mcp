@@ -17,7 +17,7 @@
     { "kind": "document", "project_id": "P145610", "document_id": "32929823", "report_number": "ICR5306", "document_type": "Implementation Completion and Results Report", "document_date": "2021-02-01", "pages": "8, 34-35", "role": "Peru Lima Metro Line 2 (closed 2020); acceptable alternative", "required": false }
   ],
   "reference_answer": {
-    "review": "pending",
+    "review": "done",
     "as_of": "2026-11-23",
     "turns": [
       {

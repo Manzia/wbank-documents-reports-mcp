@@ -18,7 +18,7 @@
     { "kind": "document", "project_id": "P170132", "document_id": "40027707", "report_number": "PPIAF000212", "document_type": "Project Paper", "document_date": "2025-06-25", "pages": "13, 19-20", "role": "Second additional financing paper: current PDO, financing, closing extension, agencies", "required": false }
   ],
   "reference_answer": {
-    "review": "pending",
+    "review": "done",
     "as_of": "2026-11-23",
     "turns": [
       {

@@ -16,7 +16,7 @@
     { "kind": "document", "project_id": "P508323", "document_id": "40013157", "report_number": "PD000168", "document_type": "Program Document", "document_date": "2025-05-07", "pages": "5-7, 9, 18-26, 32-33", "role": "Program document: summary, prior actions and policy and results matrix" }
   ],
   "reference_answer": {
-    "review": "pending",
+    "review": "done",
     "as_of": "2026-11-23",
     "turns": [
       {

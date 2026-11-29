@@ -19,7 +19,7 @@
     { "kind": "document", "project_id": "P181910", "document_id": "40128631", "document_type": "Procurement Plan", "document_date": "2026-09-22", "role": "Early childhood education project plan: one procurement-specialist consultancy, no tablets or digital content", "required": false }
   ],
   "reference_answer": {
-    "review": "pending",
+    "review": "done",
     "as_of": "2026-11-23",
     "turns": [
       {

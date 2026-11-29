@@ -17,7 +17,7 @@
     { "kind": "document", "project_id": "P170132", "document_id": "40137640", "document_type": "Procurement Plan", "document_date": "2026-11-05", "pages": "1-3", "role": "Latest plan (Pamir Energy Company; STEP revision 2026-11-05)", "note": "No form-feed breaks; pages are the printed 'Page 1' to 'Page 3' footers: the textual plan is on p. 1, works and the first goods package on p. 2, the Sharifobod goods package, non-consulting and consulting services on p. 3. The STEP export lists only actual amounts (mostly 0.00) and dates in a single run per row." }
   ],
   "reference_answer": {
-    "review": "pending",
+    "review": "done",
     "as_of": "2026-11-23",
     "turns": [
       {
