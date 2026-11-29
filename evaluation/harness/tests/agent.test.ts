@@ -125,10 +125,17 @@ describe('runConversation', () => {
         expect(server.calls).toHaveLength(AGENT_MAX_STEPS);
     });
 
-    it('passes Bedrock errors on to the caller', async () => {
-        bedrockMock.on(ConverseCommand).rejects(new Error('ThrottlingException'));
-        await expect(runConversation(makeCase(), { bedrock, server: fakeServer() }, [])).rejects.toThrow(
+    it('passes Bedrock errors on to the caller, keeping the tool calls made before them', async () => {
+        bedrockMock
+            .on(ConverseCommand)
+            .resolvesOnce(toolReply([{ id: 't', name: 'wb___search_documents', input: { query: 'a' } }]))
+            .rejects(new Error('ThrottlingException'));
+        const turns: TurnRecord[] = [];
+        await expect(runConversation(makeCase(), { bedrock, server: fakeServer() }, turns)).rejects.toThrow(
             'ThrottlingException',
         );
+        expect(turns).toHaveLength(1);
+        expect(turns[0]).toMatchObject({ steps: 2, stopReason: 'tool_use', answer: '' });
+        expect(turns[0].toolCalls.map((c) => c.input)).toEqual([{ query: 'a' }]);
     });
 });

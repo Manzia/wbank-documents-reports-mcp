@@ -170,7 +170,9 @@ describe('main run', () => {
         const result = JSON.parse(
             readFileSync(join(dir, 'results', '2026-11-29-run', 'Q1-03.json'), 'utf8'),
         ) as CaseResult;
-        expect(result.runs[0]).toMatchObject({ pass: false, error: 'Error: model unavailable', turns: [] });
+        expect(result.runs[0]).toMatchObject({ pass: false, error: 'Error: model unavailable' });
+        expect(result.runs[0].turns).toMatchObject([{ turn: 1, steps: 1, answer: '', toolCalls: [] }]);
+        expect(result.runs[0].verdict).toBeUndefined();
         expect(out).toContain('Q1-03 run 1/1: error (Error: model unavailable)');
     });
 

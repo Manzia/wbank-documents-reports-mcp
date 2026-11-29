@@ -38,7 +38,7 @@ export interface AgentDeps {
 
 // Design §10.3: the agent gets the case's turns and the server's tools, and nothing else: no system prompt, no
 // skill, default model settings. Its replies go back into the history unchanged, thinking blocks included. Each
-// finished turn is pushed to `turns` as it completes, so a failure keeps what came before it.
+// turn is pushed to `turns` when it starts and filled in as it goes, so a failure keeps everything up to it.
 export const runConversation = async (c: Case, deps: AgentDeps, turns: TurnRecord[]): Promise<void> => {
     const now = deps.now ?? Date.now;
     const tools = toBedrockTools(deps.server.tools);
@@ -53,6 +53,7 @@ export const runConversation = async (c: Case, deps: AgentDeps, turns: TurnRecor
             toolCalls: [],
             usage: { inputTokens: 0, outputTokens: 0 },
         };
+        turns.push(record);
         messages.push({ role: 'user', content: [{ text: user }] });
         for (;;) {
             if (record.steps === AGENT_MAX_STEPS) {
@@ -107,11 +108,9 @@ export const runConversation = async (c: Case, deps: AgentDeps, turns: TurnRecor
             }
             record.answer = answerText(message.content);
             if (response.stopReason !== 'end_turn') {
-                turns.push(record);
                 throw new ConversationError(`turn ${record.turn}: stopped with ${record.stopReason || 'no reason'}`);
             }
             break;
         }
-        turns.push(record);
     }
 };
