@@ -5,7 +5,14 @@ export default {
     transform: {
         '^.+\\.ts$': [
             'ts-jest',
-            { isolatedModules: true, tsconfig: { module: 'commonjs', moduleResolution: 'node10', esModuleInterop: true } },
+            {
+                tsconfig: {
+                    isolatedModules: true,
+                    module: 'commonjs',
+                    moduleResolution: 'node10',
+                    esModuleInterop: true,
+                },
+            },
         ],
     },
     clearMocks: true,

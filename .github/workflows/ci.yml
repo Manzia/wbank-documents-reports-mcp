@@ -26,6 +26,7 @@ jobs:
       mcp-server: ${{ steps.diff.outputs.mcp-server }}
       ci-config: ${{ steps.diff.outputs.ci-config }}
       dispatch: ${{ steps.diff.outputs.dispatch }}
+      evaluation: ${{ steps.diff.outputs.evaluation }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -73,6 +74,13 @@ jobs:
             echo "dispatch=false" >> "$GITHUB_OUTPUT"
           fi
 
+          # The evaluation set and harness (evaluation/).
+          if echo "${CHANGED}" | grep -qE '^(evaluation/|\.github/workflows/ci\.yml$)'; then
+            echo "evaluation=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "evaluation=false" >> "$GITHUB_OUTPUT"
+          fi
+
           # Re-run the pipeline when CI itself or its helper scripts change.
           if echo "${CHANGED}" | grep -qE '^(\.github/|scripts/)'; then
             echo "ci-config=true" >> "$GITHUB_OUTPUT"
@@ -114,13 +122,47 @@ jobs:
       - run: npm ci
       - run: npm test
 
+  # Evaluation set and harness (design §10.3): lint and unit tests only. Evaluation runs call Bedrock and
+  # the public endpoint, and never run in CI (design §13, A7).
+  evaluation:
+    name: Evaluation
+    needs: detect-changes
+    if: needs.detect-changes.outputs.evaluation == 'true'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: evaluation
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.x'
+          cache: 'npm'
+          cache-dependency-path: evaluation/package-lock.json
+
+      - run: npm ci --no-audit --no-fund
+      - run: npm run lint
+      - run: npm run compile
+      - name: Evaluation set checks
+        run: npm run test:cases
+
+      - name: Unit tests + coverage gate (80%)
+        run: |
+          set -euo pipefail
+          npm run test:coverage
+          COVERAGE=$(jq -r '.total.lines.pct' coverage/coverage-summary.json)
+          echo "Line coverage: ${COVERAGE}%"
+          awk -v cov="${COVERAGE}" -v thr=80 \
+            'BEGIN { if (cov+0 < thr+0) { printf("::error::Line coverage %s%% is below %s%% threshold\n", cov, thr); exit 1 } }'
+
   # The ONE check `main`'s branch protection requires. It always reports,
   # so a path-gated skip (docs-only change) still yields a green check;
   # requiring the nested `MCP server (SAM) / *` checks instead would block
   # such PRs forever, because a skipped reusable workflow never reports them.
   ci-result:
     name: CI result
-    needs: [detect-changes, mcp-server, dispatch]
+    needs: [detect-changes, mcp-server, dispatch, evaluation]
     if: always()
     runs-on: ubuntu-latest
     steps:

@@ -62,7 +62,7 @@ export const runConversation = async (c: Case, deps: AgentDeps, turns: TurnRecor
             const response = await deps.bedrock.send(
                 new ConverseCommand({
                     modelId: AGENT_MODEL_ID,
-                    messages,
+                    messages: [...messages],
                     toolConfig: { tools },
                     inferenceConfig: { maxTokens: AGENT_MAX_TOKENS },
                 }),

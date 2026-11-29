@@ -132,7 +132,7 @@ export const judgeRun = async (c: Case, turns: TurnRecord[], bedrock: BedrockRun
             new ConverseCommand({
                 modelId: JUDGE_MODEL_ID,
                 system: [{ text: JUDGE_SYSTEM }],
-                messages,
+                messages: [...messages],
                 toolConfig: { tools: [verdictTool], toolChoice: { auto: {} } },
                 inferenceConfig: { maxTokens: JUDGE_MAX_TOKENS },
             }),
