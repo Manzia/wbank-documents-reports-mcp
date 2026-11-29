@@ -1,0 +1,40 @@
+{
+  "name": "wbank-mcp-evaluation",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Evaluation harness for the World Bank Documents & Reports MCP server (design §10.3); runs on demand, never in CI",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "eval": "NODE_USE_ENV_PROXY=1 node harness/src/cli.ts",
+    "unit": "jest --config harness/jest.config.mjs",
+    "lint": "eslint --config harness/eslint.config.mjs 'harness/**/*.ts' --quiet --fix",
+    "compile": "tsc -p harness",
+    "test": "npm run compile && npm run unit",
+    "test:coverage": "jest --config harness/jest.config.mjs --coverage --coverageReporters=json-summary --coverageReporters=text --coverageReporters=lcov",
+    "test:cases": "node --test cases/cases.test.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.13.0",
+    "@aws-sdk/client-secrets-manager": "3.1174.0",
+    "@google/genai": "3.6.1",
+    "@modelcontextprotocol/client": "2.4.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@jest/globals": "30.5.2",
+    "@types/node": "24.19.2",
+    "aws-sdk-client-mock": "4.1.0",
+    "eslint": "10.15.0",
+    "eslint-config-prettier": "10.1.8",
+    "eslint-plugin-prettier": "5.5.7",
+    "jest": "30.5.2",
+    "prettier": "3.10.1",
+    "ts-jest": "29.4.15",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.74.0"
+  }
+}
