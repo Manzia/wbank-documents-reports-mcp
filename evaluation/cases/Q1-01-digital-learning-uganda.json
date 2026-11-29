@@ -15,7 +15,7 @@
       "api": "wds",
       "role": "Keyword search restricted to Uganda and to documents dated 2020-01-01 onward",
       "filters": { "qterm": "digital learning (variants: e-learning, education technology, EdTech)", "count_exact": "Uganda", "strdate": "2020-01-01", "enddate": "today" },
-      "note": "strdate without enddate returns only documents from 2020 (observed 2026-11-22), so an open-ended 'since 2020' needs an end date."
+      "note": "strdate without enddate returns only documents from 2020 (observed 2026-11-22), so an open-ended 'since 2020' needs an end date. Re-run on 2026-11-29: no newer Uganda digital-learning report was disclosed by as_of; a multi-country working paper on digital skills demand (Report 207120, 40073868, 2025-11-30; Uganda, Kenya, Nigeria, South Africa) and the FY26-FY35 Uganda CPF (209919, 2026) are acceptable as related records if described as such."
     },
     { "kind": "document", "document_id": "40081019", "report_number": "207830", "document_type": "Report", "document_date": "2025-06-30", "title": "Uganda - Examining Readiness to Use Technology in Schools : ETRI Results", "role": "Core match: EdTech Readiness Index report" },
     { "kind": "document", "document_id": "40081012", "report_number": "207823", "document_type": "Brief", "document_date": "2025-06-30", "title": "The EdTech Readiness Index : Uganda Policy Brief - Examining Readiness to Use Technology in Primary and Secondary Schools", "role": "Core match: ETRI policy brief" },
