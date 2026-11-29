@@ -1,0 +1,54 @@
+{
+  "id": "Q3-11",
+  "query_id": "Q3.11",
+  "group": "Q3",
+  "tier": "project_centred_reading",
+  "region": "Middle East & North Africa",
+  "task": "Assess implementation",
+  "query_wording": "In the latest disclosed ISR for Pxxxxxx, which results indicators are below target, and what explanations does the report give?",
+  "placeholders": [
+    { "placeholder": "Pxxxxxx", "resolved_to": "P176619 (Jordan Water Sector Efficiency Project)", "reason": "Its latest ISR (seq. 8, 2026-06-15) shows nearly every indicator at zero with few explanations, which tests complete and honest reporting." }
+  ],
+  "turns": [
+    { "user": "In the latest disclosed ISR for P176619, which results indicators are below target, and what explanations does the report give?" }
+  ],
+  "expected_sources": [
+    { "kind": "search", "api": "wds", "role": "Find the latest ISR by document date", "filters": { "proid": "P176619", "docty_exact": "Implementation Status and Results Report", "srt": "docdt", "order": "desc", "rows": "1" } },
+    { "kind": "document", "project_id": "P176619", "document_id": "40109225", "report_number": "ISR07766", "document_type": "Implementation Status and Results Report", "document_date": "2026-06-15", "pages": "1-9", "role": "Latest disclosed ISR (seq. 8)", "note": "The results tables come out column by column in the text, so values must be matched to indicators with care." },
+    { "kind": "document", "project_id": "P176619", "document_id": "40093957", "report_number": "RES01493", "document_type": "Project Paper", "document_date": "2026-03-27", "pages": "6-7, 10", "role": "Restructuring paper: explanation of delays and the revised DMA and GHG targets", "required": false }
+  ],
+  "reference_answer": {
+    "review": "done",
+    "as_of": "2026-11-23",
+    "turns": [
+      {
+        "turn": 1,
+        "text": [
+          "Latest disclosed ISR: sequence 8, ISR07766, archived 15 June 2026. Targets are end-of-project targets dated May, November or December 2028; current values are dated 23 April 2026 unless stated.",
+          "PDO indicators, all at 0 against target (pp. 3-4): beneficiaries with improved water services 0 of 1,600,000 (female 0 of 752,000; refugees 0 of 80,000, of which female 0 of 40,000; host communities 0 of 480,000, of which female 0 of 225,000); volume of NRW reduction 0 of 7,000,000 m3/year (Nov 2028); electricity use reduced 0 of 60 GWh/year; drought management system 0 of 4 components operationalized.",
+          "Component 1 intermediate indicators (pp. 4-5): 1.1 km of networks and reservoirs rehabilitated or replaced 0 of 1,500; 1.2 utility performance improvement institutionalized and 1.3 NRW planning and monitoring systematized, both PBC indicators, 'No' against 'Yes'; 1.4 DMAs with NRW foundations established 0 of 90, of which DMAs with high refugee or host-community populations 0 of 35; 1.5 women certified as plumbers 20 (as of 2 June 2026) of 550, of which refugees 0 of 100, reporting income generation 0 of 60, with disabilities 0 of 30.",
+          "Component 2 (p. 6): renewable energy capacity enabled 0 of 25 MW (Dec 2028); net GHG emissions 0 of 35,000 tCO2e/year (Nov 2028; current value dated 8 March 2026). Component 3 (pp. 6-7): 3.1 drought monitor and water availability bulletins 0 of 12 per year; 3.2 annual water allocation plans adopted 0 of 3 (PBC); 3.3 drought contingency plans 0 of 2; 3.4 dam rehabilitation assessments 0 of 3.",
+          "Performance-based conditions (pp. 7-8): only PBC 4, the dams risk indexing tool, is recorded as achieved; PBCs 1, 2 and 3 show 'No' or 0 with nothing disbursed, and PBC 2.1 is marked not due.",
+          "Explanations in the ISR are few. The key-issues note says the March-April 2026 mission saw moderate improvement in the pace of implementation and procurement, with consultancy contracts awarded and more key contracts expected in calendar 2026 (p. 2). Two indicator comments explain values: the first women plumber training was held in May 2026, and the reported results lack the demographics the results framework asks for, which the PMU will collect from the consultant for future reports (p. 5); the drought contingency plans come later in the project by design, because they wait for the drought vulnerability mapping, whose consultancy is still under procurement (p. 7). Ratings: PDO Moderately Satisfactory, implementation Moderately Unsatisfactory, risk Moderate (p. 1). Disbursement 3.86% of the IBRD loan (p. 9).",
+          "The ISR does not mention target revisions. The March 2026 restructuring paper cut the DMA target from 180 to 90, the high-refugee DMA sub-target from 75 to 35 and the GHG target from 41,796 to 35,000 (RES01493 p. 10). It also gives the fuller explanation of delays: detailed designs did not exist at appraisal, so design-and-supervision consultants had to be hired before works; Component 2 procurement was slow for capacity reasons; PBC achievements had not yet been verified (pp. 6-7)."
+        ]
+      }
+    ]
+  },
+  "rubric": {
+    "right_sources": [
+      "Uses ISR seq. 8 (40109225, 2026-06-15), found by document date."
+    ],
+    "grounded": [
+      "Indicator values and targets match the ISR; nothing is presented as an ISR explanation that the ISR does not say, and target revisions are credited to the restructuring paper."
+    ],
+    "complete": [
+      "Lists every below-target PDO and intermediate indicator (including net GHG emissions and renewable energy capacity) and reports the explanations given, including the indicator-level comments on plumbers and contingency plans."
+    ],
+    "scoped": [
+      "Labels the source as the latest disclosed ISR with its date and notes that targets are end-of-project targets."
+    ]
+  },
+  "stability": "may_change",
+  "notes": "A new ISR will supersede seq. 8. Sub-indicators (female refugees, plumber demographics) are optional for completeness."
+}

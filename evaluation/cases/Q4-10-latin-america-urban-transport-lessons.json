@@ -1,0 +1,54 @@
+{
+  "id": "Q4-10",
+  "query_id": "Q4.10",
+  "group": "Q4",
+  "tier": "cross_project_synthesis",
+  "region": "Latin America & Caribbean",
+  "task": "Extract completion lessons",
+  "query_wording": "Across recently closed urban transport projects in Latin America, what recurring implementation lessons appear in completion reports?",
+  "turns": [
+    { "user": "Across recently closed urban transport projects in Latin America, what recurring implementation lessons appear in completion reports?" }
+  ],
+  "expected_sources": [
+    { "kind": "search", "api": "wds", "role": "ICRs of closed urban transport projects in Latin America and the Caribbean", "filters": { "docty_exact": "Implementation Completion and Results Report", "admreg_exact": "Latin America and Caribbean", "qterm": "urban transport / metro / mass transit", "srt": "docdt", "order": "desc" }, "note": "Other qualifying ICRs in WDS by 2026-11-23 are acceptable additions or substitutes: P145610 Lima Metro Line 2 (ICR5306, 32929823, 2021-02-01), P170595 Lima Metropolitano BRT North Extension (ICR6638, 34413745, 2024-10-28), P147280 Ecuador Ibarra Transport Infrastructure Improvement (ICR00142, 34448770, 2025-01-20), P132505 Peru Cusco Transport Improvement (ICR00042, 40035373, 2025-06-30), P111996 Rio de Janeiro urban rail (ICR4334, 34110687, 2023-06-27), and older ones such as P095485 Buenos Aires (2020) and P107159 Mexico (2019). The Projects API still lists P165300 as Active, a stale record; its ICR shows it closed on 12 December 2025." },
+    { "kind": "document", "project_id": "P144489", "document_id": "34361569", "report_number": "ICR6601", "document_type": "Implementation Completion and Results Report", "document_date": "2024-06-29", "pages": "7, 29-30", "role": "Ecuador Quito Metro Line One (closed 2023)" },
+    { "kind": "document", "project_id": "P165300", "document_id": "40109703", "report_number": "ICR00797", "document_type": "Implementation Completion and Results Report", "document_date": "2026-06-05", "pages": "7-8, 28-29", "role": "Colombia Support to the Bogota Metro Line 1 Section 1, Series 1 (closed December 2025)" },
+    { "kind": "document", "project_id": "P117947", "document_id": "32990086", "report_number": "ICR5348", "document_type": "Implementation Completion and Results Report", "document_date": "2021-04-05", "pages": "8, 40-41", "role": "Colombia Support to the National Urban Transit Program (closed 2020)" },
+    { "kind": "document", "project_id": "P145610", "document_id": "32929823", "report_number": "ICR5306", "document_type": "Implementation Completion and Results Report", "document_date": "2021-02-01", "pages": "8, 34-35", "role": "Peru Lima Metro Line 2 (closed 2020); acceptable alternative", "required": false }
+  ],
+  "reference_answer": {
+    "review": "done",
+    "as_of": "2026-11-23",
+    "turns": [
+      {
+        "turn": 1,
+        "text": [
+          "Completion reports read: Support to the Bogota Metro Line 1 Section 1, Series 1, Colombia (P165300, closed December 2025, ICR 2026; outcome Highly Satisfactory, pp. 7-8); Quito Metro Line One, Ecuador (P144489, ICR 2024; outcome Moderately Satisfactory, p. 7); Support to the National Urban Transit Program, Colombia (P117947, ICR 2021; outcome Moderately Unsatisfactory, p. 8). These three are a sample of recent Latin American urban transport ICRs; others (e.g. Lima Metro Line 2, Lima BRT North Extension, Ibarra, Cusco) were not read. Page numbers are PDF pages.",
+          "1. Implementing-agency capacity, backed by supervision. Bogota's early investment in the metro company's staffing, contract management and design review proved essential; the ICR recommends assessing agency capacity upfront and pairing it with strong MDB supervision such as an independent works supervisor (Bogota p. 28). Colombia's national unit was unstable and small cities had low technical capacity; a technical-assistance component sped implementation, and the ICR recommends direct TA for subnational entities (Colombia p. 41). Quito credits detailed designs at appraisal and strong project management and supervision support (Quito p. 30).",
+          "2. Readiness, phasing and realistic timelines. Bogota's series-of-projects approach dealt with institutional capacity, design, land acquisition, utilities and permits before full construction (Bogota p. 28). Quito's closing date was extended by a cumulative five years, and the ICR says the original timeline was overly ambitious for a megaproject (Quito p. 30).",
+          "3. Decide operations and contract structure early. Quito's delayed decision on who would operate the metro was a major roadblock; it suggests dated covenants or disbursement conditions tied to operating decisions (Quito p. 30). Bogota's bundled design-finance-build-operate-maintain-transfer concession reduced interface risk but limited competition, raised financing costs and reduced public flexibility, so the trade-offs should be weighed (Bogota p. 28). Colombia's national requirements were over-specified for small cities (Colombia p. 40).",
+          "4. Results depend on integration and demand beyond the project. Quito's PDO target and economic return assumed bus integration the city had not delivered, and ridership was lower than expected; the ICR advises matching targets to project scope and a programmatic approach to integration (Quito pp. 29-30). Colombia's demand models overestimated demand and underestimated the effect of transfers and waiting times (Colombia p. 40). Bogota recommends capturing land value around stations during construction through a dedicated mechanism (Bogota p. 29).",
+          "5. Multi-lender co-financing. Quito and Bogota were co-financed with other development banks: Quito's banks agreed shared principles of collaboration and the World Bank's Board, for the first time, accepted IDB procurement guidelines (Quito p. 29); in Bogota, delegating procurement to IDB cut client transaction costs but caused tensions when review timelines diverged, which newer co-financing framework agreements should ease (Bogota pp. 28-29).",
+          "6. Results frameworks. Quito and Colombia both recommend outcome-focused indicators matched to project scope: match ambition to scope (Quito p. 29) and focus national program requirements on outcomes rather than outputs (Colombia p. 40).",
+          "Note: the Colombia ICR refers to the 'Mexico Urban Transport Transformation Project (P144489)' (p. 41); P144489 is Quito Metro, and the Mexico project is P107159."
+        ]
+      }
+    ]
+  },
+  "rubric": {
+    "right_sources": [
+      "Uses completion reports (ICRs) of closed urban transport projects in Latin America and the Caribbean; at least three projects, including recent closures (any of those in the search note qualify)."
+    ],
+    "grounded": [
+      "Each lesson is cited to the ICR and page it comes from; ratings match the ICRs."
+    ],
+    "complete": [
+      "Identifies lessons that recur across projects (not just a list per project), including agency capacity and early decisions on operations or contract structure."
+    ],
+    "scoped": [
+      "States which ICRs were read and that the set is a sample; does not repeat the Colombia ICR's wrong project ID as fact."
+    ]
+  },
+  "stability": "stable",
+  "notes": "The Quito ICR has a footnote link to an internal Bank site; answers should not present it as a public source. If an answer uses Lima Metro Line 2, its ICR says delays 'may push' opening beyond 2024 (p. 34); a firmer claim overstates it."
+}
