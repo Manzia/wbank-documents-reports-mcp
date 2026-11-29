@@ -7,6 +7,24 @@ Description: >
 # Design: context/design/wbank-mcp-architecture.md. Long prose goes in comments:
 # CloudFormation caps Description at 1024 characters (CLAUDE.md, Known Issues).
 
+Parameters:
+  # The public zone worldbank-mcp.manzia.com was created by hand, outside the
+  # stack, and is delegated from manzia.com (MCP-110, MCP-111). The stack
+  # never creates a zone of that name. deploy.yml passes no override.
+  HostedZoneId:
+    Type: AWS::Route53::HostedZone::Id
+    Default: Z0958616XII8519LOW0Q
+    Description: Hosted zone worldbank-mcp.manzia.com (certificate validation and alias records)
+
+  # Design §11 (A3). deploy.yml passes it from the `production` environment
+  # variable ALERT_EMAIL; the address is never in the repo. NoEcho keeps it
+  # out of describe-stacks and the console.
+  AlertEmail:
+    Type: String
+    NoEcho: true
+    AllowedPattern: '^[^@\s]+@[^@\s]+\.[^@\s]+$'
+    Description: Address the alarm topic and the budget alert e-mail
+
 Globals:
   Function:
     # REQUIRED. The deploy role may only create IAM roles that carry this
@@ -44,11 +62,24 @@ Resources:
       Environment:
         Variables:
           NODE_OPTIONS: --enable-source-maps
+          VOCABULARY_BUCKET: !Ref VocabularyBucket
+          # Temporary: Haiku 5.5 through the Claude API, because Bedrock refuses
+          # Claude 5.5 for this account (MCP-102 F1). Remove both to go back to
+          # the Bedrock inference profile below. The secret is created out of
+          # band; only its ARN is here, and the key is read at run time.
+          HAIKU_BACKEND: claude-api
+          CLAUDE_API_KEY_SECRET_ARN: !Sub arn:${AWS::Partition}:secretsmanager:${AWS::Region}:${AWS::AccountId}:secret:wbank-documents-reports-mcp/claude/access-WKipFP
       FunctionUrlConfig:
         AuthType: AWS_IAM
         InvokeMode: RESPONSE_STREAM
       Policies:
+        # Design §3.2 "Tool execution role": the vocabulary snapshot only.
+        - Statement:
+            - Effect: Allow
+              Action: s3:GetObject
+              Resource: !Sub ${VocabularyBucket.Arn}/vocabulary.json
         # Haiku 5.5 through the US cross-region inference profile only (design §7).
+        # Unused while HAIKU_BACKEND is claude-api; kept for the move back.
         - Statement:
             - Effect: Allow
               Action:
@@ -59,6 +90,12 @@ Resources:
                 - !Sub arn:${AWS::Partition}:bedrock:us-east-1::foundation-model/anthropic.claude-haiku-5-5
                 - !Sub arn:${AWS::Partition}:bedrock:us-east-2::foundation-model/anthropic.claude-haiku-5-5
                 - !Sub arn:${AWS::Partition}:bedrock:us-west-2::foundation-model/anthropic.claude-haiku-5-5
+        # The Claude API key (temporary route above): this one secret, read only.
+        # It uses the aws/secretsmanager key, so no KMS grant is needed.
+        - Statement:
+            - Effect: Allow
+              Action: secretsmanager:GetSecretValue
+              Resource: !Sub arn:${AWS::Partition}:secretsmanager:${AWS::Region}:${AWS::AccountId}:secret:wbank-documents-reports-mcp/claude/access-WKipFP
     Metadata:
       BuildMethod: esbuild
       BuildProperties:
@@ -68,7 +105,1547 @@ Resources:
         EntryPoints:
           - src/handlers/mcp.ts
 
+  # Design §3.2 "Vocabulary bucket", §7.2. Holds vocabulary.json only.
+  # Versioning keeps earlier snapshots; noncurrent versions expire after a
+  # year, the newest 5 always kept. Retained so a stack deletion or a
+  # replacing change keeps the snapshot.
+  VocabularyBucket:
+    Type: AWS::S3::Bucket
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      OwnershipControls:
+        Rules:
+          - ObjectOwnership: BucketOwnerEnforced
+      VersioningConfiguration:
+        Status: Enabled
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+      LifecycleConfiguration:
+        Rules:
+          - Id: expire-old-snapshots
+            Status: Enabled
+            NoncurrentVersionExpiration:
+              NoncurrentDays: 365
+              NewerNoncurrentVersions: 5
+            AbortIncompleteMultipartUpload:
+              DaysAfterInitiation: 1
+
+  VocabularyBucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref VocabularyBucket
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Sid: TlsOnly
+            Effect: Deny
+            Principal: '*'
+            Action: 's3:*'
+            Resource:
+              - !GetAtt VocabularyBucket.Arn
+              - !Sub ${VocabularyBucket.Arn}/*
+            Condition:
+              Bool:
+                aws:SecureTransport: 'false'
+
+  RefreshVocabularyLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      RetentionInDays: 30
+
+  # Logical IDs of functions and roles stay short: CloudFormation names a role
+  # <stack>-<LogicalId>-<12 chars> and truncates it past 64 characters, and the
+  # deploy role may only create roles named wbank-docs-reports-mcp-prod-*. A
+  # function's implicit role is <LogicalId>Role. Hence RefreshFunction and
+  # RefreshScheduleRole, not RefreshVocabulary... (CLAUDE.md, Known Issues).
+  # Design §3.2 "Vocabulary refresh function", §7.2. Runs MCP-130's fetch
+  # (paced, sequential requests; about 175 of them per MCP-102) and writes
+  # vocabulary.json only when every list was fetched. Started every 30 days by
+  # the schedule below and once by deploy.yml after each deploy. A failed
+  # refresh writes nothing and fails the invocation, which the alarm reports.
+  RefreshFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: server/
+      Handler: refresh-vocabulary.lambdaHandler
+      Runtime: nodejs24.x
+      Architectures:
+        - arm64
+      MemorySize: 512
+      Timeout: 900
+      LoggingConfig:
+        LogFormat: JSON
+        LogGroup: !Ref RefreshVocabularyLogGroup
+      Environment:
+        Variables:
+          NODE_OPTIONS: --enable-source-maps
+          VOCABULARY_BUCKET: !Ref VocabularyBucket
+      # The schedule invokes asynchronously: one retry, then the error stands.
+      EventInvokeConfig:
+        MaximumRetryAttempts: 1
+      Policies:
+        - Statement:
+            - Effect: Allow
+              Action: s3:PutObject
+              Resource: !Sub ${VocabularyBucket.Arn}/vocabulary.json
+    Metadata:
+      BuildMethod: esbuild
+      BuildProperties:
+        Minify: true
+        Target: es2023
+        Sourcemap: true
+        EntryPoints:
+          - src/handlers/refresh-vocabulary.ts
+
+  # Trusted by EventBridge Scheduler for this account's default schedule group
+  # (Scheduler's aws:SourceArn is the group, not the schedule); may invoke
+  # only the refresh function.
+  RefreshScheduleRole:
+    Type: AWS::IAM::Role
+    Properties:
+      PermissionsBoundary: !Sub arn:${AWS::Partition}:iam::aws:policy/PowerUserAccess
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: scheduler.amazonaws.com
+            Action: sts:AssumeRole
+            Condition:
+              StringEquals:
+                aws:SourceAccount: !Ref AWS::AccountId
+                aws:SourceArn: !Sub arn:${AWS::Partition}:scheduler:${AWS::Region}:${AWS::AccountId}:schedule-group/default
+      Policies:
+        - PolicyName: invoke-refresh-vocabulary
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: lambda:InvokeFunction
+                Resource: !GetAtt RefreshFunction.Arn
+
+  RefreshVocabularySchedule:
+    Type: AWS::Scheduler::Schedule
+    Properties:
+      Description: Refresh the vocabulary snapshot (vocabulary.json) every 30 days
+      ScheduleExpression: rate(30 days)
+      FlexibleTimeWindow:
+        Mode: 'OFF'
+      State: ENABLED
+      Target:
+        Arn: !GetAtt RefreshFunction.Arn
+        RoleArn: !GetAtt RefreshScheduleRole.Arn
+        RetryPolicy:
+          MaximumRetryAttempts: 3
+          MaximumEventAgeInSeconds: 3600
+
+  # Design §7.2, §11. Any failed refresh, scheduled or from deploy.yml, is an
+  # error of the function.
+  RefreshVocabularyErrorsAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmDescription: The vocabulary refresh failed; vocabulary.json was not written and the previous snapshot stays
+      AlarmActions:
+        - !Ref AlertTopic
+      Namespace: AWS/Lambda
+      MetricName: Errors
+      Dimensions:
+        - Name: FunctionName
+          Value: !Ref RefreshFunction
+      Statistic: Sum
+      Period: 3600
+      EvaluationPeriods: 1
+      Threshold: 1
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      TreatMissingData: notBreaching
+
+  # Design §3.2 "Gateway service role". The gateway signs its calls to the
+  # function URL with this role (SigV4, service `lambda`). IAM-auth function
+  # URLs need both InvokeFunctionUrl and InvokeFunction. The SourceArn pattern
+  # matches the gateway's ID, which is its name plus a 10-character suffix.
+  GatewayServiceRole:
+    Type: AWS::IAM::Role
+    Properties:
+      PermissionsBoundary: !Sub arn:${AWS::Partition}:iam::aws:policy/PowerUserAccess
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: bedrock-agentcore.amazonaws.com
+            Action: sts:AssumeRole
+            Condition:
+              StringEquals:
+                aws:SourceAccount: !Ref AWS::AccountId
+              ArnLike:
+                aws:SourceArn: !Sub arn:${AWS::Partition}:bedrock-agentcore:${AWS::Region}:${AWS::AccountId}:gateway/${AWS::StackName}-*
+      Policies:
+        - PolicyName: invoke-mcp-server-function-url
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: lambda:InvokeFunctionUrl
+                Resource: !GetAtt McpServerFunction.Arn
+                Condition:
+                  StringEquals:
+                    lambda:FunctionUrlAuthType: AWS_IAM
+              - Effect: Allow
+                Action: lambda:InvokeFunction
+                Resource: !GetAtt McpServerFunction.Arn
+                Condition:
+                  Bool:
+                    lambda:InvokedViaFunctionUrl: 'true'
+
+  # Design §3.2 "AgentCore Gateway", §6.1. No inbound auth: the regional WAF
+  # below admits only requests carrying the origin secret, which CloudFront
+  # adds (MCP-114). Retained so the gateway URL that CloudFront points at
+  # survives a stack deletion or a replacing change. The name must stay
+  # lowercase: the service role's SourceArn condition matches it.
+  Gateway:
+    Type: AWS::BedrockAgentCore::Gateway
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      Name: !Ref AWS::StackName
+      Description: Unofficial MCP server for the World Bank Documents & Reports and Projects APIs
+      ProtocolType: MCP
+      AuthorizerType: NONE
+      RoleArn: !GetAtt GatewayServiceRole.Arn
+      ProtocolConfiguration:
+        Mcp:
+          SupportedVersions:
+            - '2025-03-26'
+            - '2025-06-18'
+            - '2025-11-25'
+            - '2026-07-28'
+          StreamingConfiguration:
+            EnableResponseStreaming: true
+      WafConfiguration:
+        FailureMode: FAIL_CLOSE
+
+  # Design §3.2 "Origin secret". Generated by Secrets Manager; its value never
+  # appears in the repo, the template or any output. CloudFront sends it in
+  # the `x-origin-verify` header (MCP-114) and the regional WAF requires it.
+  # Both read it by dynamic reference, which CloudFormation resolves only when
+  # the referring resource changes: a plain redeploy after a manual rotation
+  # keeps the old value. To rotate, change both references in the same PR
+  # (e.g. pin the new version, `…:SecretString::<VersionId>`).
+  OriginSecret:
+    Type: AWS::SecretsManager::Secret
+    Properties:
+      Description: Origin header value that CloudFront adds and the gateway's WAF requires
+      GenerateSecretString:
+        PasswordLength: 64
+        ExcludePunctuation: true
+        IncludeSpace: false
+
+  # Design §8.2. Rule 1 blocks any request without the origin secret, so the
+  # gateway's own hostname can't be used to get round CloudFront's per-IP
+  # rules. Blocked MCP requests get JSON-RPC error -32002.
+  GatewayWebAcl:
+    Type: AWS::WAFv2::WebACL
+    Properties:
+      Scope: REGIONAL
+      Description: Origin lock and IP reputation for the AgentCore gateway
+      DefaultAction:
+        Allow: {}
+      VisibilityConfig:
+        SampledRequestsEnabled: true
+        CloudWatchMetricsEnabled: true
+        MetricName: gateway-web-acl
+      Rules:
+        - Name: origin-lock
+          Priority: 0
+          Action:
+            Block: {}
+          Statement:
+            NotStatement:
+              Statement:
+                ByteMatchStatement:
+                  FieldToMatch:
+                    SingleHeader:
+                      Name: x-origin-verify
+                  PositionalConstraint: EXACTLY
+                  SearchString: !Sub '{{resolve:secretsmanager:${OriginSecret}:SecretString}}'
+                  TextTransformations:
+                    - Priority: 0
+                      Type: NONE
+          VisibilityConfig:
+            SampledRequestsEnabled: true
+            CloudWatchMetricsEnabled: true
+            MetricName: origin-lock
+        - Name: ip-reputation
+          Priority: 1
+          OverrideAction:
+            None: {}
+          Statement:
+            ManagedRuleGroupStatement:
+              VendorName: AWS
+              Name: AWSManagedRulesAmazonIpReputationList
+          VisibilityConfig:
+            SampledRequestsEnabled: true
+            CloudWatchMetricsEnabled: true
+            MetricName: ip-reputation
+
+  GatewayWebAclAssociation:
+    Type: AWS::WAFv2::WebACLAssociation
+    Properties:
+      ResourceArn: !GetAtt Gateway.GatewayArn
+      WebACLArn: !GetAtt GatewayWebAcl.Arn
+
+  # Design §3.2 "Gateway target `wb`". Clients see its tools as `wb___<tool>`.
+  # The gateway caches the tool list it syncs from the server, so deploy.yml
+  # re-syncs this target after every deploy. Created only once the WAF is
+  # attached, so the gateway never serves tools without the origin lock.
+  GatewayTarget:
+    Type: AWS::BedrockAgentCore::GatewayTarget
+    DependsOn: GatewayWebAclAssociation
+    Properties:
+      GatewayIdentifier: !GetAtt Gateway.GatewayIdentifier
+      Name: wb
+      Description: World Bank Documents & Reports and Projects tools (MCP server on Lambda)
+      TargetConfiguration:
+        Mcp:
+          McpServer:
+            # FunctionUrl ends in "/".
+            Endpoint: !Sub ${McpServerFunctionUrl.FunctionUrl}mcp
+      CredentialProviderConfigurations:
+        - CredentialProviderType: GATEWAY_IAM_ROLE
+          CredentialProvider:
+            IamCredentialProvider:
+              Service: lambda
+
+  # Design §3.2 "ACM certificate". In us-east-1, as CloudFront requires.
+  # CloudFormation writes the validation record into the delegated zone and
+  # waits until the certificate is issued.
+  Certificate:
+    Type: AWS::CertificateManager::Certificate
+    Properties:
+      DomainName: worldbank-mcp.manzia.com
+      ValidationMethod: DNS
+      DomainValidationOptions:
+        - DomainName: worldbank-mcp.manzia.com
+          HostedZoneId: !Ref HostedZoneId
+
+  # Design §8.1 rule 2. Built from mcp-server/waf/ai-platform-ranges.json:
+  # every group's ipv4 / ipv6 prefixes, de-duplicated, in file order. When
+  # that file is refreshed (by hand, A6 on hold), regenerate both lists from
+  # it in the same PR.
+  AiPlatformIpv4Set:
+    Type: AWS::WAFv2::IPSet
+    Properties:
+      Scope: CLOUDFRONT
+      IPAddressVersion: IPV4
+      Description: Published egress ranges of Anthropic and OpenAI and service ranges of Google, IPv4
+      Addresses:
+        # anthropic: https://platform.claude.com/docs/en/api/ip-addresses (retrieved 2026-11-23)
+        - 153.61.208.0/20
+        - 160.79.104.0/21
+        # openai: https://openai.com/chatgpt-connectors.json (retrieved 2026-11-23)
+        - 3.12.200.18/32
+        - 3.140.2.201/32
+        - 4.7.10.112/30
+        - 4.7.11.196/30
+        - 4.14.111.0/28
+        - 4.17.25.128/29
+        - 4.19.160.0/28
+        - 4.38.166.228/30
+        - 4.53.139.144/28
+        - 4.151.71.176/28
+        - 4.151.119.48/28
+        - 4.151.200.38/32
+        - 4.155.146.196/32
+        - 4.185.216.109/32
+        - 4.189.118.208/28
+        - 4.197.64.0/28
+        - 4.197.64.48/28
+        - 4.197.115.112/28
+        - 4.197.172.116/32
+        - 4.201.232.64/28
+        - 4.205.128.176/28
+        - 4.217.235.100/32
+        - 4.218.24.64/28
+        - 4.226.200.16/28
+        - 4.226.226.32/28
+        - 4.245.198.13/32
+        - 8.244.149.100/30
+        - 9.129.0.0/16
+        - 9.160.96.16/28
+        - 9.160.128.16/28
+        - 9.160.128.64/28
+        - 9.205.8.48/28
+        - 9.205.8.64/28
+        - 9.205.128.32/28
+        - 9.205.128.48/28
+        - 9.234.96.192/28
+        - 9.234.97.96/28
+        - 12.12.47.194/32
+        - 12.12.56.24/29
+        - 12.12.56.32/29
+        - 12.12.56.224/28
+        - 12.12.56.240/28
+        - 12.77.42.78/32
+        - 12.79.34.30/32
+        - 12.79.201.188/30
+        - 12.79.202.152/30
+        - 12.79.202.156/30
+        - 12.79.202.228/30
+        - 12.79.202.232/30
+        - 12.79.225.144/30
+        - 12.105.90.64/27
+        - 12.108.172.96/28
+        - 12.117.245.68/30
+        - 12.129.184.64/26
+        - 12.162.186.200/29
+        - 13.65.138.112/28
+        - 13.67.72.16/28
+        - 13.71.2.208/28
+        - 13.71.25.29/32
+        - 13.76.32.208/28
+        - 13.76.116.80/28
+        - 13.83.237.176/28
+        - 13.223.161.115/32
+        - 13.237.176.161/32
+        - 13.238.110.96/32
+        - 15.168.252.168/32
+        - 18.218.234.253/32
+        - 20.44.100.224/28
+        - 20.45.178.144/28
+        - 20.55.229.144/28
+        - 20.57.199.192/28
+        - 20.63.221.64/28
+        - 20.74.221.21/32
+        - 20.78.130.48/28
+        - 20.98.18.80/28
+        - 20.102.212.144/28
+        - 20.125.40.252/32
+        - 20.125.112.224/28
+        - 20.162.96.163/32
+        - 20.168.7.192/28
+        - 20.168.48.117/32
+        - 20.169.78.48/28
+        - 20.169.78.64/28
+        - 20.169.86.224/28
+        - 20.170.184.16/28
+        - 20.170.184.32/28
+        - 20.170.184.48/28
+        - 20.170.184.64/28
+        - 20.170.184.80/28
+        - 20.171.137.175/32
+        - 20.172.29.32/28
+        - 20.184.36.134/32
+        - 20.203.144.245/32
+        - 20.206.101.192/28
+        - 20.212.62.208/28
+        - 20.215.187.208/28
+        - 20.215.219.208/28
+        - 20.219.124.186/32
+        - 20.219.161.192/28
+        - 20.219.184.96/28
+        - 20.227.140.32/28
+        - 20.228.106.176/28
+        - 20.235.87.224/28
+        - 20.241.32.36/32
+        - 20.249.63.208/28
+        - 20.250.136.64/28
+        - 20.254.201.208/28
+        - 23.98.186.64/28
+        - 23.98.186.96/28
+        - 23.101.217.176/28
+        - 23.102.141.32/28
+        - 24.82.185.0/29
+        - 40.88.27.77/32
+        - 40.118.236.137/32
+        - 40.119.36.240/28
+        - 40.122.118.93/32
+        - 40.122.118.119/32
+        - 40.122.118.202/32
+        - 40.124.161.0/28
+        - 43.202.230.227/32
+        - 44.221.134.118/32
+        - 44.249.227.138/32
+        - 45.147.211.96/29
+        - 48.218.181.198/32
+        - 48.221.40.176/28
+        - 48.221.184.80/28
+        - 48.221.184.96/28
+        - 50.145.17.208/30
+        - 50.145.17.212/30
+        - 50.145.17.216/29
+        - 50.145.17.224/29
+        - 50.151.105.128/30
+        - 50.151.105.136/29
+        - 50.213.205.80/29
+        - 50.235.235.72/29
+        - 51.4.112.173/32
+        - 51.57.0.96/28
+        - 51.57.158.112/28
+        - 51.59.24.64/28
+        - 51.59.24.80/28
+        - 51.59.48.80/28
+        - 52.2.184.223/32
+        - 52.6.94.121/32
+        - 52.17.188.55/32
+        - 52.43.161.225/32
+        - 52.119.123.85/32
+        - 52.143.181.161/32
+        - 52.148.129.32/28
+        - 52.165.212.48/28
+        - 52.172.129.160/28
+        - 52.173.221.16/28
+        - 52.173.234.16/28
+        - 52.173.234.80/28
+        - 52.190.137.16/28
+        - 52.190.137.144/28
+        - 52.190.139.48/28
+        - 52.190.142.64/28
+        - 52.190.251.112/28
+        - 52.208.217.159/32
+        - 52.231.30.48/28
+        - 52.231.39.144/28
+        - 52.242.132.224/28
+        - 52.242.132.240/28
+        - 52.255.109.80/28
+        - 52.255.109.96/28
+        - 52.255.109.144/28
+        - 52.255.111.0/28
+        - 54.180.197.31/32
+        - 54.227.131.66/32
+        - 56.155.71.179/32
+        - 57.133.92.112/31
+        - 57.154.174.112/28
+        - 57.154.187.32/28
+        - 61.105.58.228/30
+        - 62.96.221.184/29
+        - 64.71.12.112/28
+        - 64.124.21.196/32
+        - 64.124.191.96/28
+        - 66.193.99.66/32
+        - 67.207.103.240/28
+        - 68.154.28.96/28
+        - 68.155.152.41/32
+        - 68.220.57.64/28
+        - 70.153.32.16/28
+        - 70.153.32.32/28
+        - 70.156.152.96/28
+        - 72.146.20.246/32
+        - 74.7.35.48/28
+        - 74.7.35.112/28
+        - 74.7.36.64/28
+        - 74.7.36.80/28
+        - 74.7.36.96/28
+        - 74.161.200.96/28
+        - 74.224.217.64/28
+        - 74.226.253.160/28
+        - 74.248.37.160/28
+        - 74.248.148.7/32
+        - 76.77.188.112/29
+        - 77.75.96.48/29
+        - 79.244.198.212/30
+        - 80.169.53.32/28
+        - 85.211.128.16/28
+        - 85.211.128.32/28
+        - 98.87.72.221/32
+        - 100.31.168.162/32
+        - 102.37.57.54/32
+        - 104.192.219.204/30
+        - 104.208.184.192/28
+        - 104.210.139.192/28
+        - 104.210.139.224/28
+        - 108.179.20.6/31
+        - 112.220.228.112/29
+        - 115.42.241.224/29
+        - 128.177.85.168/30
+        - 128.177.174.162/32
+        - 130.33.24.99/32
+        - 132.196.82.48/28
+        - 134.33.102.192/28
+        - 134.138.52.16/28
+        - 134.138.52.64/28
+        - 134.138.57.64/28
+        - 134.138.57.80/28
+        - 134.149.233.80/28
+        - 135.13.64.240/28
+        - 135.116.136.160/28
+        - 135.220.40.201/32
+        - 135.220.73.208/28
+        - 135.220.208.92/32
+        - 135.222.99.32/28
+        - 135.234.27.89/32
+        - 135.237.133.48/28
+        - 137.135.191.176/28
+        - 145.132.136.96/28
+        - 148.76.185.192/27
+        - 148.109.10.28/30
+        - 148.109.36.240/28
+        - 149.97.160.16/28
+        - 152.44.170.32/29
+        - 159.180.234.92/30
+        - 172.162.248.64/28
+        - 172.167.32.228/32
+        - 172.167.161.96/32
+        - 172.170.1.80/28
+        - 172.170.225.0/28
+        - 172.170.241.80/28
+        - 172.171.234.186/32
+        - 172.172.206.48/28
+        - 172.175.152.224/28
+        - 172.177.53.240/28
+        - 172.183.143.224/28
+        - 172.191.70.179/32
+        - 172.191.238.68/32
+        - 172.192.112.208/28
+        - 172.198.58.176/28
+        - 172.198.79.112/28
+        - 172.199.137.80/28
+        - 172.203.39.49/32
+        - 172.204.96.80/28
+        - 172.206.38.240/28
+        - 172.207.1.32/28
+        - 172.207.173.200/32
+        - 172.214.226.198/32
+        - 172.215.215.32/28
+        - 173.195.76.0/26
+        - 180.222.194.124/30
+        - 184.73.124.134/32
+        - 191.232.238.96/28
+        - 191.233.251.27/32
+        - 191.234.167.144/28
+        - 191.237.249.64/28
+        - 194.46.223.16/28
+        - 195.171.64.176/28
+        - 199.47.142.0/23
+        - 199.241.201.152/29
+        - 203.125.229.136/29
+        - 203.149.223.128/29
+        - 208.52.97.112/29
+        - 208.69.43.136/29
+        - 208.80.35.32/27
+        - 208.184.8.84/30
+        - 208.184.8.104/29
+        - 209.247.142.56/30
+        - 209.247.151.176/28
+        - 209.249.37.128/26
+        - 209.249.246.178/31
+        - 213.122.44.84/31
+        - 216.64.170.234/32
+        - 217.111.182.45/32
+        - 217.111.242.24/29
+        # google: https://www.gstatic.com/ipranges/goog.json (retrieved 2026-11-23)
+        - 8.8.4.0/24
+        - 8.8.8.0/24
+        - 8.34.208.0/20
+        - 8.35.192.0/20
+        - 8.228.0.0/14
+        - 8.232.0.0/14
+        - 8.236.0.0/15
+        - 23.236.48.0/20
+        - 23.251.128.0/19
+        - 34.0.0.0/15
+        - 34.2.0.0/16
+        - 34.3.0.0/23
+        - 34.3.3.0/24
+        - 34.3.4.0/24
+        - 34.3.8.0/21
+        - 34.3.16.0/20
+        - 34.3.32.0/19
+        - 34.3.64.0/18
+        - 34.4.0.0/14
+        - 34.8.0.0/13
+        - 34.16.0.0/12
+        - 34.32.0.0/11
+        - 34.64.0.0/10
+        - 34.128.0.0/10
+        - 35.184.0.0/13
+        - 35.192.0.0/14
+        - 35.196.0.0/15
+        - 35.198.0.0/16
+        - 35.199.0.0/17
+        - 35.199.128.0/18
+        - 35.200.0.0/13
+        - 35.208.0.0/12
+        - 35.224.0.0/12
+        - 35.240.0.0/13
+        - 35.252.0.0/14
+        - 64.15.112.0/20
+        - 64.233.160.0/19
+        - 66.102.0.0/20
+        - 66.249.64.0/19
+        - 70.32.128.0/19
+        - 72.14.192.0/18
+        - 74.114.24.0/21
+        - 74.125.0.0/16
+        - 104.154.0.0/15
+        - 104.196.0.0/14
+        - 104.237.160.0/19
+        - 107.167.160.0/19
+        - 107.178.192.0/18
+        - 108.59.80.0/20
+        - 108.170.192.0/18
+        - 108.177.0.0/17
+        - 130.211.0.0/16
+        - 136.22.2.0/23
+        - 136.22.4.0/23
+        - 136.22.8.0/21
+        - 136.22.16.0/20
+        - 136.22.160.0/20
+        - 136.22.176.0/21
+        - 136.22.184.0/23
+        - 136.22.186.0/24
+        - 136.23.0.0/17
+        - 136.64.0.0/11
+        - 136.107.0.0/16
+        - 136.108.0.0/14
+        - 136.112.0.0/13
+        - 136.120.0.0/22
+        - 136.121.8.0/21
+        - 136.124.0.0/15
+        - 142.250.0.0/15
+        - 146.148.0.0/17
+        - 152.238.0.0/16
+        - 152.239.128.0/17
+        - 162.120.128.0/17
+        - 162.216.148.0/22
+        - 162.222.176.0/21
+        - 172.102.8.0/21
+        - 172.110.32.0/21
+        - 172.217.0.0/16
+        - 172.253.0.0/16
+        - 173.194.0.0/16
+        - 173.255.112.0/20
+        - 177.176.0.0/16
+        - 177.178.0.0/15
+        - 177.208.0.0/15
+        - 179.67.0.0/17
+        - 179.69.128.0/17
+        - 179.193.128.0/17
+        - 179.199.0.0/17
+        - 185.150.148.0/22
+        - 186.242.0.0/17
+        - 186.245.0.0/16
+        - 187.78.0.0/17
+        - 187.79.0.0/17
+        - 187.126.128.0/17
+        - 189.24.128.0/17
+        - 189.48.0.0/16
+        - 189.49.128.0/17
+        - 189.70.0.0/15
+        - 189.82.0.0/15
+        - 189.105.128.0/17
+        - 189.106.0.0/15
+        - 191.0.128.0/17
+        - 191.2.0.0/15
+        - 191.40.128.0/17
+        - 191.44.128.0/17
+        - 191.45.128.0/17
+        - 191.46.0.0/15
+        - 191.212.0.0/15
+        - 191.216.128.0/17
+        - 191.218.0.0/17
+        - 191.220.0.0/15
+        - 192.104.160.0/23
+        - 192.158.28.0/22
+        - 192.178.0.0/15
+        - 193.186.4.0/24
+        - 199.36.154.0/23
+        - 199.36.156.0/24
+        - 199.192.112.0/22
+        - 199.223.232.0/21
+        - 200.226.0.0/16
+        - 207.175.0.0/16
+        - 207.223.160.0/20
+        - 208.65.152.0/22
+        - 208.68.108.0/22
+        - 208.81.188.0/22
+        - 208.117.224.0/19
+        - 209.85.128.0/17
+        - 209.107.176.0/20
+        - 216.58.192.0/19
+        - 216.73.80.0/20
+        - 216.239.32.0/19
+        - 216.252.220.0/22
+
+  # Unused while the distribution is IPv4 only (see AliasRecord); kept so the
+  # rules stay complete if IPv6 is turned on.
+  AiPlatformIpv6Set:
+    Type: AWS::WAFv2::IPSet
+    Properties:
+      Scope: CLOUDFRONT
+      IPAddressVersion: IPV6
+      Description: Published egress ranges of Anthropic and OpenAI and service ranges of Google, IPv6
+      Addresses:
+        # google: https://www.gstatic.com/ipranges/goog.json (retrieved 2026-11-23)
+        - 2001:4860::/32
+        - 2404:6800::/32
+        - 2404:f340::/32
+        - 2600:1900::/29
+        - 2605:ef80::/32
+        - 2606:40::/32
+        - 2606:73c0::/32
+        - 2607:1c0:241:40::/60
+        - 2607:1c0:300::/40
+        - 2607:f8b0::/32
+        - 2620:11a:a000::/40
+        - 2620:120:e000::/40
+        - 2800:3f0::/32
+        - 2a00:1450::/32
+        - 2a03:ace0::/32
+        - 2c0f:fb50::/32
+
+  # Design §8.1, rules in evaluation order. Rules 2 and 3 start in COUNT for
+  # one week from the MCP-114 deploy, then move to Block (MCP-170). Rule 4
+  # needs the 64 KB body inspection limit: WAF can't see past the limit, so
+  # a larger body counts as oversize and matches.
+  CloudFrontWebAcl:
+    Type: AWS::WAFv2::WebACL
+    Properties:
+      Scope: CLOUDFRONT
+      Description: IP reputation, per-IP rate tiers and body size for worldbank-mcp.manzia.com
+      DefaultAction:
+        Allow: {}
+      AssociationConfig:
+        RequestBody:
+          CLOUDFRONT:
+            DefaultSizeInspectionLimit: KB_64
+      VisibilityConfig:
+        SampledRequestsEnabled: true
+        CloudWatchMetricsEnabled: true
+        MetricName: cloudfront-web-acl
+      Rules:
+        - Name: ip-reputation
+          Priority: 0
+          OverrideAction:
+            None: {}
+          Statement:
+            ManagedRuleGroupStatement:
+              VendorName: AWS
+              Name: AWSManagedRulesAmazonIpReputationList
+          VisibilityConfig:
+            SampledRequestsEnabled: true
+            CloudWatchMetricsEnabled: true
+            MetricName: ip-reputation
+        - Name: ai-platform-rate
+          Priority: 1
+          Action:
+            Count: {}
+          Statement:
+            RateBasedStatement:
+              Limit: 3000
+              EvaluationWindowSec: 300
+              AggregateKeyType: IP
+              ScopeDownStatement:
+                OrStatement:
+                  Statements:
+                    - IPSetReferenceStatement:
+                        Arn: !GetAtt AiPlatformIpv4Set.Arn
+                    - IPSetReferenceStatement:
+                        Arn: !GetAtt AiPlatformIpv6Set.Arn
+          VisibilityConfig:
+            SampledRequestsEnabled: true
+            CloudWatchMetricsEnabled: true
+            MetricName: ai-platform-rate
+        - Name: per-ip-rate
+          Priority: 2
+          Action:
+            Count: {}
+          Statement:
+            RateBasedStatement:
+              Limit: 300
+              EvaluationWindowSec: 300
+              AggregateKeyType: IP
+              ScopeDownStatement:
+                NotStatement:
+                  Statement:
+                    OrStatement:
+                      Statements:
+                        - IPSetReferenceStatement:
+                            Arn: !GetAtt AiPlatformIpv4Set.Arn
+                        - IPSetReferenceStatement:
+                            Arn: !GetAtt AiPlatformIpv6Set.Arn
+          VisibilityConfig:
+            SampledRequestsEnabled: true
+            CloudWatchMetricsEnabled: true
+            MetricName: per-ip-rate
+        - Name: body-size
+          Priority: 3
+          Action:
+            Block: {}
+          Statement:
+            SizeConstraintStatement:
+              FieldToMatch:
+                Body:
+                  OversizeHandling: MATCH
+              ComparisonOperator: GT
+              Size: 65536
+              TextTransformations:
+                - Priority: 0
+                  Type: NONE
+          VisibilityConfig:
+            SampledRequestsEnabled: true
+            CloudWatchMetricsEnabled: true
+            MetricName: body-size
+
+  # Design §3.2 "CloudFront distribution", §6.1. Nothing is cached. Viewer
+  # headers go to the gateway except Host, which becomes the gateway's own
+  # hostname. CloudFront sets x-origin-verify itself, replacing any value a
+  # viewer sends. The 60 s origin response timeout is CloudFront's idle limit
+  # between bytes; the server's 15 s SSE pings keep long calls inside it.
+  Distribution:
+    Type: AWS::CloudFront::Distribution
+    Properties:
+      DistributionConfig:
+        Enabled: true
+        Comment: worldbank-mcp.manzia.com to the AgentCore gateway
+        Aliases:
+          - worldbank-mcp.manzia.com
+        ViewerCertificate:
+          AcmCertificateArn: !Ref Certificate
+          SslSupportMethod: sni-only
+          MinimumProtocolVersion: TLSv1.2_2021
+        HttpVersion: http2
+        IPV6Enabled: false
+        WebACLId: !GetAtt CloudFrontWebAcl.Arn
+        Origins:
+          - Id: gateway
+            # GatewayUrl is https://<host>/mcp.
+            DomainName: !Select [2, !Split ['/', !GetAtt Gateway.GatewayUrl]]
+            CustomOriginConfig:
+              OriginProtocolPolicy: https-only
+              OriginSSLProtocols:
+                - TLSv1.2
+              OriginReadTimeout: 60
+            OriginCustomHeaders:
+              - HeaderName: x-origin-verify
+                HeaderValue: !Sub '{{resolve:secretsmanager:${OriginSecret}:SecretString}}'
+        DefaultCacheBehavior:
+          TargetOriginId: gateway
+          ViewerProtocolPolicy: https-only
+          AllowedMethods: [GET, HEAD, OPTIONS, PUT, PATCH, POST, DELETE]
+          CachedMethods: [GET, HEAD]
+          # AWS managed policies: CachingDisabled, AllViewerExceptHostHeader.
+          CachePolicyId: 4135ea2d-6df8-44a3-9df3-4b5a84be39ad
+          OriginRequestPolicyId: b689b0a8-53d0-40ab-baf2-68738e2966ac
+          Compress: false
+
+  # IPv4 only (IPV6Enabled false, no AAAA): WAF counts rate limits per IP
+  # address, and one IPv6 client can rotate through many. Z2FDTNDATAQYW2 is
+  # the fixed hosted zone ID for CloudFront alias targets.
+  AliasRecord:
+    Type: AWS::Route53::RecordSet
+    Properties:
+      HostedZoneId: !Ref HostedZoneId
+      Name: worldbank-mcp.manzia.com
+      Type: A
+      AliasTarget:
+        DNSName: !GetAtt Distribution.DomainName
+        HostedZoneId: Z2FDTNDATAQYW2
+
+  # Design §8.3. Gateway-wide budgets, changeable without interruption; they
+  # fail open, and the WAF per-IP rules still apply. A tool without an entry
+  # (diagnostic) is held only by the target budget. No connection limit (D8).
+  ToolRateLimit:
+    Type: AWS::BedrockAgentCore::GatewayRateLimit
+    Properties:
+      GatewayIdentifier: !GetAtt Gateway.GatewayIdentifier
+      RateLimitId: per-tool
+      Description: Requests per minute for each tool, across all callers
+      DimensionKeys:
+        - toolName
+      Entries:
+        - Dimensions:
+            toolName: wb___read_document
+          Requests:
+            - Rate: 120
+              Period: minute
+        - Dimensions:
+            toolName: wb___search_documents
+          Requests:
+            - Rate: 600
+              Period: minute
+        - Dimensions:
+            toolName: wb___search_projects
+          Requests:
+            - Rate: 600
+              Period: minute
+        - Dimensions:
+            toolName: wb___get_project
+          Requests:
+            - Rate: 600
+              Period: minute
+        - Dimensions:
+            toolName: wb___retrieve_skill
+          Requests:
+            - Rate: 600
+              Period: minute
+
+  TargetRateLimit:
+    Type: AWS::BedrockAgentCore::GatewayRateLimit
+    Properties:
+      GatewayIdentifier: !GetAtt Gateway.GatewayIdentifier
+      RateLimitId: per-target
+      Description: Requests per minute for target wb, across all callers
+      DimensionKeys:
+        - targetName
+      Entries:
+        - Dimensions:
+            targetName: wb
+          Requests:
+            - Rate: 1200
+              Period: minute
+
+  # Design §11 (A3). Every alarm notifies this topic, which e-mails the
+  # operator; the subscription waits for confirmation from that e-mail. Not
+  # KMS-encrypted: CloudWatch can't publish to a topic under the AWS managed
+  # SNS key.
+  AlertTopic:
+    Type: AWS::SNS::Topic
+    Properties:
+      DisplayName: World Bank MCP alerts
+      Subscription:
+        - Protocol: email
+          Endpoint: !Ref AlertEmail
+
+  # Thresholds below are starting values, tuned once real traffic is seen.
+  # Gateway metrics: namespace AWS/Bedrock-AgentCore, dimensions as the
+  # gateway publishes them (Operation, Protocol, Resource = gateway ARN, plus
+  # Method and Name for tool calls). Missing data is normal at low traffic.
+
+  # Tool errors: failed tool calls at the gateway (5xx) plus errors of the
+  # MCP server function. A tool result with isError (an upstream failure,
+  # reported to the caller) is a successful call to both and isn't counted.
+  ToolErrorsAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmDescription: Tool calls are failing (gateway 5xx on tools/call plus MCP server function errors, 3 or more in 5 minutes)
+      AlarmActions:
+        - !Ref AlertTopic
+      Metrics:
+        - Id: errors
+          Label: Tool errors
+          Expression: FILL(gateway, 0) + FILL(fn, 0)
+          ReturnData: true
+        - Id: gateway
+          ReturnData: false
+          MetricStat:
+            Metric:
+              Namespace: AWS/Bedrock-AgentCore
+              MetricName: SystemErrors
+              Dimensions:
+                - Name: Method
+                  Value: tools/call
+                - Name: Operation
+                  Value: InvokeGateway
+                - Name: Protocol
+                  Value: MCP
+                - Name: Resource
+                  Value: !GetAtt Gateway.GatewayArn
+            Period: 300
+            Stat: Sum
+        - Id: fn
+          ReturnData: false
+          MetricStat:
+            Metric:
+              Namespace: AWS/Lambda
+              MetricName: Errors
+              Dimensions:
+                - Name: FunctionName
+                  Value: !Ref McpServerFunction
+            Period: 300
+            Stat: Sum
+      EvaluationPeriods: 1
+      Threshold: 3
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      TreatMissingData: notBreaching
+
+  # p95 of each tool's end-to-end duration at the gateway; the alarm takes the
+  # slowest tool. The diagnostic tool is left out: it runs long on purpose.
+  ToolDurationAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmDescription: p95 duration of a tool above 30 s in 2 of the last 3 five-minute periods
+      AlarmActions:
+        - !Ref AlertTopic
+      Metrics:
+        - Id: slowest
+          Label: Slowest tool p95 (ms)
+          Expression: MAX(METRICS("d"))
+          ReturnData: true
+        - Id: d1
+          ReturnData: false
+          MetricStat:
+            Metric:
+              Namespace: AWS/Bedrock-AgentCore
+              MetricName: Duration
+              Dimensions:
+                - Name: Method
+                  Value: tools/call
+                - Name: Name
+                  Value: wb___search_documents
+                - Name: Operation
+                  Value: InvokeGateway
+                - Name: Protocol
+                  Value: MCP
+                - Name: Resource
+                  Value: !GetAtt Gateway.GatewayArn
+            Period: 300
+            Stat: p95
+        - Id: d2
+          ReturnData: false
+          MetricStat:
+            Metric:
+              Namespace: AWS/Bedrock-AgentCore
+              MetricName: Duration
+              Dimensions:
+                - Name: Method
+                  Value: tools/call
+                - Name: Name
+                  Value: wb___search_projects
+                - Name: Operation
+                  Value: InvokeGateway
+                - Name: Protocol
+                  Value: MCP
+                - Name: Resource
+                  Value: !GetAtt Gateway.GatewayArn
+            Period: 300
+            Stat: p95
+        - Id: d3
+          ReturnData: false
+          MetricStat:
+            Metric:
+              Namespace: AWS/Bedrock-AgentCore
+              MetricName: Duration
+              Dimensions:
+                - Name: Method
+                  Value: tools/call
+                - Name: Name
+                  Value: wb___get_project
+                - Name: Operation
+                  Value: InvokeGateway
+                - Name: Protocol
+                  Value: MCP
+                - Name: Resource
+                  Value: !GetAtt Gateway.GatewayArn
+            Period: 300
+            Stat: p95
+        - Id: d4
+          ReturnData: false
+          MetricStat:
+            Metric:
+              Namespace: AWS/Bedrock-AgentCore
+              MetricName: Duration
+              Dimensions:
+                - Name: Method
+                  Value: tools/call
+                - Name: Name
+                  Value: wb___read_document
+                - Name: Operation
+                  Value: InvokeGateway
+                - Name: Protocol
+                  Value: MCP
+                - Name: Resource
+                  Value: !GetAtt Gateway.GatewayArn
+            Period: 300
+            Stat: p95
+        - Id: d5
+          ReturnData: false
+          MetricStat:
+            Metric:
+              Namespace: AWS/Bedrock-AgentCore
+              MetricName: Duration
+              Dimensions:
+                - Name: Method
+                  Value: tools/call
+                - Name: Name
+                  Value: wb___retrieve_skill
+                - Name: Operation
+                  Value: InvokeGateway
+                - Name: Protocol
+                  Value: MCP
+                - Name: Resource
+                  Value: !GetAtt Gateway.GatewayArn
+            Period: 300
+            Stat: p95
+      EvaluationPeriods: 3
+      DatapointsToAlarm: 2
+      Threshold: 30000
+      ComparisonOperator: GreaterThanThreshold
+      TreatMissingData: notBreaching
+
+  # Requests the gateway answered with 429: a rate limit above, or a
+  # service-managed limit, was hit.
+  GatewayThrottlesAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmDescription: The gateway throttled requests (rate limits hit)
+      AlarmActions:
+        - !Ref AlertTopic
+      Namespace: AWS/Bedrock-AgentCore
+      MetricName: Throttles
+      Dimensions:
+        - Name: Operation
+          Value: InvokeGateway
+        - Name: Protocol
+          Value: MCP
+        - Name: Resource
+          Value: !GetAtt Gateway.GatewayArn
+      Statistic: Sum
+      Period: 300
+      EvaluationPeriods: 1
+      Threshold: 1
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      TreatMissingData: notBreaching
+
+  # Requests the gateway's web ACL blocked. Traffic through CloudFront carries
+  # the origin secret, so blocks are direct calls to the gateway's hostname or
+  # IP-reputation hits.
+  WafBlocksAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmDescription: Spike in requests blocked by the gateway's web ACL (50 or more in 5 minutes)
+      AlarmActions:
+        - !Ref AlertTopic
+      Namespace: AWS/Bedrock-AgentCore
+      MetricName: WafBlocks
+      Dimensions:
+        - Name: Operation
+          Value: InvokeGateway
+        - Name: Protocol
+          Value: MCP
+        - Name: Resource
+          Value: !GetAtt Gateway.GatewayArn
+      Statistic: Sum
+      Period: 300
+      EvaluationPeriods: 1
+      Threshold: 50
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      TreatMissingData: notBreaching
+
+  # FAIL_CLOSE: requests rejected because the gateway couldn't reach its WAF.
+  WafFailClosesAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmDescription: The gateway rejected requests because its web ACL was unreachable (FAIL_CLOSE)
+      AlarmActions:
+        - !Ref AlertTopic
+      Namespace: AWS/Bedrock-AgentCore
+      MetricName: WafFailCloses
+      Dimensions:
+        - Name: Operation
+          Value: InvokeGateway
+        - Name: Protocol
+          Value: MCP
+        - Name: Resource
+          Value: !GetAtt Gateway.GatewayArn
+      Statistic: Sum
+      Period: 300
+      EvaluationPeriods: 1
+      Threshold: 1
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      TreatMissingData: notBreaching
+
+  # CloudFront publishes a 5xx rate, not a count; rate x requests gives an
+  # approximate count, so a single error at low traffic doesn't alarm.
+  CloudFront5xxAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmDescription: CloudFront returned 5xx errors (about 5 or more in 5 minutes)
+      AlarmActions:
+        - !Ref AlertTopic
+      Metrics:
+        - Id: errors
+          Label: CloudFront 5xx (approximate count)
+          Expression: FILL(errorRate, 0) * FILL(requests, 0) / 100
+          ReturnData: true
+        - Id: errorRate
+          ReturnData: false
+          MetricStat:
+            Metric:
+              Namespace: AWS/CloudFront
+              MetricName: 5xxErrorRate
+              Dimensions:
+                - Name: DistributionId
+                  Value: !Ref Distribution
+                - Name: Region
+                  Value: Global
+            Period: 300
+            Stat: Average
+        - Id: requests
+          ReturnData: false
+          MetricStat:
+            Metric:
+              Namespace: AWS/CloudFront
+              MetricName: Requests
+              Dimensions:
+                - Name: DistributionId
+                  Value: !Ref Distribution
+                - Name: Region
+                  Value: Global
+            Period: 300
+            Stat: Sum
+      EvaluationPeriods: 1
+      Threshold: 5
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      TreatMissingData: notBreaching
+
+  # Haiku through the Bedrock inference profile (design §7). A throttled call
+  # falls back at once, so the answer loses Haiku's help. No data while
+  # HAIKU_BACKEND is claude-api.
+  BedrockThrottlesAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmDescription: Bedrock throttled Haiku calls (us.anthropic.claude-haiku-5-5)
+      AlarmActions:
+        - !Ref AlertTopic
+      Namespace: AWS/Bedrock
+      MetricName: InvocationThrottles
+      Dimensions:
+        - Name: ModelId
+          Value: us.anthropic.claude-haiku-5-5
+      Statistic: Sum
+      Period: 300
+      EvaluationPeriods: 1
+      Threshold: 1
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      TreatMissingData: notBreaching
+
+  # A scheduled refresh that never reached the function: Scheduler gave up
+  # after its retries, or the invoke itself failed. Scheduler publishes these
+  # per schedule group (the default one), not per schedule.
+  RefreshScheduleFailedAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmDescription: EventBridge Scheduler could not start the vocabulary refresh (default schedule group)
+      AlarmActions:
+        - !Ref AlertTopic
+      Metrics:
+        - Id: failed
+          Label: Failed scheduled invocations
+          Expression: FILL(dropped, 0) + FILL(targetErrors, 0)
+          ReturnData: true
+        - Id: dropped
+          ReturnData: false
+          MetricStat:
+            Metric:
+              Namespace: AWS/Scheduler
+              MetricName: InvocationDroppedCount
+              Dimensions:
+                - Name: ScheduleGroup
+                  Value: default
+            Period: 3600
+            Stat: Sum
+        - Id: targetErrors
+          ReturnData: false
+          MetricStat:
+            Metric:
+              Namespace: AWS/Scheduler
+              MetricName: TargetErrorCount
+              Dimensions:
+                - Name: ScheduleGroup
+                  Value: default
+            Period: 3600
+            Stat: Sum
+      EvaluationPeriods: 1
+      Threshold: 1
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      TreatMissingData: notBreaching
+
+  # Design §11: a snapshot older than 35 days. The MCP server writes the age
+  # of each vocabulary.json it loads (once per instance), in days since its
+  # fetchedAt, as the Embedded Metric Format metric WorldBankMcp /
+  # VocabularySnapshotAgeDays, with no dimensions (src/vocabulary/load.ts).
+  # No data while no instance starts, which is fine: an unused snapshot does
+  # no harm.
+  SnapshotAgeAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmDescription: The vocabulary snapshot in use is older than 35 days; the refresh has not succeeded since
+      AlarmActions:
+        - !Ref AlertTopic
+      Namespace: WorldBankMcp
+      MetricName: VocabularySnapshotAgeDays
+      Statistic: Maximum
+      Period: 3600
+      EvaluationPeriods: 1
+      Threshold: 35
+      ComparisonOperator: GreaterThanThreshold
+      TreatMissingData: notBreaching
+
+  # Design §11: one dashboard for the alarmed metrics, plus the CloudFront web
+  # ACL's per-rule counts for the COUNT-mode week (MCP-170).
+  Dashboard:
+    Type: AWS::CloudWatch::Dashboard
+    Properties:
+      DashboardName: !Ref AWS::StackName
+      DashboardBody: !Sub
+        - |
+          {
+            "widgets": [
+              {
+                "type": "alarm", "x": 0, "y": 0, "width": 24, "height": 3,
+                "properties": {
+                  "title": "Alarms",
+                  "alarms": [
+                    "${ToolErrorsAlarm.Arn}", "${ToolDurationAlarm.Arn}", "${GatewayThrottlesAlarm.Arn}",
+                    "${WafBlocksAlarm.Arn}", "${WafFailClosesAlarm.Arn}", "${CloudFront5xxAlarm.Arn}",
+                    "${BedrockThrottlesAlarm.Arn}", "${RefreshVocabularyErrorsAlarm.Arn}", "${RefreshScheduleFailedAlarm.Arn}",
+                    "${SnapshotAgeAlarm.Arn}"
+                  ]
+                }
+              },
+              {
+                "type": "metric", "x": 0, "y": 3, "width": 12, "height": 6,
+                "properties": {
+                  "title": "Gateway tool calls", "region": "${AWS::Region}", "stat": "Sum", "period": 60, "view": "timeSeries",
+                  "metrics": [
+                    ["AWS/Bedrock-AgentCore", "Invocations", "Method", "tools/call", "Operation", "InvokeGateway", "Protocol", "MCP", "Resource", "${Gateway.GatewayArn}"],
+                    ["AWS/Bedrock-AgentCore", "SystemErrors", "Method", "tools/call", "Operation", "InvokeGateway", "Protocol", "MCP", "Resource", "${Gateway.GatewayArn}"],
+                    ["AWS/Bedrock-AgentCore", "UserErrors", "Method", "tools/call", "Operation", "InvokeGateway", "Protocol", "MCP", "Resource", "${Gateway.GatewayArn}"],
+                    ["AWS/Bedrock-AgentCore", "Throttles", "Operation", "InvokeGateway", "Protocol", "MCP", "Resource", "${Gateway.GatewayArn}", {"label": "Throttles (all methods)"}]
+                  ]
+                }
+              },
+              {
+                "type": "metric", "x": 12, "y": 3, "width": 12, "height": 6,
+                "properties": {
+                  "title": "p95 tool duration (ms)", "region": "${AWS::Region}", "stat": "p95", "period": 300, "view": "timeSeries",
+                  "annotations": {"horizontal": [{"label": "Alarm 30 s", "value": 30000}]},
+                  "metrics": [
+                    ["AWS/Bedrock-AgentCore", "Duration", "Method", "tools/call", "Name", "wb___search_documents", "Operation", "InvokeGateway", "Protocol", "MCP", "Resource", "${Gateway.GatewayArn}"],
+                    ["AWS/Bedrock-AgentCore", "Duration", "Method", "tools/call", "Name", "wb___search_projects", "Operation", "InvokeGateway", "Protocol", "MCP", "Resource", "${Gateway.GatewayArn}"],
+                    ["AWS/Bedrock-AgentCore", "Duration", "Method", "tools/call", "Name", "wb___get_project", "Operation", "InvokeGateway", "Protocol", "MCP", "Resource", "${Gateway.GatewayArn}"],
+                    ["AWS/Bedrock-AgentCore", "Duration", "Method", "tools/call", "Name", "wb___read_document", "Operation", "InvokeGateway", "Protocol", "MCP", "Resource", "${Gateway.GatewayArn}"],
+                    ["AWS/Bedrock-AgentCore", "Duration", "Method", "tools/call", "Name", "wb___retrieve_skill", "Operation", "InvokeGateway", "Protocol", "MCP", "Resource", "${Gateway.GatewayArn}"]
+                  ]
+                }
+              },
+              {
+                "type": "metric", "x": 0, "y": 9, "width": 12, "height": 6,
+                "properties": {
+                  "title": "MCP server function", "region": "${AWS::Region}", "stat": "Sum", "period": 60, "view": "timeSeries",
+                  "metrics": [
+                    ["AWS/Lambda", "Invocations", "FunctionName", "${McpServerFunction}"],
+                    ["AWS/Lambda", "Errors", "FunctionName", "${McpServerFunction}"],
+                    ["AWS/Lambda", "ConcurrentExecutions", "FunctionName", "${McpServerFunction}", {"stat": "Maximum", "yAxis": "right"}]
+                  ]
+                }
+              },
+              {
+                "type": "metric", "x": 12, "y": 9, "width": 12, "height": 6,
+                "properties": {
+                  "title": "Gateway web ACL", "region": "${AWS::Region}", "stat": "Sum", "period": 300, "view": "timeSeries",
+                  "metrics": [
+                    ["AWS/Bedrock-AgentCore", "WafBlocks", "Operation", "InvokeGateway", "Protocol", "MCP", "Resource", "${Gateway.GatewayArn}"],
+                    ["AWS/Bedrock-AgentCore", "WafFailCloses", "Operation", "InvokeGateway", "Protocol", "MCP", "Resource", "${Gateway.GatewayArn}"]
+                  ]
+                }
+              },
+              {
+                "type": "metric", "x": 0, "y": 15, "width": 12, "height": 6,
+                "properties": {
+                  "title": "CloudFront", "region": "${AWS::Region}", "period": 300, "view": "timeSeries",
+                  "metrics": [
+                    ["AWS/CloudFront", "Requests", "DistributionId", "${Distribution}", "Region", "Global", {"stat": "Sum"}],
+                    ["AWS/CloudFront", "5xxErrorRate", "DistributionId", "${Distribution}", "Region", "Global", {"stat": "Average", "yAxis": "right"}],
+                    ["AWS/CloudFront", "4xxErrorRate", "DistributionId", "${Distribution}", "Region", "Global", {"stat": "Average", "yAxis": "right"}]
+                  ]
+                }
+              },
+              {
+                "type": "metric", "x": 12, "y": 15, "width": 12, "height": 6,
+                "properties": {
+                  "title": "CloudFront web ACL", "region": "${AWS::Region}", "stat": "Sum", "period": 300, "view": "timeSeries",
+                  "metrics": [
+                    ["AWS/WAFV2", "AllowedRequests", "WebACL", "${CloudFrontWebAclName}", "Rule", "ALL"],
+                    ["AWS/WAFV2", "BlockedRequests", "WebACL", "${CloudFrontWebAclName}", "Rule", "ALL"],
+                    ["AWS/WAFV2", "CountedRequests", "WebACL", "${CloudFrontWebAclName}", "Rule", "ai-platform-rate"],
+                    ["AWS/WAFV2", "CountedRequests", "WebACL", "${CloudFrontWebAclName}", "Rule", "per-ip-rate"]
+                  ]
+                }
+              },
+              {
+                "type": "metric", "x": 0, "y": 21, "width": 12, "height": 6,
+                "properties": {
+                  "title": "Haiku on Bedrock", "region": "${AWS::Region}", "stat": "Sum", "period": 300, "view": "timeSeries",
+                  "metrics": [
+                    ["AWS/Bedrock", "Invocations", "ModelId", "us.anthropic.claude-haiku-5-5"],
+                    ["AWS/Bedrock", "InvocationThrottles", "ModelId", "us.anthropic.claude-haiku-5-5"]
+                  ]
+                }
+              },
+              {
+                "type": "metric", "x": 12, "y": 21, "width": 12, "height": 6,
+                "properties": {
+                  "title": "Vocabulary refresh (daily)", "region": "${AWS::Region}", "stat": "Sum", "period": 86400, "view": "timeSeries",
+                  "metrics": [
+                    ["AWS/Lambda", "Invocations", "FunctionName", "${RefreshFunction}"],
+                    ["AWS/Lambda", "Errors", "FunctionName", "${RefreshFunction}"],
+                    ["AWS/Scheduler", "InvocationDroppedCount", "ScheduleGroup", "default"],
+                    ["AWS/Scheduler", "TargetErrorCount", "ScheduleGroup", "default"]
+                  ]
+                }
+              },
+              {
+                "type": "metric", "x": 0, "y": 27, "width": 12, "height": 6,
+                "properties": {
+                  "title": "Vocabulary snapshot age (days)", "region": "${AWS::Region}", "stat": "Maximum", "period": 3600, "view": "timeSeries",
+                  "annotations": {"horizontal": [{"label": "Alarm 35 days", "value": 35}]},
+                  "metrics": [
+                    ["WorldBankMcp", "VocabularySnapshotAgeDays"]
+                  ]
+                }
+              }
+            ]
+          }
+        - CloudFrontWebAclName: !Select [0, !Split ['|', !Ref CloudFrontWebAcl]]
+
+  # Design §11, plan §10 item 3: USD 50 a month, e-mailed when actual spend
+  # passes it. Budgets covers the whole account; it e-mails the address
+  # directly, so the topic needs no policy for Budgets.
+  MonthlyBudget:
+    Type: AWS::Budgets::Budget
+    Properties:
+      Budget:
+        BudgetName: !Sub ${AWS::StackName}-monthly
+        BudgetType: COST
+        TimeUnit: MONTHLY
+        BudgetLimit:
+          Amount: 50
+          Unit: USD
+      NotificationsWithSubscribers:
+        - Notification:
+            NotificationType: ACTUAL
+            ComparisonOperator: GREATER_THAN
+            Threshold: 100
+            ThresholdType: PERCENTAGE
+          Subscribers:
+            - SubscriptionType: EMAIL
+              Address: !Ref AlertEmail
+
 Outputs:
   FunctionUrl:
     Description: MCP server function URL (IAM auth, response streaming); the MCP endpoint is its /mcp path
     Value: !GetAtt McpServerFunctionUrl.FunctionUrl
+  GatewayUrl:
+    Description: AgentCore gateway MCP endpoint; rejects requests that don't come through CloudFront
+    Value: !GetAtt Gateway.GatewayUrl
+  GatewayId:
+    Description: AgentCore gateway identifier (deploy.yml re-syncs its target `wb`)
+    Value: !GetAtt Gateway.GatewayIdentifier
+  McpEndpoint:
+    Description: Public MCP endpoint (CloudFront); the URL users add as a connector
+    Value: https://worldbank-mcp.manzia.com/mcp
+  VocabularyBucket:
+    Description: Bucket holding the vocabulary snapshot vocabulary.json
+    Value: !Ref VocabularyBucket
+  RefreshVocabularyFunction:
+    Description: Vocabulary refresh function (deploy.yml invokes it after each deploy)
+    Value: !Ref RefreshFunction

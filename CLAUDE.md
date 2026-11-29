@@ -126,17 +126,29 @@ The build follows `context/tasks/wbank-mcp-implementation-plan.md` (tasks `MCP-1
 
 ### CD — `deploy.yml`
 - Triggered by a **successful CI Pipeline run from a `push` to `main`** (i.e. a
-  merged PR). The `event == 'push'` check stops a fork PR from a branch named
-  `main` from triggering a deploy, which matters because the repo is public.
+  merged PR). The `workflow_run` trigger is filtered to `branches: [main]`, so
+  feature-branch and PR CI runs don't start deploy runs. The `event == 'push'`
+  check stops a fork PR from a branch named `main` from triggering a deploy,
+  which matters because the repo is public.
 - Deploys only if the merge commit touched `mcp-server/` or `deploy.yml` itself
   (deploy flags live there). `workflow_dispatch` always deploys, but it falls
   under the HARD RULE above.
 - Steps: `sam validate` → `rm -rf .aws-sam/` → `sam build --no-cached` →
   `sam deploy --stack-name wbank-docs-reports-mcp-prod --s3-bucket <artifacts>
-  --no-confirm-changeset --no-fail-on-empty-changeset --force-upload`, then
-  prints the stack outputs.
-- `concurrency: deploy-prod` queues overlapping deploys rather than colliding on
-  an in-progress stack update.
+  --no-confirm-changeset --no-fail-on-empty-changeset --force-upload` →
+  **re-sync gateway target `wb`** (`synchronize-gateway-targets`, then waits
+  for `READY` with a fresh `lastSynchronizedAt`; fails the job otherwise,
+  because the gateway caches the tool list) → prints the stack outputs.
+- The AgentCore gateway is `Retain` (deletion and replacement). Deleting the
+  stack, or a change that replaces it, leaves the old gateway behind; delete
+  it by hand (disassociate its web ACL first). The origin secret never
+  appears in logs or outputs; deploy steps must not read the WAF web ACL or
+  the secret.
+- `concurrency: deploy-prod` on the **deploy job** (not the workflow) queues
+  overlapping deploys rather than colliding on an in-progress stack update.
+  The group holds one running and one pending entry, and a newer entry cancels
+  the pending one. At workflow level, skipped runs joined it and could cancel
+  a queued real deploy.
 - The deploy job **pauses for approval** (environment `production`), then
   assumes the deploy role through OIDC. See "AWS deploy identity" below.
 - Third-party `aws-actions/*` are pinned to commit SHAs. Bump them deliberately.
@@ -162,6 +174,13 @@ Created out-of-band with the AWS CLI (`wb-mcp` profile), not by any stack:
 | Role `wbank-docs-reports-mcp-github-deploy` | assumed by `deploy.yml` only |
 | Bucket `wbank-docs-reports-mcp-artifacts-365677123675` | SAM artifacts (`--s3-bucket`); private, TLS-only, objects expire after 30 days |
 
+Also out-of-band, not in any stack: the Secrets Manager secret
+`wbank-documents-reports-mcp/claude/access` (field `claude-api-key`), the
+Claude API key for Haiku 5.5 while Bedrock refuses Claude 5.5 (MCP-102 F1). The
+function reads it at run time (`HAIKU_BACKEND=claude-api`); the template names
+only its ARN. Dispatcher sessions can't read it (the session policy denies
+Secrets Manager), so they can't call Haiku live.
+
 Also out-of-band (console), not in any stack: the public Route 53 hosted zone
 `worldbank-mcp.manzia.com` (`Z0958616XII8519LOW0Q`), delegated by 4 NS records
 in `manzia.com` (another AWS account; MCP-110, MCP-111). The template refers to
@@ -184,7 +203,10 @@ models, DynamoDB cache):
   `wbank-docs-reports-mcp-prod-*`. `CreateRole` / `Put|Attach|Detach|DeleteRolePolicy`
   / `PutRolePermissionsBoundary` are allowed **only with permissions boundary
   `arn:aws:iam::aws:policy/PowerUserAccess`**. `PassRole` is allowed only to
-  `lambda.amazonaws.com` and `bedrock-agentcore.amazonaws.com`.
+  `lambda.amazonaws.com`, `bedrock-agentcore.amazonaws.com` and
+  `scheduler.amazonaws.com` (added 2026-11-24 for MCP-135's refresh schedule,
+  whose first deploy failed on `iam:PassRole`). A resource that passes a stack
+  role to another service needs that service added here first, out of band.
   `DeleteRolePermissionsBoundary` is explicitly denied.
 
 The boundary means a role the pipeline creates can never exceed PowerUser, so
@@ -208,4 +230,16 @@ start with `wbank-docs-reports-mcp-prod-`), or the deploy fails with AccessDenie
   with "Cannot use both --resolve-s3 and --s3-bucket". samconfig now names the
   same artifacts bucket.
 - **Never pass `--parameter-overrides` for a parameter the template doesn't
-  declare**, because the deploy fails. `template.yaml` declares no Parameters today.
+  declare**, because the deploy fails. `template.yaml` declares two:
+  `HostedZoneId` (its default is used, no override) and `AlertEmail` (NoEcho),
+  which `deploy.yml` passes from the `production` variable `ALERT_EMAIL` and
+  masks in the log. The address is never in the repo. Adding a parameter
+  without a default means adding its override to `deploy.yml` in the same PR.
+- **Keep the logical IDs of roles and functions short.** CloudFormation names a
+  role `<stack>-<LogicalId>-<12 chars>` (a function's implicit role is
+  `<LogicalId>Role`) and truncates the whole name past 64 characters, to
+  `wbank-docs-reports-mcp-pr-…`. That no longer matches
+  `wbank-docs-reports-mcp-prod-*`, so `CreateRole` is denied and the deploy rolls
+  back. With this stack name, the role's logical ID can be at most 23
+  characters. `RefreshVocabularyFunction` (MCP-135) failed two deploys this way
+  on 2026-11-24 and is now `RefreshFunction`.
