@@ -1,16 +1,21 @@
 import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import type { BedrockRuntimeClient } from '@aws-sdk/client-bedrock-runtime';
-import { runConversation } from './agent.ts';
+import { runConversation, type GeminiClient } from './agent.ts';
 import { AGENT_MODEL_ID, CASES_IN_FLIGHT, ENDPOINT, JUDGE_MODEL_ID, runsNeeded } from './config.ts';
-import { judgeRun } from './judge.ts';
+import { judgeRun, type ClaudeClient } from './judge.ts';
+import type { Keyed } from './keys.ts';
 import type { ToolServer } from './mcp.ts';
 import { mapLimited } from './pacer.ts';
 import { summarise, type RunInfo } from './report.ts';
 import type { Case, CaseResult, RunRecord, TurnRecord } from './types.ts';
 
+export interface Models {
+    agent: Keyed<GeminiClient>;
+    judge: Keyed<ClaudeClient>;
+}
+
 export interface RunDeps {
-    bedrock: BedrockRuntimeClient;
+    models: Models;
     server: ToolServer;
     log: (line: string) => void;
     now?: () => number;
@@ -27,8 +32,8 @@ export const runOnce = async (c: Case, run: number, deps: RunDeps): Promise<RunR
     const turns: TurnRecord[] = [];
     const record: RunRecord = { run, startedAt: new Date(started).toISOString(), durationMs: 0, turns, pass: false };
     try {
-        await runConversation(c, { bedrock: deps.bedrock, server: deps.server, now }, turns);
-        record.verdict = await judgeRun(c, turns, deps.bedrock);
+        await runConversation(c, { gemini: deps.models.agent, server: deps.server, now }, turns);
+        record.verdict = await judgeRun(c, turns, deps.models.judge);
         record.pass = record.verdict.pass;
     } catch (error) {
         record.error = message(error);

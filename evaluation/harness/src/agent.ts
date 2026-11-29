@@ -1,48 +1,59 @@
-import {
-    ConverseCommand,
-    type BedrockRuntimeClient,
-    type ContentBlock,
-    type Message,
-    type Tool,
-} from '@aws-sdk/client-bedrock-runtime';
-import { AGENT_MAX_STEPS, AGENT_MAX_TOKENS, AGENT_MODEL_ID } from './config.ts';
+import type {
+    Content,
+    FunctionCall,
+    FunctionDeclaration,
+    GenerateContentParameters,
+    GenerateContentResponse,
+    Part,
+    Tool,
+} from '@google/genai';
+import { AGENT_MAX_STEPS, AGENT_MODEL_ID } from './config.ts';
+import type { Keyed } from './keys.ts';
 import type { ServerTool, ToolServer } from './mcp.ts';
 import type { Case, ToolCallRecord, TurnRecord } from './types.ts';
+
+// The part of the Gemini SDK client the agent uses.
+export interface GeminiClient {
+    models: { generateContent: (params: GenerateContentParameters) => Promise<GenerateContentResponse> };
+}
 
 export class ConversationError extends Error {
     override readonly name = 'ConversationError';
 }
 
-export const toBedrockTools = (tools: ServerTool[]): Tool[] =>
-    tools.map((t) => ({
-        toolSpec: {
+// The server's tools as function declarations, their JSON schemas passed on as they are.
+export const toGeminiTools = (tools: ServerTool[]): Tool[] => [
+    {
+        functionDeclarations: tools.map((t): FunctionDeclaration => ({
             name: t.name,
-            // Bedrock rejects an empty description.
-            description: t.description || t.name,
-            inputSchema: { json: t.inputSchema as never },
-        },
-    }));
+            ...(t.description ? { description: t.description } : {}),
+            parametersJsonSchema: t.inputSchema,
+        })),
+    },
+];
 
-const answerText = (content: ContentBlock[]): string =>
-    content
-        .map((b) => b.text)
-        .filter((t): t is string => typeof t === 'string')
-        .join('\n\n')
+const answerText = (parts: Part[]): string =>
+    parts
+        .filter((p) => typeof p.text === 'string' && !p.thought)
+        .map((p) => p.text)
+        .join('')
         .trim();
 
 export interface AgentDeps {
-    bedrock: BedrockRuntimeClient;
+    gemini: Keyed<GeminiClient>;
     server: ToolServer;
     now?: () => number;
 }
 
-// Design §10.3: the agent gets the case's turns and the server's tools, and nothing else: no system prompt, no
-// skill, default model settings. Its replies go back into the history unchanged, thinking blocks included. Each
-// turn is pushed to `turns` when it starts and filled in as it goes, so a failure keeps everything up to it.
+// Design §10.3: the agent gets the case's turns and the server's tools, and nothing else: no system instruction,
+// no skill, default model settings. Automatic function calling is off, so every tool call goes through the
+// harness (pacing, records). The model's content goes back into the history unchanged, thought signatures
+// included. Each turn is pushed to `turns` when it starts and filled in as it goes, so a failure keeps everything
+// up to it.
 export const runConversation = async (c: Case, deps: AgentDeps, turns: TurnRecord[]): Promise<void> => {
     const now = deps.now ?? Date.now;
-    const tools = toBedrockTools(deps.server.tools);
-    const messages: Message[] = [];
+    const tools = toGeminiTools(deps.server.tools);
+    const contents: Content[] = [];
     for (const [i, { user }] of c.turns.entries()) {
         const record: TurnRecord = {
             turn: i + 1,
@@ -54,63 +65,69 @@ export const runConversation = async (c: Case, deps: AgentDeps, turns: TurnRecor
             usage: { inputTokens: 0, outputTokens: 0 },
         };
         turns.push(record);
-        messages.push({ role: 'user', content: [{ text: user }] });
+        contents.push({ role: 'user', parts: [{ text: user }] });
         for (;;) {
             if (record.steps === AGENT_MAX_STEPS) {
                 throw new ConversationError(`turn ${record.turn}: no answer after ${AGENT_MAX_STEPS} model calls`);
             }
             record.steps++;
-            const response = await deps.bedrock.send(
-                new ConverseCommand({
-                    modelId: AGENT_MODEL_ID,
-                    messages: [...messages],
-                    toolConfig: { tools },
-                    inferenceConfig: { maxTokens: AGENT_MAX_TOKENS },
+            const response = await deps.gemini((client) =>
+                client.models.generateContent({
+                    model: AGENT_MODEL_ID,
+                    contents: [...contents],
+                    config: { tools, automaticFunctionCalling: { disable: true } },
                 }),
             );
-            record.usage.inputTokens += response.usage?.inputTokens ?? 0;
-            record.usage.outputTokens += response.usage?.outputTokens ?? 0;
-            const message = response.output?.message;
-            if (!message?.content) throw new ConversationError(`turn ${record.turn}: the model returned no message`);
-            messages.push(message);
-            record.stopReason = response.stopReason ?? '';
-            if (response.stopReason === 'tool_use') {
-                const uses = message.content.flatMap((b) => (b.toolUse ? [b.toolUse] : []));
-                if (uses.length === 0) throw new ConversationError(`turn ${record.turn}: tool_use without a tool call`);
-                // Parallel calls run together, and all their results go back in one message.
-                const calls = await Promise.all(
-                    uses.map(async (use): Promise<ToolCallRecord> => {
-                        const startedAt = now();
-                        const outcome = await deps.server.call(use.name ?? '', use.input);
-                        return {
-                            turn: record.turn,
-                            name: use.name ?? '',
-                            input: use.input,
-                            output: outcome.output,
-                            isError: outcome.isError,
-                            startedAt: new Date(startedAt).toISOString(),
-                            durationMs: now() - startedAt,
-                        };
-                    }),
+            const usage = response.usageMetadata;
+            record.usage.inputTokens += usage?.promptTokenCount ?? 0;
+            record.usage.outputTokens += (usage?.candidatesTokenCount ?? 0) + (usage?.thoughtsTokenCount ?? 0);
+            const candidate = response.candidates?.[0];
+            if (!candidate?.content?.parts) {
+                const blocked = response.promptFeedback?.blockReason;
+                record.stopReason = candidate?.finishReason ?? blocked ?? '';
+                throw new ConversationError(
+                    `turn ${record.turn}: the model returned no content (${record.stopReason || 'no reason'})`,
                 );
-                record.toolCalls.push(...calls);
-                messages.push({
-                    role: 'user',
-                    content: calls.map((call, j) => ({
-                        toolResult: {
-                            toolUseId: uses[j].toolUseId,
-                            content: [{ text: call.output || '(empty result)' }],
-                            status: call.isError ? 'error' : 'success',
-                        },
-                    })),
-                });
-                continue;
             }
-            record.answer = answerText(message.content);
-            if (response.stopReason !== 'end_turn') {
+            contents.push(candidate.content);
+            record.stopReason = candidate.finishReason ?? '';
+            const parts = candidate.content.parts;
+            const calls = parts.flatMap((p) => (p.functionCall ? [p.functionCall] : []));
+            if (record.stopReason !== 'STOP') {
+                record.answer = answerText(parts);
                 throw new ConversationError(`turn ${record.turn}: stopped with ${record.stopReason || 'no reason'}`);
             }
-            break;
+            if (calls.length === 0) {
+                record.answer = answerText(parts);
+                break;
+            }
+            // Parallel calls run together, and all their responses go back in one turn.
+            const records = await Promise.all(
+                calls.map(async (call: FunctionCall): Promise<ToolCallRecord> => {
+                    const startedAt = now();
+                    const outcome = await deps.server.call(call.name ?? '', call.args);
+                    return {
+                        turn: record.turn,
+                        name: call.name ?? '',
+                        input: call.args ?? {},
+                        output: outcome.output,
+                        isError: outcome.isError,
+                        startedAt: new Date(startedAt).toISOString(),
+                        durationMs: now() - startedAt,
+                    };
+                }),
+            );
+            record.toolCalls.push(...records);
+            contents.push({
+                role: 'user',
+                parts: records.map((r, j) => ({
+                    functionResponse: {
+                        ...(calls[j].id ? { id: calls[j].id } : {}),
+                        name: r.name,
+                        response: r.isError ? { error: r.output } : { output: r.output },
+                    },
+                })),
+            });
         }
     }
 };

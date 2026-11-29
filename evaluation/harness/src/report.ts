@@ -1,4 +1,4 @@
-import { AGENT_MODEL_ID, ENDPOINT, GATE, JUDGE_MODEL_ID } from './config.ts';
+import { AGENT_MODEL_ID, ENDPOINT, GATE, JUDGE_EFFORT, JUDGE_MODEL_ID } from './config.ts';
 import { RUBRIC_PARTS, type CaseResult, type RubricPart } from './types.ts';
 
 export interface RunInfo {
@@ -21,7 +21,8 @@ export const summarise = (results: CaseResult[], info: RunInfo): string => {
         `# Evaluation ${info.date}-${info.label}`,
         '',
         `- Endpoint: ${ENDPOINT}`,
-        `- Agent: ${AGENT_MODEL_ID} (no system prompt, no skill) · Judge: ${JUDGE_MODEL_ID}`,
+        `- Agent: ${AGENT_MODEL_ID} on the Gemini API (no system instruction, no skill, default settings)`,
+        `- Judge: ${JUDGE_MODEL_ID} on the Claude API (effort ${JUDGE_EFFORT})`,
         `- Runs per case: ${info.runs}; a case passes with at least ${needed} passing runs`,
         '',
         `**${passed} of ${results.length} cases pass.**`,

@@ -1,141 +1,164 @@
-import { beforeEach, describe, expect, it } from '@jest/globals';
-import { BedrockRuntimeClient, ConverseCommand, type ConverseCommandInput } from '@aws-sdk/client-bedrock-runtime';
-import { mockClient } from 'aws-sdk-client-mock';
-import { runConversation, toBedrockTools } from '../src/agent.ts';
+import { describe, expect, it } from '@jest/globals';
+import { runConversation, toGeminiTools } from '../src/agent.ts';
 import { AGENT_MAX_STEPS, AGENT_MODEL_ID } from '../src/config.ts';
 import type { TurnRecord } from '../src/types.ts';
-import { fakeServer, makeCase, TOOLS, textReply, toolReply } from './helpers.ts';
+import { direct, fakeGemini, fakeServer, geminiCalls, geminiText, makeCase, TOOLS } from './helpers.ts';
 
-const bedrockMock = mockClient(BedrockRuntimeClient);
-const bedrock = new BedrockRuntimeClient({ region: 'us-east-1' });
-const inputs = (): ConverseCommandInput[] => bedrockMock.commandCalls(ConverseCommand).map((c) => c.args[0].input);
-
-beforeEach(() => {
-    bedrockMock.reset();
-});
-
-describe('toBedrockTools', () => {
-    it("passes the server's tools on as they are, with the name as a fallback description", () => {
-        expect(toBedrockTools(TOOLS)).toEqual([
+describe('toGeminiTools', () => {
+    it("declares the server's tools with their JSON schemas as they are", () => {
+        expect(toGeminiTools(TOOLS)).toEqual([
             {
-                toolSpec: {
-                    name: 'wb___search_documents',
-                    description: 'Search documents',
-                    inputSchema: { json: TOOLS[0].inputSchema },
-                },
-            },
-            {
-                toolSpec: {
-                    name: 'wb___read_document',
-                    description: 'wb___read_document',
-                    inputSchema: { json: { type: 'object' } },
-                },
+                functionDeclarations: [
+                    {
+                        name: 'wb___search_documents',
+                        description: 'Search documents',
+                        parametersJsonSchema: TOOLS[0].inputSchema,
+                    },
+                    { name: 'wb___read_document', parametersJsonSchema: { type: 'object' } },
+                ],
             },
         ]);
     });
 });
 
 describe('runConversation', () => {
-    it('runs the tool loop with no system prompt and only the server tools', async () => {
-        const calls = toolReply([
-            { id: 't1', name: 'wb___search_documents', input: { query: 'a' } },
-            { id: 't2', name: 'wb___search_documents', input: { query: 'b' } },
+    it('runs the tool loop itself, with no system instruction and only the server tools', async () => {
+        const calls = geminiCalls([
+            { id: 'c1', name: 'wb___search_documents', args: { query: 'a' } },
+            { id: 'c2', name: 'wb___search_documents', args: { query: 'b' } },
         ]);
-        bedrockMock.on(ConverseCommand).resolvesOnce(calls).resolvesOnce(textReply('Here are the documents.'));
+        const gemini = fakeGemini((_, n) => (n === 1 ? calls : geminiText('Here are the documents.')));
         const server = fakeServer((name, args) => ({
-            output: (args as { query: string }).query === 'b' ? '' : `out ${name}`,
+            output: (args as { query: string }).query === 'b' ? 'not found' : `out ${name}`,
             isError: (args as { query: string }).query === 'b',
         }));
         let t = 0;
         const turns: TurnRecord[] = [];
-        await runConversation(makeCase(), { bedrock, server, now: () => (t += 10) }, turns);
+        await runConversation(makeCase(), { gemini: direct(gemini), server, now: () => (t += 10) }, turns);
 
         expect(turns).toHaveLength(1);
         expect(turns[0]).toMatchObject({
             turn: 1,
             answer: 'Here are the documents.',
-            stopReason: 'end_turn',
+            stopReason: 'STOP',
             steps: 2,
-            usage: { inputTokens: 150, outputTokens: 15 },
+            usage: { inputTokens: 200, outputTokens: 30 },
         });
         expect(turns[0].toolCalls.map((c) => [c.input, c.output, c.isError])).toEqual([
             [{ query: 'a' }, 'out wb___search_documents', false],
-            [{ query: 'b' }, '', true],
+            [{ query: 'b' }, 'not found', true],
         ]);
         expect(turns[0].toolCalls[0].durationMs).toBeGreaterThan(0);
         expect(server.calls).toHaveLength(2);
 
-        const [first, second] = inputs();
-        expect(first.modelId).toBe(AGENT_MODEL_ID);
-        expect(first.system).toBeUndefined();
-        expect(first.toolConfig?.tools).toEqual(toBedrockTools(TOOLS));
-        expect(first.toolConfig?.toolChoice).toBeUndefined();
-        // The assistant message (thinking blocks included) is replayed unchanged, then all results in one message.
-        const history = second.messages ?? [];
+        const [first, second] = gemini.requests;
+        expect(first.model).toBe(AGENT_MODEL_ID);
+        // Only the tools, and automatic function calling off: no system instruction, thinking or sampling settings.
+        expect(first.config).toEqual({ tools: toGeminiTools(TOOLS), automaticFunctionCalling: { disable: true } });
+        expect(first.contents).toEqual([{ role: 'user', parts: [{ text: makeCase().turns[0].user }] }]);
+        // The model's content, thought signature included, goes back unchanged, then all responses in one turn.
+        const history = second.contents as unknown[];
         expect(history).toHaveLength(3);
-        expect(history[1]).toEqual(calls.output?.message);
-        expect(history[2].content).toEqual([
-            { toolResult: { toolUseId: 't1', content: [{ text: 'out wb___search_documents' }], status: 'success' } },
-            { toolResult: { toolUseId: 't2', content: [{ text: '(empty result)' }], status: 'error' } },
-        ]);
+        expect(history[1]).toEqual(calls.candidates?.[0].content);
+        expect(history[2]).toEqual({
+            role: 'user',
+            parts: [
+                {
+                    functionResponse: {
+                        id: 'c1',
+                        name: 'wb___search_documents',
+                        response: { output: 'out wb___search_documents' },
+                    },
+                },
+                { functionResponse: { id: 'c2', name: 'wb___search_documents', response: { error: 'not found' } } },
+            ],
+        });
     });
 
-    it('runs the second turn on top of the first', async () => {
-        bedrockMock.on(ConverseCommand).resolvesOnce(textReply('First.')).resolvesOnce(textReply('Second.'));
+    it('runs the second turn on top of the first, and answers calls without an ID', async () => {
+        const gemini = fakeGemini((_, n) =>
+            n === 2
+                ? geminiCalls([{ name: 'wb___read_document', args: {} }])
+                : geminiText(n === 1 ? 'First.' : 'Second.'),
+        );
         const c = makeCase({ turns: [{ user: 'one' }, { user: 'refine those results' }] });
         const turns: TurnRecord[] = [];
-        await runConversation(c, { bedrock, server: fakeServer() }, turns);
+        await runConversation(c, { gemini: direct(gemini), server: fakeServer() }, turns);
 
-        expect(turns.map((t) => [t.turn, t.user, t.answer])).toEqual([
-            [1, 'one', 'First.'],
-            [2, 'refine those results', 'Second.'],
+        expect(turns.map((t) => [t.turn, t.user, t.answer, t.toolCalls.length])).toEqual([
+            [1, 'one', 'First.', 0],
+            [2, 'refine those results', 'Second.', 1],
         ]);
-        const history = inputs()[1].messages ?? [];
-        expect(history.map((m) => m.role)).toEqual(['user', 'assistant', 'user']);
-        expect(history[1].content?.[1]).toEqual({ text: 'First.' });
+        const history = gemini.requests[2].contents as { role: string; parts: Record<string, unknown>[] }[];
+        expect(history.map((m) => m.role)).toEqual(['user', 'model', 'user', 'model', 'user']);
+        expect(history[1].parts).toEqual([
+            { text: 'thinking…', thought: true, thoughtSignature: 'sig-text' },
+            { text: 'First.' },
+        ]);
+        expect(history[4].parts).toEqual([
+            { functionResponse: { name: 'wb___read_document', response: { output: 'ok' } } },
+        ]);
     });
 
-    it('records the turn and fails the run when the model stops for another reason', async () => {
-        bedrockMock.on(ConverseCommand).resolves(textReply('Cut o', 'max_tokens'));
+    it('fails the run on any finish reason but a normal stop, keeping the answer text', async () => {
+        for (const reason of ['MAX_TOKENS', 'SAFETY', 'RECITATION', 'MALFORMED_FUNCTION_CALL']) {
+            const gemini = fakeGemini(() => geminiText('Cut o', reason));
+            const turns: TurnRecord[] = [];
+            await expect(
+                runConversation(makeCase(), { gemini: direct(gemini), server: fakeServer() }, turns),
+            ).rejects.toThrow(`turn 1: stopped with ${reason}`);
+            expect(turns[0]).toMatchObject({ answer: 'Cut o', stopReason: reason });
+        }
+        const noReason = fakeGemini(
+            () => ({ ...geminiText('x'), candidates: [{ content: { role: 'model', parts: [] } }] }) as never,
+        );
+        await expect(
+            runConversation(makeCase(), { gemini: direct(noReason), server: fakeServer() }, []),
+        ).rejects.toThrow('turn 1: stopped with no reason');
+    });
+
+    it('fails on a blocked prompt or empty candidate, and on a turn that never ends', async () => {
+        const blocked = fakeGemini(() => ({ promptFeedback: { blockReason: 'SAFETY' } }) as never);
         const turns: TurnRecord[] = [];
-        await expect(runConversation(makeCase(), { bedrock, server: fakeServer() }, turns)).rejects.toThrow(
-            'turn 1: stopped with max_tokens',
-        );
-        expect(turns[0].answer).toBe('Cut o');
-    });
+        await expect(
+            runConversation(makeCase(), { gemini: direct(blocked), server: fakeServer() }, turns),
+        ).rejects.toThrow('turn 1: the model returned no content (SAFETY)');
+        expect(turns[0].stopReason).toBe('SAFETY');
 
-    it('fails on a missing message, a tool_use without a call, and a turn that never ends', async () => {
-        bedrockMock.on(ConverseCommand).resolves({ stopReason: 'end_turn', $metadata: {} });
-        await expect(runConversation(makeCase(), { bedrock, server: fakeServer() }, [])).rejects.toThrow(
-            'turn 1: the model returned no message',
+        const empty = fakeGemini(() => ({ candidates: [{ finishReason: 'OTHER' }] }) as never);
+        await expect(runConversation(makeCase(), { gemini: direct(empty), server: fakeServer() }, [])).rejects.toThrow(
+            'turn 1: the model returned no content (OTHER)',
         );
+        const nothing = fakeGemini(() => ({}) as never);
+        await expect(
+            runConversation(makeCase(), { gemini: direct(nothing), server: fakeServer() }, []),
+        ).rejects.toThrow('turn 1: the model returned no content (no reason)');
 
-        bedrockMock.reset();
-        bedrockMock.on(ConverseCommand).resolves({ ...toolReply([]), stopReason: 'tool_use' });
-        await expect(runConversation(makeCase(), { bedrock, server: fakeServer() }, [])).rejects.toThrow(
-            'turn 1: tool_use without a tool call',
-        );
-
-        bedrockMock.reset();
-        bedrockMock.on(ConverseCommand).resolves(toolReply([{ id: 't', name: 'wb___search_documents', input: {} }]));
+        const endless = fakeGemini(() => geminiCalls([{ id: 'c', name: 'wb___search_documents', args: {} }]));
         const server = fakeServer();
-        await expect(runConversation(makeCase(), { bedrock, server }, [])).rejects.toThrow(
+        await expect(runConversation(makeCase(), { gemini: direct(endless), server }, [])).rejects.toThrow(
             `turn 1: no answer after ${AGENT_MAX_STEPS} model calls`,
         );
         expect(server.calls).toHaveLength(AGENT_MAX_STEPS);
     });
 
-    it('passes Bedrock errors on to the caller, keeping the tool calls made before them', async () => {
-        bedrockMock
-            .on(ConverseCommand)
-            .resolvesOnce(toolReply([{ id: 't', name: 'wb___search_documents', input: { query: 'a' } }]))
-            .rejects(new Error('ThrottlingException'));
+    it('passes API errors on to the caller, keeping the tool calls made before them', async () => {
+        const gemini = fakeGemini((_, n) => {
+            if (n === 1) return geminiCalls([{ id: 'c', name: 'wb___search_documents', args: { query: 'a' } }]);
+            throw new Error('RESOURCE_EXHAUSTED');
+        });
         const turns: TurnRecord[] = [];
-        await expect(runConversation(makeCase(), { bedrock, server: fakeServer() }, turns)).rejects.toThrow(
-            'ThrottlingException',
-        );
-        expect(turns).toHaveLength(1);
-        expect(turns[0]).toMatchObject({ steps: 2, stopReason: 'tool_use', answer: '' });
+        await expect(
+            runConversation(makeCase(), { gemini: direct(gemini), server: fakeServer() }, turns),
+        ).rejects.toThrow('RESOURCE_EXHAUSTED');
+        expect(turns[0]).toMatchObject({ steps: 2, stopReason: 'STOP', answer: '' });
         expect(turns[0].toolCalls.map((c) => c.input)).toEqual([{ query: 'a' }]);
+    });
+
+    it('records a missing name or arguments as empty', async () => {
+        const gemini = fakeGemini((_, n) => (n === 1 ? geminiCalls([{ id: 'c' } as never]) : geminiText('Done.')));
+        const turns: TurnRecord[] = [];
+        await runConversation(makeCase(), { gemini: direct(gemini), server: fakeServer() }, turns);
+        expect(turns[0].toolCalls[0]).toMatchObject({ name: '', input: {} });
     });
 });

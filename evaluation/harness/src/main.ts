@@ -1,21 +1,22 @@
 import { existsSync, mkdirSync } from 'node:fs';
 import { join, relative } from 'node:path';
-import type { BedrockRuntimeClient } from '@aws-sdk/client-bedrock-runtime';
 import { parseArgs, USAGE, UsageError, type Args } from './args.ts';
 import { loadCases, selectCases } from './cases.ts';
 import {
     AGENT_MODEL_ID,
     CASES_IN_FLIGHT,
+    CLAUDE_KEY,
     ENDPOINT,
+    GEMINI_KEY,
+    JUDGE_EFFORT,
     JUDGE_MODEL_ID,
-    REGION,
     runsNeeded,
     TOOL_CALL_LIMIT,
     TOOL_CALL_WINDOW_MS,
 } from './config.ts';
 import type { ToolServer } from './mcp.ts';
 import { RateLimiter, realClock, type Clock } from './pacer.ts';
-import { runEvaluation } from './run.ts';
+import { runEvaluation, type Models } from './run.ts';
 import type { Case } from './types.ts';
 
 export interface MainDeps {
@@ -24,7 +25,8 @@ export interface MainDeps {
     err: (line: string) => void;
     // UTC date, YYYY-MM-DD.
     today: () => string;
-    createBedrock: () => BedrockRuntimeClient;
+    // Reads both API keys; called only for a real run.
+    createModels: () => Promise<Models>;
     connect: (limiter: RateLimiter) => Promise<ToolServer>;
     clock?: Clock;
 }
@@ -37,8 +39,9 @@ export const planText = (cases: Case[], total: number, args: Args, outDir: strin
     ),
     `  Runs per case: ${args.runs} (a case passes with at least ${runsNeeded(args.runs)})`,
     `  Conversations: ${cases.length * args.runs}, each judged once`,
-    `  Agent: ${AGENT_MODEL_ID} on Bedrock (${REGION}); no system prompt, no skill`,
-    `  Judge: ${JUDGE_MODEL_ID} on Bedrock (${REGION})`,
+    `  Agent: ${AGENT_MODEL_ID} on the Gemini API; no system instruction, no skill, default settings`,
+    `  Judge: ${JUDGE_MODEL_ID} on the Claude API, effort ${JUDGE_EFFORT}`,
+    `  Keys: Secrets Manager ${GEMINI_KEY.secretId.replace(/^.*:secret:/, '')} and ${CLAUDE_KEY.secretId} (read only for a real run)`,
     `  Server: ${ENDPOINT}`,
     `  Pacing: at most ${TOOL_CALL_LIMIT} tool calls per ${TOOL_CALL_WINDOW_MS / 60_000} minutes; at most ${CASES_IN_FLIGHT} cases in flight`,
     `  Results: ${outDir}/`,
@@ -80,7 +83,7 @@ export const main = async (argv: string[], deps: MainDeps): Promise<number> => {
     const outDir = join(deps.evaluationDir, 'results', `${date}-${args.label}`);
     for (const line of planText(selected, cases.length, args, relative(deps.evaluationDir, outDir))) deps.out(line);
     if (args.dryRun) {
-        deps.out('Dry run: nothing was sent to Bedrock or the server.');
+        deps.out('Dry run: no secret was read and nothing was sent to either model or the server.');
         return 0;
     }
     if (existsSync(outDir)) {
@@ -88,8 +91,8 @@ export const main = async (argv: string[], deps: MainDeps): Promise<number> => {
         return 1;
     }
 
+    const models = await deps.createModels();
     const limiter = new RateLimiter(TOOL_CALL_LIMIT, TOOL_CALL_WINDOW_MS, deps.clock ?? realClock);
-    const bedrock = deps.createBedrock();
     const server = await deps.connect(limiter);
     deps.out(`Connected: ${server.tools.length} tools (${server.tools.map((t) => t.name).join(', ')})`);
     mkdirSync(outDir, { recursive: true });
@@ -99,7 +102,7 @@ export const main = async (argv: string[], deps: MainDeps): Promise<number> => {
             args.runs,
             outDir,
             { label: args.label, date, runs: args.runs, fullSet: selected.length === cases.length },
-            { bedrock, server, log: deps.out, now: deps.clock?.now },
+            { models, server, log: deps.out, now: deps.clock?.now },
         );
         deps.out(`${results.filter((r) => r.pass).length} of ${results.length} cases pass. See ${outDir}/summary.md`);
     } finally {

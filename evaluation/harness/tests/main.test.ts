@@ -1,16 +1,23 @@
 import { afterEach, beforeEach, describe, expect, it } from '@jest/globals';
-import { BedrockRuntimeClient, ConverseCommand } from '@aws-sdk/client-bedrock-runtime';
-import { mockClient } from 'aws-sdk-client-mock';
-import { cpSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { main, type MainDeps } from '../src/main.ts';
 import type { RateLimiter } from '../src/pacer.ts';
+import type { Models } from '../src/run.ts';
 import type { CaseResult } from '../src/types.ts';
-import { fakeServer, passingVerdict, textReply, toolReply, verdictReply } from './helpers.ts';
+import {
+    fakeClaude,
+    fakeGemini,
+    fakeModels,
+    fakeServer,
+    geminiCalls,
+    geminiText,
+    passingVerdict,
+    verdictReply,
+} from './helpers.ts';
 
 const EVALUATION_DIR = resolve(__dirname, '..', '..');
-const bedrockMock = mockClient(BedrockRuntimeClient);
 
 let dir: string;
 let out: string[];
@@ -19,7 +26,6 @@ let connected: RateLimiter[];
 
 // A copy of the evaluation set with its own results directory, so nothing is written into the repo.
 beforeEach(() => {
-    bedrockMock.reset();
     dir = mkdtempSync(join(tmpdir(), 'eval-main-'));
     cpSync(join(EVALUATION_DIR, 'case.schema.json'), join(dir, 'case.schema.json'));
     cpSync(join(EVALUATION_DIR, 'cases'), join(dir, 'cases'), {
@@ -32,12 +38,27 @@ beforeEach(() => {
 });
 afterEach(() => rmSync(dir, { recursive: true, force: true }));
 
+// Q1-03: a tool call, then an answer, per run. The judge fails Q1-06 on grounded and passes everything else.
+const scriptedModels = (): Models => {
+    const gemini = fakeGemini((params) =>
+        (params.contents as unknown[]).length === 1
+            ? geminiCalls([{ id: 'c1', name: 'wb___search_documents', args: { query: 'x' } }])
+            : geminiText('Answer [p. 1].'),
+    );
+    const claude = fakeClaude((params) =>
+        String(params.messages[0].content).includes('"id": "Q1-06"')
+            ? verdictReply({ ...passingVerdict, grounded: { pass: false, reason: 'Invented report number.' } })
+            : verdictReply(passingVerdict),
+    );
+    return fakeModels(gemini, claude);
+};
+
 const deps = (overrides: Partial<MainDeps> = {}): MainDeps => ({
     evaluationDir: dir,
     out: (line) => out.push(line),
     err: (line) => err.push(line),
     today: () => '2026-11-29',
-    createBedrock: () => new BedrockRuntimeClient({ region: 'us-east-1' }),
+    createModels: async () => scriptedModels(),
     connect: async (limiter) => {
         connected.push(limiter);
         return fakeServer();
@@ -46,27 +67,29 @@ const deps = (overrides: Partial<MainDeps> = {}): MainDeps => ({
 });
 
 describe('main --dry-run', () => {
-    it('validates every case and prints the plan without calling Bedrock or the server', async () => {
-        const createBedrock = (): BedrockRuntimeClient => {
-            throw new Error('Bedrock must not be created');
+    it('validates every case and prints the plan without reading a secret or calling a model or the server', async () => {
+        const createModels = async (): Promise<Models> => {
+            throw new Error('no key may be read in a dry run');
         };
-        expect(await main(['--dry-run'], deps({ createBedrock }))).toBe(0);
+        expect(await main(['--dry-run'], deps({ createModels }))).toBe(0);
         expect(out[0]).toBe('All 41 cases are valid.');
         const plan = out.join('\n');
         expect(plan).toContain('Cases: 41 of 41');
         expect(plan).toContain('Runs per case: 3 (a case passes with at least 2)');
         expect(plan).toContain('Conversations: 123, each judged once');
         expect(plan).toContain(
-            'Agent: us.anthropic.claude-sonnet-5-5 on Bedrock (us-east-1); no system prompt, no skill',
+            'Agent: gemini-3.8-flash on the Gemini API; no system instruction, no skill, default settings',
         );
-        expect(plan).toContain('Judge: us.anthropic.claude-opus-5-5 on Bedrock (us-east-1)');
+        expect(plan).toContain('Judge: claude-haiku-5-5 on the Claude API, effort high');
+        expect(plan).toContain(
+            'Keys: Secrets Manager wbank-documents-reports-mcp/gemini/access-WdKi1A and wbank-documents-reports-mcp/claude/access (read only for a real run)',
+        );
         expect(plan).toContain('Server: https://worldbank-mcp.manzia.com/mcp');
         expect(plan).toContain('Pacing: at most 200 tool calls per 5 minutes; at most 2 cases in flight');
         expect(plan).toContain('Results: results/2026-11-29-run/');
-        expect(out.at(-1)).toBe('Dry run: nothing was sent to Bedrock or the server.');
+        expect(out.at(-1)).toBe('Dry run: no secret was read and nothing was sent to either model or the server.');
         expect(err).toEqual([]);
         expect(connected).toEqual([]);
-        expect(bedrockMock.calls()).toHaveLength(0);
     });
 
     it('limits the plan with --case and --runs', async () => {
@@ -114,23 +137,6 @@ describe('main arguments', () => {
 
 describe('main run', () => {
     it('runs the selected cases, writes one JSON file per case and the summary', async () => {
-        // Q1-03: tool call, answer, verdict; per run. Q1-06: answers but the judge fails grounded.
-        bedrockMock
-            .on(ConverseCommand)
-            .callsFake((input: { modelId: string; messages: { content: { text?: string }[] }[] }) => {
-                const first = input.messages[0].content[0].text ?? '';
-                if (input.modelId.includes('opus')) {
-                    return first.includes('"id": "Q1-06"')
-                        ? verdictReply({
-                              ...passingVerdict,
-                              grounded: { pass: false, reason: 'Invented report number.' },
-                          })
-                        : verdictReply(passingVerdict);
-                }
-                return input.messages.length === 1
-                    ? toolReply([{ id: 't1', name: 'wb___search_documents', input: { query: 'x' } }])
-                    : textReply('Answer [p. 1].');
-            });
         expect(await main(['--case', 'Q1-03,Q1-06', '--runs', '3', '--label', 'test'], deps())).toBe(0);
 
         expect(connected).toHaveLength(1);
@@ -140,20 +146,22 @@ describe('main run', () => {
         expect(q103).toMatchObject({
             id: 'Q1-03',
             endpoint: 'https://worldbank-mcp.manzia.com/mcp',
-            agentModel: 'us.anthropic.claude-sonnet-5-5',
-            judgeModel: 'us.anthropic.claude-opus-5-5',
+            agentModel: 'gemini-3.8-flash',
+            judgeModel: 'claude-haiku-5-5',
             runsNeeded: 2,
             passes: 3,
             pass: true,
         });
         expect(q103.runs).toHaveLength(3);
-        expect(q103.runs[0].turns[0]).toMatchObject({ answer: 'Answer [p. 1].', steps: 2 });
+        expect(q103.runs[0].turns[0]).toMatchObject({ answer: 'Answer [p. 1].', steps: 2, stopReason: 'STOP' });
         expect(q103.runs[0].turns[0].toolCalls[0]).toMatchObject({ name: 'wb___search_documents', output: 'ok' });
         expect(q103.runs[0].verdict?.parts.grounded.pass).toBe(true);
         const q106 = JSON.parse(readFileSync(join(outDir, 'Q1-06.json'), 'utf8')) as CaseResult;
         expect(q106).toMatchObject({ passes: 0, pass: false });
 
         const summary = readFileSync(join(outDir, 'summary.md'), 'utf8');
+        expect(summary).toContain('- Agent: gemini-3.8-flash on the Gemini API');
+        expect(summary).toContain('Judge: claude-haiku-5-5 on the Claude API');
         expect(summary).toContain('**1 of 2 cases pass.**');
         expect(summary).not.toContain('Launch gate');
         expect(summary).toContain('| Q1-06 | Q1.6 | search_and_retrieve | none | 0 of 3 | **fail** | grounded |');
@@ -165,8 +173,14 @@ describe('main run', () => {
     });
 
     it('records a run that errors and carries on', async () => {
-        bedrockMock.on(ConverseCommand).rejects(new Error('model unavailable'));
-        expect(await main(['--case', 'Q1-03', '--runs', '1'], deps())).toBe(0);
+        const gemini = fakeGemini(() => {
+            throw new Error('model unavailable');
+        });
+        const models = fakeModels(
+            gemini,
+            fakeClaude(() => verdictReply(passingVerdict)),
+        );
+        expect(await main(['--case', 'Q1-03', '--runs', '1'], deps({ createModels: async () => models }))).toBe(0);
         const result = JSON.parse(
             readFileSync(join(dir, 'results', '2026-11-29-run', 'Q1-03.json'), 'utf8'),
         ) as CaseResult;
@@ -174,6 +188,15 @@ describe('main run', () => {
         expect(result.runs[0].turns).toMatchObject([{ turn: 1, steps: 1, answer: '', toolCalls: [] }]);
         expect(result.runs[0].verdict).toBeUndefined();
         expect(out).toContain('Q1-03 run 1/1: error (Error: model unavailable)');
+    });
+
+    it('stops before connecting when a key cannot be read', async () => {
+        const createModels = async (): Promise<Models> => {
+            throw new Error('secret wbank-documents-reports-mcp/claude/access has no claude-api-key');
+        };
+        await expect(main(['--case', 'Q1-03'], deps({ createModels }))).rejects.toThrow('has no claude-api-key');
+        expect(connected).toEqual([]);
+        expect(existsSync(join(dir, 'results'))).toBe(false);
     });
 
     it('refuses to overwrite an existing results directory', async () => {

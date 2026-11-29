@@ -10,7 +10,7 @@ export interface Args {
 
 export const USAGE = `Usage: npm run eval -- [--dry-run] [--case <ID>]... [--runs <n>] [--label <name>]
 
-  --dry-run       Validate every case and print the run plan; calls neither Bedrock nor the server.
+  --dry-run       Validate every case and print the run plan; reads no secret, calls no model or server.
   --case <ID>     Run only this case (e.g. Q3-11). Repeat it, or separate IDs with commas.
   --runs <n>      Runs per case (default ${DEFAULT_RUNS}, at most ${MAX_RUNS}).
   --label <name>  Results go to results/<date>-<name>/ (default "${DEFAULT_LABEL}"; letters, digits, dashes).`;

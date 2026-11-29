@@ -1,17 +1,24 @@
-import { beforeEach, describe, expect, it } from '@jest/globals';
-import { BedrockRuntimeClient, ConverseCommand, type ConverseCommandInput } from '@aws-sdk/client-bedrock-runtime';
-import { mockClient } from 'aws-sdk-client-mock';
+import { describe, expect, it } from '@jest/globals';
 import { JUDGE_MODEL_ID, JUDGE_TOOL_OUTPUT_BUDGET } from '../src/config.ts';
-import { buildJudgePrompt, JUDGE_SYSTEM, judgeRun, outputCap, parseVerdict, verdictTool } from '../src/judge.ts';
-import { makeCase, passingVerdict, textReply, turnRecord, verdictReply } from './helpers.ts';
-
-const bedrockMock = mockClient(BedrockRuntimeClient);
-const bedrock = new BedrockRuntimeClient({ region: 'us-east-1' });
-const inputs = (): ConverseCommandInput[] => bedrockMock.commandCalls(ConverseCommand).map((c) => c.args[0].input);
-
-beforeEach(() => {
-    bedrockMock.reset();
-});
+import {
+    buildJudgePrompt,
+    JUDGE_SYSTEM,
+    judgeRequest,
+    judgeRun,
+    outputCap,
+    parseVerdict,
+    VERDICT_SCHEMA,
+} from '../src/judge.ts';
+import {
+    claudeRefusal,
+    claudeReply,
+    direct,
+    fakeClaude,
+    makeCase,
+    passingVerdict,
+    turnRecord,
+    verdictReply,
+} from './helpers.ts';
 
 describe('outputCap', () => {
     it('leaves outputs whole within the budget', () => {
@@ -108,46 +115,63 @@ describe('parseVerdict', () => {
 });
 
 describe('judgeRun', () => {
-    it('asks Opus with the rubric system prompt and the verdict tool, without forcing it', async () => {
-        bedrockMock.on(ConverseCommand).resolves(verdictReply(passingVerdict));
-        const verdict = await judgeRun(makeCase(), [turnRecord()], bedrock);
+    it('asks Haiku 5.5 at high effort for a verdict in the record_verdict structure, with no sampling settings', async () => {
+        const claude = fakeClaude(() => verdictReply(passingVerdict));
+        const verdict = await judgeRun(makeCase(), [turnRecord()], direct(claude));
         expect(verdict.pass).toBe(true);
-        const [input] = inputs();
-        expect(input.modelId).toBe(JUDGE_MODEL_ID);
-        expect(input.system).toEqual([{ text: JUDGE_SYSTEM }]);
-        expect(input.toolConfig).toEqual({ tools: [verdictTool], toolChoice: { auto: {} } });
-        expect(input.messages?.[0].content?.[0].text).toBe(buildJudgePrompt(makeCase(), [turnRecord()]));
+        const [request] = claude.requests;
+        expect(request).toEqual(judgeRequest(makeCase(), [turnRecord()]));
+        expect(request).toEqual({
+            model: JUDGE_MODEL_ID,
+            max_tokens: 16_000,
+            system: JUDGE_SYSTEM,
+            messages: [{ role: 'user', content: buildJudgePrompt(makeCase(), [turnRecord()]) }],
+            output_config: { effort: 'high', format: { type: 'json_schema', schema: VERDICT_SCHEMA } },
+        });
+        expect(VERDICT_SCHEMA.required).toEqual(['right_sources', 'grounded', 'complete', 'scoped', 'summary']);
+        for (const field of ['temperature', 'top_p', 'top_k', 'thinking', 'tools', 'tool_choice']) {
+            expect(request).not.toHaveProperty(field);
+        }
     });
 
-    it('asks again when the judge answers in text or sends a malformed verdict', async () => {
-        bedrockMock
-            .on(ConverseCommand)
-            .resolvesOnce(textReply('It passes.'))
-            .resolvesOnce(verdictReply(passingVerdict));
-        expect((await judgeRun(makeCase(), [turnRecord()], bedrock)).pass).toBe(true);
-        expect(inputs()[1].messages?.[2].content).toEqual([{ text: 'Record your verdict by calling record_verdict.' }]);
-
-        bedrockMock.reset();
-        bedrockMock
-            .on(ConverseCommand)
-            .resolvesOnce(verdictReply({ summary: 'x' }, 'bad'))
-            .resolvesOnce(verdictReply(passingVerdict));
-        expect((await judgeRun(makeCase(), [turnRecord()], bedrock)).pass).toBe(true);
-        expect(inputs()[1].messages?.[2].content?.[0].toolResult).toMatchObject({ toolUseId: 'bad', status: 'error' });
-    });
-
-    it('fails after two attempts without a valid verdict, or with no message', async () => {
-        bedrockMock.on(ConverseCommand).resolves(textReply('No.'));
-        await expect(judgeRun(makeCase(), [turnRecord()], bedrock)).rejects.toThrow(
-            'no valid verdict after 2 attempts: no record_verdict call (stop reason end_turn)',
+    it('asks once more after a malformed or cut-off verdict', async () => {
+        const claude = fakeClaude((_, n) =>
+            n === 1 ? claudeReply('{"grounded": ', 'max_tokens') : verdictReply(passingVerdict),
         );
-        bedrockMock.reset();
-        bedrockMock.on(ConverseCommand).resolves({ $metadata: {} });
-        await expect(judgeRun(makeCase(), [turnRecord()], bedrock)).rejects.toThrow('the judge returned no message');
-        bedrockMock.reset();
-        bedrockMock.on(ConverseCommand).resolves(verdictReply({}));
-        await expect(judgeRun(makeCase(), [turnRecord()], bedrock)).rejects.toThrow(
+        expect((await judgeRun(makeCase(), [turnRecord()], direct(claude))).pass).toBe(true);
+        expect(claude.requests).toHaveLength(2);
+        expect(claude.requests[1]).toEqual(claude.requests[0]);
+
+        const incomplete = fakeClaude((_, n) =>
+            n === 1 ? verdictReply({ summary: 'x' }) : verdictReply(passingVerdict),
+        );
+        expect((await judgeRun(makeCase(), [turnRecord()], direct(incomplete))).pass).toBe(true);
+    });
+
+    it('fails after two attempts without a valid verdict', async () => {
+        const text = fakeClaude(() => claudeReply('It passes.'));
+        await expect(judgeRun(makeCase(), [turnRecord()], direct(text))).rejects.toThrow(
+            'no valid verdict after 2 attempts: not JSON (stop reason end_turn)',
+        );
+        const empty = fakeClaude(() => verdictReply({}));
+        await expect(judgeRun(makeCase(), [turnRecord()], direct(empty))).rejects.toThrow(
             'no valid verdict after 2 attempts: no pass/reason for right_sources, grounded, complete, scoped',
+        );
+        const noReason = fakeClaude(() => ({ ...claudeReply('x'), stop_reason: null }));
+        await expect(judgeRun(makeCase(), [turnRecord()], direct(noReason))).rejects.toThrow(
+            'not JSON (stop reason none)',
+        );
+    });
+
+    it('treats a refusal as a judge error at once', async () => {
+        const claude = fakeClaude(() => claudeRefusal('general_harms'));
+        await expect(judgeRun(makeCase(), [turnRecord()], direct(claude))).rejects.toThrow(
+            'the judge refused (general_harms)',
+        );
+        expect(claude.requests).toHaveLength(1);
+        const uncategorised = fakeClaude(() => claudeRefusal(null));
+        await expect(judgeRun(makeCase(), [turnRecord()], direct(uncategorised))).rejects.toThrow(
+            'the judge refused (no category)',
         );
     });
 });
