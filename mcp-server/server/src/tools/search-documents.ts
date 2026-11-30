@@ -4,7 +4,14 @@ import type { HaikuOptions } from '../haiku/client';
 import { MAX_QUERY_CHARS, MAX_VARIANTS, reformulateQuery, variantOf } from '../haiku/reformulate';
 import { isUpstreamError } from '../upstream/errors';
 import type { DocumentRecord, FacetValue, ProvenanceRecord } from '../upstream/normalise';
-import { DATE_CEILING, DATE_FLOOR, MAX_OFFSET, type ParamValue, type QueryParams } from '../upstream/params';
+import {
+    DATE_CEILING,
+    DATE_FLOOR,
+    MAX_LIST_LENGTH,
+    MAX_OFFSET,
+    type ParamValue,
+    type QueryParams,
+} from '../upstream/params';
 import { searchWds, type SearchResult } from '../upstream/search';
 import { openUpstream, type Upstream } from '../upstream/transport';
 import { VOCABULARY_LISTS, type Vocabulary } from '../vocabulary/format';
@@ -150,6 +157,45 @@ export const resolveInputs = async (requests: readonly TermRequest[], deps: Sear
         }
         out.freeText.push(...freeTextOf(resolutions));
         out.interpretedAs.push(...resolutions.map((r) => r.interpretedAs));
+    }
+    return out;
+};
+
+const FILTER_LABELS: Record<string, string> = {
+    count_exact: 'countries',
+    admreg_exact: 'regions',
+    docty_exact: 'document types',
+    lang_exact: 'languages',
+    countryshortname_exact: 'countries',
+    regionname_exact: 'regions',
+    status_exact: 'statuses',
+    sector_exact: 'sectors',
+    theme_exact: 'themes',
+};
+
+// A filter whose values don't fit in one request keeps those that fit, in order, and says which were left out,
+// instead of the request being refused (MCP-161: "Energy" is every energy sector, in two taxonomies).
+export const fitFilters = (filters: Record<string, string[]>, notes: string[]): Record<string, string[]> => {
+    const out: Record<string, string[]> = {};
+    for (const [parameter, values] of Object.entries(filters)) {
+        const kept: string[] = [];
+        const left: string[] = [];
+        let length = -1;
+        for (const value of values) {
+            if (length + 1 + value.length <= MAX_LIST_LENGTH) {
+                kept.push(value);
+                length += 1 + value.length;
+            } else {
+                left.push(value);
+            }
+        }
+        out[parameter] = kept;
+        if (left.length) {
+            const label = FILTER_LABELS[parameter] ?? parameter;
+            notes.push(
+                `${left.length} of the ${values.length} ${label} did not fit in one request (the API takes about ${number(MAX_LIST_LENGTH)} characters) and were left out: ${left.join('; ')}. To include them, call again with a narrower term or name them.`,
+            );
+        }
     }
     return out;
 };
@@ -870,6 +916,7 @@ export const runSearchDocuments = async (
             ],
             deps,
         );
+        resolved.filters = fitFilters(resolved.filters, resolved.interpretedAs);
         const keywords = await keywordSearches(input.query, resolved.freeText, deps, {
             reformulate: !input.group_by_stage,
             given: input.group_by_stage ? undefined : input.keyword_variants,

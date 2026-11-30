@@ -5,6 +5,7 @@ import {
     ALLOWED_PARAMETERS,
     DATE_CEILING,
     DATE_FLOOR,
+    MAX_LIST_LENGTH,
     MAX_VALUE_LENGTH,
     buildQuery,
     type QueryParams,
@@ -177,6 +178,17 @@ describe('values', () => {
         refused('wds', { qterm: 'roads\nfl=*' });
         refused('wds', { qterm: 'x'.repeat(MAX_VALUE_LENGTH + 1) });
         expect(buildQuery('wds', { qterm: 'x'.repeat(MAX_VALUE_LENGTH) }).params.qterm).toHaveLength(MAX_VALUE_LENGTH);
+    });
+
+    it('allow longer list filters, up to their own cap (MCP-161)', () => {
+        const values = (n: number) =>
+            Array.from({ length: n }, (_, i) => `Sector name number ${String(i).padStart(5, '0')}`);
+        // 24 characters each, 25 with the separator: 80 values are 1,999 characters.
+        expect(buildQuery('projects', { sector_exact: values(80) }).params.sector_exact).toHaveLength(1999);
+        expect(buildQuery('wds', { count_exact: values(80) }).params.count_exact).toHaveLength(1999);
+        refused('projects', { sector_exact: values(81) });
+        refused('wds', { authr: 'x'.repeat(MAX_VALUE_LENGTH + 1) });
+        expect(MAX_LIST_LENGTH).toBe(2000);
     });
 
     it('check dates and years', () => {

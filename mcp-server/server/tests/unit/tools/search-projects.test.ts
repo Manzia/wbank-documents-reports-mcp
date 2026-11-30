@@ -300,6 +300,94 @@ describe('search_projects: search and term handling (MCP-161)', () => {
     });
 });
 
+// Energy sectors as the Projects API v3 facet names them (2026-11-30).
+const ENERGY = [
+    'FY17 - Other Energy and Extractives',
+    'FY17 - Energy Transmission and Distribution',
+    'Power',
+    'FY17 - Public Administration - Energy and Extractives',
+    'FY17 - Renewable Energy Solar',
+    'FY17 - Oil and Gas',
+    'FY17 - Renewable Energy Biomass',
+    'FY17 - Renewable Energy Wind',
+    'FY17 - Renewable Energy Geothermal',
+    'FY17 - Mining',
+    'Energy Networks and Storage',
+    '(Historic)Hydro',
+    'Renewable energy',
+    'FY17 - Renewable Energy Hydro',
+    'Public Administration - Energy',
+    '(Historic)Distribution and transmission',
+    '(Historic)Thermal',
+    'FY17 - Non-Renewable Energy Generation',
+    'Non-Renewable Energy Generation',
+    'Oil and gas',
+    'Mining',
+    'Other Energy and Extractives',
+    '(Historic)Oil and gas',
+    '(Historic)Coal',
+    '(Historic)Power',
+];
+
+describe('search_projects: broad sectors (MCP-161, check 5)', () => {
+    const addSectors = (values: string[]) =>
+        vocabulary.lists.projects.sectors.values.push(...values.map((value) => ({ value, count: 10 })));
+
+    it('Q3-06, Q4-09: "Energy" is searched as every energy sector, longer than 500 characters, not refused', async () => {
+        addSectors([...ENERGY, 'FY17 - Energy Networks and Storage']);
+        scriptHaiku({ choose: { Energy: ENERGY } });
+        const { result, output, requests } = await run({ sector: 'Energy', status: 'Closed' }, [
+            [() => true, 'projects-south-asia-rural-water'],
+        ]);
+        expect(result.isError).toBeUndefined();
+        const sent = requests[0].sector_exact.split('^');
+        // Each listed twin right after its own name.
+        expect(sent.indexOf('FY17 - Energy Networks and Storage')).toBe(
+            sent.indexOf('Energy Networks and Storage') + 1,
+        );
+        expect(new Set(sent)).toEqual(new Set([...ENERGY, 'FY17 - Energy Networks and Storage']));
+        expect(requests[0].sector_exact.length).toBeGreaterThan(500);
+        expect(output).toContain(
+            "'Energy' is not a World Bank sector; searched the sectors FY17 - Other Energy and Extractives, FY17 - Energy Transmission and Distribution, Power,",
+        );
+        expect(output).toContain('and 15 more.');
+        expect(output).not.toContain('did not fit');
+    });
+
+    it('keeps the values that fit in one request and says which were left out', async () => {
+        const many = Array.from(
+            { length: 60 },
+            (_, i) => `Energy sector number ${String(i).padStart(2, '0')} with a long name`,
+        );
+        addSectors(many);
+        scriptHaiku({ choose: { Energy: many } });
+        const { result, output, requests } = await run({ sector: 'Energy' }, [
+            [() => true, 'projects-south-asia-rural-water'],
+        ]);
+        expect(result.isError).toBeUndefined();
+        const sent = requests[0].sector_exact;
+        expect(sent.length).toBeLessThanOrEqual(2000);
+        const kept = sent.split('^');
+        expect(kept).toEqual(many.slice(0, kept.length));
+        expect(output).toContain(
+            `${60 - kept.length} of the 60 sectors did not fit in one request (the API takes about 2,000 characters) and were left out: ${many.slice(kept.length).join('; ')}. To include them, call again with a narrower term or name them.`,
+        );
+    });
+
+    it('summarises many other-taxonomy names in one note', async () => {
+        const current = ['Power', 'Mining', 'Oil and gas', 'Renewable energy'];
+        addSectors([...current, ...current.map((v) => `FY17 - ${v}`)]);
+        scriptHaiku({ choose: { Energy: current } });
+        const { output, requests } = await run({ sector: 'Energy' }, [[() => true, 'projects-south-asia-rural-water']]);
+        expect(requests[0].sector_exact).toBe(
+            'Power^FY17 - Power^Mining^FY17 - Mining^Oil and gas^FY17 - Oil and gas^Renewable energy^FY17 - Renewable energy',
+        );
+        expect(output).toContain(
+            '4 sectors also match their name in the other taxonomy: the Projects API names sectors in two taxonomies (the older one starts "FY17 - "), so both are searched.',
+        );
+    });
+});
+
 describe('search_projects: sector and theme taxonomies (MCP-160)', () => {
     const withBoth = () => {
         vocabulary.lists.projects.sectors.values.push({ value: 'FY17 - Health', count: 2168 });

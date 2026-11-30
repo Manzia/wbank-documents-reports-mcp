@@ -72,6 +72,10 @@ export const FACET_FIELDS: Record<Api, ReadonlySet<string>> = {
 export const MAX_ROWS = 1000;
 export const MAX_OFFSET = 100_000;
 export const MAX_VALUE_LENGTH = 500;
+// A list filter (`*_exact`, values joined by ^) may be longer: a broad sector is many sector names, and v3 has no
+// major-sector filter (MCP-161). Live 2026-11-30: 2,000 characters work in both APIs, with a 450-character qterm;
+// a 4,000-character sector_exact gets HTTP 404.
+export const MAX_LIST_LENGTH = 2_000;
 
 // `strdate` without `enddate` returns a different set (MCP-102 F5), so both are always sent. Dates before the
 // World Bank existed are placeholders (year 1, 1900-01-01) and are left out of an open-ended range. Oldest first
@@ -125,7 +129,8 @@ const text = (api: Api, name: string, value: string | number | readonly string[]
         }
     }
     const joined = parts.join('^');
-    if (joined.length > MAX_VALUE_LENGTH) refuse(api, `'${name}' is longer than ${MAX_VALUE_LENGTH} characters.`);
+    const max = name.endsWith('_exact') ? MAX_LIST_LENGTH : MAX_VALUE_LENGTH;
+    if (joined.length > max) refuse(api, `'${name}' is longer than ${max} characters.`);
     return joined;
 };
 

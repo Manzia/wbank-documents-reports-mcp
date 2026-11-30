@@ -17,6 +17,7 @@ import {
     dateWindow,
     echoLine,
     failure,
+    fitFilters,
     field,
     joinParts,
     keywordSearches,
@@ -142,17 +143,26 @@ const withOtherTaxonomy = async (
     const out = { ...filters };
     const notes: string[] = [];
     for (const parameter of wanted as (keyof typeof TAXONOMY_LISTS)[]) {
-        const listed = new Set(vocabulary.lists.projects[TAXONOMY_LISTS[parameter]].values.map((v) => v.value));
-        const values = [...filters[parameter]];
+        const list = TAXONOMY_LISTS[parameter];
+        const listed = new Set(vocabulary.lists.projects[list].values.map((v) => v.value));
+        const given = new Set(filters[parameter]);
+        // Each other name right after its own, so a filter cut to fit (fitFilters) loses whole pairs.
+        const values: string[] = [];
+        const twins: [string, string][] = [];
         for (const value of filters[parameter]) {
+            if (!values.includes(value)) values.push(value);
             const other = value.startsWith(OLDER_TAXONOMY)
                 ? value.slice(OLDER_TAXONOMY.length)
                 : `${OLDER_TAXONOMY}${value}`;
-            if (!listed.has(other) || values.includes(other)) continue;
+            if (!listed.has(other) || given.has(other) || values.includes(other)) continue;
             values.push(other);
-            notes.push(
-                `'${value}' also matches ${other}: the Projects API names ${TAXONOMY_LISTS[parameter]} in two taxonomies (the older one starts "${OLDER_TAXONOMY}"), so both are searched.`,
-            );
+            twins.push([value, other]);
+        }
+        const why = `the Projects API names ${list} in two taxonomies (the older one starts "${OLDER_TAXONOMY}"), so both are searched.`;
+        if (twins.length > 3) {
+            notes.push(`${twins.length} ${list} also match their name in the other taxonomy: ${why}`);
+        } else {
+            for (const [value, other] of twins) notes.push(`'${value}' also matches ${other}: ${why}`);
         }
         out[parameter] = values;
     }
@@ -288,6 +298,7 @@ export const runSearchProjects = async (
         const taxonomy = await withOtherTaxonomy(resolved.filters, deps);
         resolved.filters = taxonomy.filters;
         resolved.interpretedAs.push(...taxonomy.notes);
+        resolved.filters = fitFilters(resolved.filters, resolved.interpretedAs);
         const keywords = await keywordSearches(input.query, resolved.freeText, deps, {
             given: input.keyword_variants,
         });
