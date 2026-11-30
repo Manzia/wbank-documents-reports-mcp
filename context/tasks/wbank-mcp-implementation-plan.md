@@ -12,7 +12,7 @@
 
 ## 1. Summary
 
-- **25 tasks** (`MCP-100` … `MCP-180`) in waves 0–6: **18 local, 7 human. No cloud tasks.** This
+- **23 tasks** (`MCP-100` … `MCP-180`) in waves 0–6: **16 local, 7 human. No cloud tasks.** This
   project runs Claude Code sessions **on Roy's Mac only**: no cloud sessions, scheduled tasks, routines
   or remote agents (§2.1).
 - **One dispatcher, no manual assignment.** `scripts/dispatch/dispatch-local.sh` is run every 15
@@ -35,7 +35,7 @@
   the three web apps, reviewing evaluation results, sign-off, the least-privilege switch).
 - **Peak parallelism:** waves 1–3 overlap. The evaluation set (MCP-120) runs alongside the skeleton,
   and the search and reading tools (MCP-132, MCP-133) run in parallel. `local_capacity` is 2.
-- **Critical path:** 100 → 101 → 102 → 112 → 113 → 114 → 135 → 140 → 150 → 151 → 170 → 171 → 172.
+- **Critical path:** 100 → 101 → 102 → 112 → 113 → 114 → 135 → 140 → 150 → 170 → 172.
   The NS delegation (MCP-111) and the tool code (MCP-130…134) must be ready by the time their
   dependants reach the front.
 
@@ -143,8 +143,8 @@ What remains outside the guard:
 | G13 | **`claude agents` lists every project's background sessions** on the Mac | `claude agents --json` shows other repos' sessions | The dispatcher keeps only sessions whose `cwd` is under `<repo>/.claude/worktrees/`, so other projects' sessions never use this project's capacity. It doesn't pass `--cwd`: that flag matches a session's project (the repo root), so `--cwd <repo>/.claude/worktrees` listed nothing and running sessions looked stopped (2026-11-23). |
 | G14 | **Background sessions get the background service's environment, not the caller's** | Reference project, 2026-10-30: sessions ran with another task's credentials | Credentials and token go in a per-session settings file (`~/.wbank-mcp-dispatch/sessions/<ID>.json`, mode 600, unreadable by sessions); `claude` itself runs with no `AWS_*` or `GH_TOKEN`. |
 | G15 | **Sessions act as your GitHub user**, so GitHub doesn't notify you of their PRs | The token is yours | macOS notifications for blocked and stale sessions; bookmark the "ready to review" search (runbook §5). |
-| G16 | **Evaluation runs hit the public endpoint from your Mac's IP** | Design §8.1: 300 requests per 5 minutes per IP | The harness paces tool calls to stay under 200 per 5 minutes (MCP-121). In the first week the per-IP rules only count. |
-| G17 | **Evaluation runs cost API spend** (Gemini 3.8 Flash as the agent on the Gemini API, Haiku 5.5 as the judge on the Claude API; 41 cases × 3 runs) and **need the two API keys** | Design §10.3 | You run them on your Mac (MCP-150, MCP-171 and fix-task re-runs); sessions can't read the keys or reach the APIs. Never scheduled or in CI (A7 rejected). |
+| G16 | **Evaluation runs hit the public endpoint from your Mac's IP** | Design §8.1: 300 requests per 5 minutes per IP | The harness paces tool calls to stay under 200 per 5 minutes (MCP-121). Until hardening (MCP-170) the per-IP rules only count. |
+| G17 | **Evaluation runs cost API spend** (Gemini 3.8 Flash as the agent on the Gemini API, Haiku 5.5 as the judge on the Claude API; one full run of 41 cases × 3, and a launch sample of 11 × 3) and **need the two API keys** | Design §10.3 | You run them on your Mac (MCP-150, the fix-task re-runs and MCP-172's sample); sessions can't read the keys or reach the APIs. Never scheduled or in CI (A7 rejected). |
 | G18 | **`documents1.worldbank.org` access could change** | Design §12, top risk | MCP-102 checks it first; any failure there is reported to you before the tool code depends on it. |
 | G19 | **Upstream content is untrusted** (World Bank document text, API fields) | Design §7 | Sessions treat it as data. Unit tests use recorded fixtures, never the network. |
 | G20 | **A stalled session looks taken forever** (crashed, or waiting on a question) | — | Stale check: no commit and no PR activity for `stale_hours` → notification. Blocked sessions also notify. The dispatcher never restarts a task from scratch. |
@@ -171,9 +171,9 @@ What remains outside the guard:
              │
  Wave 4   local (infra): 135 vocabulary snapshot (from 114, 130) ─► 140 rate limits + monitoring (from 115)
              │
- Wave 5   human: 150 evaluation run 1 (needs 121, 134, 140) ─► human: 151 review ─► fix tasks 16x (added by you)
+ Wave 5   human: 150 evaluation run 1 + review (needs 121, 134, 140) ─► fix tasks 16x (added by you)
              │
- Wave 6   local: 170 hardening (infra) ─► human: 171 launch evaluation ─► 172 acceptance + sign-off ─► 180 least privilege
+ Wave 6   local: 170 hardening (infra) ─► human: 172 launch sample + acceptance + sign-off ─► 180 least privilege
 ```
 
 ---
@@ -414,7 +414,8 @@ the alias record.
 3. The web ACL has the four rules of design §8.1 in order: IP reputation (Block); per-IP tier for the
    AI-platform IP sets built from `mcp-server/waf/ai-platform-ranges.json`, 3,000 per 5 minutes; per-IP
    tier for everyone else, 300 per 5 minutes; body over 64 KB (Block). **Rules 2 and 3 are in COUNT.**
-   The PR records the deploy date, which starts the one-week COUNT period (MCP-170).
+   The PR records the deploy date, which starts the COUNT period. It ends when MCP-150's full run
+   has finished (MCP-170).
 4. An alias record in that zone points `worldbank-mcp.manzia.com` at the distribution. Output: `McpEndpoint` =
    `https://worldbank-mcp.manzia.com/mcp`.
 
@@ -695,36 +696,29 @@ monthly AWS Budgets alert.
 
 | ID | Title | Runs | Depends on | Infra |
 |---|---|---|---|---|
-| MCP-150 | Evaluation run 1 and failure analysis | 👤 (after deploy) | 121, 134, 140 | no |
-| MCP-151 | Review evaluation run 1 | 👤 | 150 | no |
+| MCP-150 | Evaluation run 1, failure analysis and review | 👤 (after deploy) | 121, 134, 140 | no |
 
-#### MCP-150 — Evaluation run 1 and failure analysis (👤, after deploy)
+#### MCP-150 — Evaluation run 1, failure analysis and review (👤, after deploy)
 
 Yours, on your Mac (design §10.3, "Where it runs"; OPS-004): sessions can't read the model API keys.
 A session can help with the failure analysis from the committed results if you ask it to.
+*Changed 2026-11-29 (OPS-005): includes the review, formerly MCP-151.*
 
-**Owns:** `evaluation/results/<date>-run1/`; record.
+**Owns:** `evaluation/results/<date>-run1/`; record; new fix tasks in this plan (§5.8, IDs MCP-160
+onwards) and in `wbank-mcp-tasks.yaml`, and their place before MCP-170 in `depends`.
 
 **Acceptance:**
 1. One full run (41 cases × 3) against the production endpoint, at the deployed commit named in the
    record.
 2. The record: the pass count against the gate (37 of 41), and for each failing case the rubric part
    that failed, the likely cause (tool, guidance, term resolution, upstream, judge) and a proposed fix with the
-   task it would belong to. **No fixes in this task.**
-3. The record lists 25% of the passing cases, chosen at random, for your spot check.
+   task it would belong to. **No code fixes in this task.**
+3. You have reviewed every failure and 25% of the passing cases, chosen at random (design §10.3).
+   The record lists the sample and notes any verdict you overturned.
+4. Each fix you want is a task with Owns and acceptance checks, added to the plan and the task file
+   by this PR. MCP-170 depends on all of them.
 
-#### MCP-151 — Review evaluation run 1 (👤)
-
-**Owns:** record; new fix tasks in this plan (§5.8, IDs MCP-160 onwards) and in
-`wbank-mcp-tasks.yaml`, and their place before MCP-170 in `depends`.
-
-**Acceptance:**
-1. You have reviewed every failure and the 25% sample of passes (design §10.3); the record notes
-   any verdict you overturned.
-2. Each fix you want is a task with Owns and acceptance checks, merged into the plan by this PR.
-   MCP-170 depends on all of them.
-
-### 5.8 Fix tasks (added after MCP-151)
+### 5.8 Fix tasks (added by MCP-150)
 
 None yet. Each fix task follows §5 and ends in a re-run of the affected cases (`--case`), which you
 run on your Mac and attach to the PR (sessions can't run evaluations), never the
@@ -734,9 +728,8 @@ full set, unless you ask.
 
 | ID | Title | Runs | Depends on | Infra |
 |---|---|---|---|---|
-| MCP-170 | Hardening | 💻 | 151 (and the fix tasks) | yes |
-| MCP-171 | Launch evaluation run | 👤 (after deploy) | 170 | no |
-| MCP-172 | Launch acceptance and sign-off | 👤 | 171 | no |
+| MCP-170 | Hardening | 💻 | 150 (and the fix tasks) | yes |
+| MCP-172 | Launch sample, acceptance and sign-off | 👤 (after deploy) | 170 | no |
 | MCP-180 | Least-privilege deploy role | 👤 | 172 | no |
 
 #### MCP-170 — Hardening (💻, infra)
@@ -745,34 +738,42 @@ full set, unless you ask.
 `README.md` (the "Add to Claude / ChatGPT / Gemini" guide).
 
 **Acceptance:**
-1. At least 7 days after MCP-114's deploy, CloudWatch WAF metrics for rules 2–3 are summarised in the
-   PR (peak counted requests per 5 minutes per rule). Both rules move to **Block**, with thresholds
-   adjusted only if those numbers show a need, and the reason stated.
+1. CloudWatch WAF metrics for rules 2–3, from MCP-114's deploy to the end of MCP-150's full run, are
+   summarised in the PR: peak counted requests per 5 minutes per rule, and whether any of that run's
+   requests were counted. Both rules move to **Block**, with thresholds adjusted only if those numbers
+   show a need, and the reason stated. The template's comments about the COUNT week change with them.
+   *Changed 2026-11-29 (OPS-005): was at least 7 days after MCP-114's deploy.*
 2. Gateway rate limits are set to their final values, with the evidence from the gateway metrics.
 3. The `diagnostic` tool is removed; `tools/list` returns the five tools.
 4. `README.md` has the one-page guide from design §4.1 and the "unofficial, not affiliated" notice.
 
-#### MCP-171 — Launch evaluation run (👤, after deploy)
+#### MCP-172 — Launch sample, acceptance and sign-off (👤, after deploy)
 
-Yours, on your Mac, like MCP-150.
+The sample run is yours, on your Mac, like MCP-150. Hardening changes the WAF, the rate limits and
+the tool list, not how the tools answer, so a sample re-run replaces a second full run.
+*Changed 2026-11-29 (OPS-005): includes the launch evaluation, formerly MCP-171, cut from the full
+set (41 × 3) to a 25% sample.*
 
 **Owns:** `evaluation/results/<date>-launch/`; record.
 
 **Acceptance:**
-1. One full run (41 × 3) on the hardened production stack at the commit named in the record.
-2. The record states the pass count and whether the launch gate (**≥ 37 of 41**) is met, and lists
-   failures and the 25% sample of passes for your review.
-
-#### MCP-172 — Launch acceptance and sign-off (👤)
-
-**Owns:** record.
-
-**Acceptance:**
-1. You have reviewed every failure and the 25% sample of MCP-171; the gate is met after your review.
-2. In each of the Claude, ChatGPT and Gemini web apps, the connector is added from the README guide,
+1. A sample run on the hardened production stack at the commit named in the record: **11 of the 41
+   cases** (25%, rounded up) × 3 runs, drawn at random within each tier (search and retrieve 3,
+   project-centred reading 6, cross-project synthesis 2). The record lists the cases and how they
+   were drawn.
+2. The launch gate (**≥ 37 of 41**) is met on MCP-150's results as updated by the fix-task re-runs
+   and then by this sample. A sampled case that passed before and fails now is explained before
+   sign-off.
+3. You have reviewed every failure in the sample and at least 25% of its passes (design §10.3).
+4. In each of the Claude, ChatGPT and Gemini web apps, the connector is added from the README guide,
    the five tools appear, and one query from each tier (design §9) is answered with citations.
-3. The Bedrock Haiku 5.5 quota from MCP-102 is above the `read_document` peak (design §8.3 note).
-4. The record ends with `Launch: approved` and the date.
+5. The Claude API rate limits for `claude-haiku-5-5` on the server's key
+   (`wbank-documents-reports-mcp/claude/access`): requests, input tokens and output tokens per minute,
+   from the Claude Console's Limits page, are above the `read_document` peak of 120 calls per minute
+   (design §8.3 note). The record gives the values. The evaluation judge uses the same key, so
+   evaluation runs share these limits. If Haiku has moved back to Bedrock (`HAIKU_BACKEND` removed),
+   check the Bedrock quota from MCP-102 instead.
+6. The record ends with `Launch: approved` and the date.
 
 #### MCP-180 — Least-privilege deploy role (👤)
 
@@ -852,7 +853,7 @@ self-test; then install the `launchd` agent. Steps are in the runbook §2.1.
 | `local_capacity` 2 | At most two sessions at once; the evaluation set and the tool modules interleave with the skeleton |
 | Verification waits for your approval | `after_deploy` tasks start only after the deploy for the head of `main` is green |
 | The Mac must be awake | No overnight progress unless the Mac stays awake (`caffeinate -i`) |
-| Evaluation runs cost API spend and need you | Two full runs are planned (MCP-150, MCP-171), both yours on your Mac; fix tasks re-run only affected cases |
+| Evaluation runs cost API spend and need you | One full run (MCP-150) and an 11-case launch sample (MCP-172), both yours on your Mac; fix tasks re-run only affected cases |
 | Merges drive everything | The plan moves as fast as you review, merge and approve |
 
 ---
@@ -866,7 +867,7 @@ self-test; then install the `launchd` agent. Steps are in the runbook §2.1.
 | 3 | Response streaming by default | 112, 113, 115, 116 |
 | 4 | Rate limiting | 140, 170 |
 | 5 | Basic WAF (bot and volumetric) | 113, 114, 170 |
-| 6 | ≥ 90% accurate on the expected queries | 120, 121, 130–135, 150, 151, 171, 172 |
+| 6 | ≥ 90% accurate on the expected queries | 120, 121, 130–135, 150, 172 |
 
 No task adds anything beyond these requirements and the approved design (A3 monitoring, A4 custom
 domain and A10 vocabulary snapshot are approved items). The dispatcher and its guard (MCP-100, MCP-101) are build tooling, not
