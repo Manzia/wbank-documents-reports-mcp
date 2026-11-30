@@ -14,6 +14,21 @@ describe('parseArgs', () => {
         expect(parseArgs(['--help']).help).toBe(true);
     });
 
+    it('reads --rejudge, with its own default label', () => {
+        expect(parseArgs(['--rejudge', '2026-11-30-run1'])).toEqual({
+            dryRun: false,
+            help: false,
+            caseIds: [],
+            runs: 3,
+            label: 'run1-rejudge',
+            rejudge: '2026-11-30-run1',
+        });
+        expect(parseArgs(['--rejudge=old', '--label', 'again', '--case', 'Q1-01']).label).toBe('again');
+        expect(parseArgs(['--rejudge', 'x'.repeat(60)]).label).toHaveLength(40);
+        expect(() => parseArgs(['--rejudge', '../results'])).toThrow('--rejudge takes a directory name');
+        expect(() => parseArgs(['--rejudge', 'r', '--runs', '1'])).toThrow('--runs does not apply to --rejudge');
+    });
+
     it('rejects bad values and unknown arguments', () => {
         expect(() => parseArgs(['--runs', '0'])).toThrow('--runs must be a whole number from 1 to 10, got 0');
         expect(() => parseArgs(['--runs', '2.5'])).toThrow('--runs must be');
