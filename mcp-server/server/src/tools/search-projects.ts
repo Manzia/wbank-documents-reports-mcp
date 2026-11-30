@@ -9,20 +9,26 @@ import { loadVocabulary } from '../vocabulary/load';
 import {
     DATE_INPUT,
     DEFAULT_LIMIT,
+    KEYWORD_VARIANTS_INPUT,
     MAX_LIMIT,
     MAX_TERMS,
     addWithinBudget,
+    countLine,
     dateWindow,
+    echoLine,
     failure,
+    fitFilters,
     field,
     joinParts,
     keywordSearches,
+    nextPageLine,
     notifyProgress,
     number,
     recordKey,
+    repeatLine,
     resolveInputs,
+    runVariants,
     searchMerged,
-    sentQuery,
     type Merged,
     type Run,
     type SearchDeps,
@@ -78,6 +84,7 @@ const inputSchema = z.object({
     approval_to: DATE_INPUT.optional(),
     closing_from: DATE_INPUT.optional(),
     closing_to: DATE_INPUT.optional(),
+    keyword_variants: KEYWORD_VARIANTS_INPUT,
     sort: z
         .enum(SORTS)
         .optional()
@@ -136,17 +143,26 @@ const withOtherTaxonomy = async (
     const out = { ...filters };
     const notes: string[] = [];
     for (const parameter of wanted as (keyof typeof TAXONOMY_LISTS)[]) {
-        const listed = new Set(vocabulary.lists.projects[TAXONOMY_LISTS[parameter]].values.map((v) => v.value));
-        const values = [...filters[parameter]];
+        const list = TAXONOMY_LISTS[parameter];
+        const listed = new Set(vocabulary.lists.projects[list].values.map((v) => v.value));
+        const given = new Set(filters[parameter]);
+        // Each other name right after its own, so a filter cut to fit (fitFilters) loses whole pairs.
+        const values: string[] = [];
+        const twins: [string, string][] = [];
         for (const value of filters[parameter]) {
+            if (!values.includes(value)) values.push(value);
             const other = value.startsWith(OLDER_TAXONOMY)
                 ? value.slice(OLDER_TAXONOMY.length)
                 : `${OLDER_TAXONOMY}${value}`;
-            if (!listed.has(other) || values.includes(other)) continue;
+            if (!listed.has(other) || given.has(other) || values.includes(other)) continue;
             values.push(other);
-            notes.push(
-                `'${value}' also matches ${other}: the Projects API names ${TAXONOMY_LISTS[parameter]} in two taxonomies (the older one starts "${OLDER_TAXONOMY}"), so both are searched.`,
-            );
+            twins.push([value, other]);
+        }
+        const why = `the Projects API names ${list} in two taxonomies (the older one starts "${OLDER_TAXONOMY}"), so both are searched.`;
+        if (twins.length > 3) {
+            notes.push(`${twins.length} ${list} also match their name in the other taxonomy: ${why}`);
+        } else {
+            for (const [value, other] of twins) notes.push(`'${value}' also matches ${other}: ${why}`);
         }
         out[parameter] = values;
     }
@@ -187,25 +203,25 @@ const closingSearch = async (
     window: { from?: string; to?: string },
     sort: Sort,
     page: { offset: number; limit: number },
-): Promise<Merged<ProjectRecord> & { scanned: boolean }> => {
-    const runs: Run<ProjectRecord>[] = await Promise.all(
-        qterms.map(async (qterm) => ({
-            qterm,
-            result: await search({ ...base, qterm, rows: MAX_CLOSING_SCAN, os: 0 }),
-        })),
+): Promise<Merged<ProjectRecord> & { scanned: boolean; inWindow?: number }> => {
+    const runs: Run<ProjectRecord>[] = await runVariants(qterms, (qterm) =>
+        search({ ...base, qterm, rows: MAX_CLOSING_SCAN, os: 0 }),
     );
     const seen = new Set<string>();
-    const matching = runs
+    const unique = runs
         .flatMap((run) => run.result.records)
         .filter((record) => {
             const key = recordKey(record);
             if (seen.has(key)) return false;
             seen.add(key);
-            const closing = record.closingDate;
-            if (window.from && (!closing || closing < window.from)) return false;
-            if (window.to && (!closing || closing > window.to)) return false;
             return true;
         });
+    const matching = unique.filter((record) => {
+        const closing = record.closingDate;
+        if (window.from && (!closing || closing < window.from)) return false;
+        if (window.to && (!closing || closing > window.to)) return false;
+        return true;
+    });
     if (sort === 'closing_soonest' || sort === 'closing_latest') {
         matching.sort(byDate('closingDate', sort === 'closing_soonest' ? 'asc' : 'desc'));
     }
@@ -214,6 +230,14 @@ const closingSearch = async (
         records: matching.slice(page.offset, page.offset + page.limit),
         more: matching.length > page.offset + page.limit,
         scanned: runs.some((run) => run.result.total > run.result.records.length),
+        ...(runs.length > 1
+            ? {
+                  depth: MAX_CLOSING_SCAN,
+                  fetched: runs.reduce((n, run) => n + run.result.records.length, 0),
+                  unique: unique.length,
+              }
+            : {}),
+        inWindow: matching.length,
     };
 };
 
@@ -274,7 +298,10 @@ export const runSearchProjects = async (
         const taxonomy = await withOtherTaxonomy(resolved.filters, deps);
         resolved.filters = taxonomy.filters;
         resolved.interpretedAs.push(...taxonomy.notes);
-        const keywords = await keywordSearches(input.query, resolved.freeText, deps);
+        resolved.filters = fitFilters(resolved.filters, resolved.interpretedAs);
+        const keywords = await keywordSearches(input.query, resolved.freeText, deps, {
+            given: input.keyword_variants,
+        });
         const hasKeywords = keywords.qterms.some(Boolean);
         const sort: Sort = input.sort ?? (hasKeywords ? 'relevance' : 'approval_newest');
         const offset = input.offset ?? 0;
@@ -318,26 +345,33 @@ export const runSearchProjects = async (
             (closing.from || closing.to) &&
                 `closing date ${closing.from ?? 'any'} to ${closing.to ?? 'any'} (filtered by this server)`,
         ].filter((line): line is string => Boolean(line));
-        const several = merged.runs.length > 1;
-        const totals = merged.runs.map((run) => run.result.total);
+        const window = Boolean(closing.from || closing.to);
+        const scanOrder =
+            sort === 'relevance'
+                ? 'by relevance'
+                : SORT_LABELS[sort === 'approval_oldest' ? 'approval_oldest' : 'approval_newest'];
+        const mergeOrder = sort === 'relevance' ? 'taken in turn by each search’s relevance rank' : SORT_LABELS[sort];
+        const count = countLine(merged as Merged<unknown>, keywords, 'projects', {
+            order: inCode ? scanOrder : mergeOrder,
+            suffix: inCode && window ? ' before the closing-date filter' : '',
+        });
+        const several = merged.depth !== undefined;
+        const inWindow =
+            several && inCode && window ? ` In the closing-date window: ${number(merged.inWindow ?? 0)}.` : '';
         const sections = [
             'World Bank Projects & Operations search: matching projects.',
             [
-                several
-                    ? `Matching projects: up to ${number(Math.max(...totals))} per keyword variant (${totals.map(number).join(', ')}); a project matching several variants is listed once.`
-                    : `Matching projects: ${number(totals[0])}${inCode && (closing.from || closing.to) ? ' before the closing-date filter' : ''}.`,
+                count + inWindow,
                 merged.records.length
                     ? `Showing ${offset + 1}–${offset + merged.records.length}, ${SORT_LABELS[sort]}.`
                     : `No projects at offset ${offset}.`,
-            ].join(' '),
+            ].join(several ? '\n' : ' '),
         ];
         const echo = ['Query as executed:'];
-        for (const run of merged.runs) {
-            echo.push(
-                `- ${run.qterm ? `keywords ${run.qterm}` : 'no keywords'}: ${number(run.result.total)} matching projects · ${sentQuery(run.result.query.params)}`,
-            );
-        }
+        for (const run of merged.runs) echo.push(`- ${echoLine(run as Run<unknown>, 'matching projects')}`);
         if (keywords.note) echo.push(`- ${keywords.note}`);
+        const repeat = repeatLine(keywords);
+        if (repeat) echo.push(`- ${repeat}`);
         echo.push(`- Filters: ${filters.length ? filters.join('; ') : 'none'}`);
         echo.push(`- Sort: ${SORT_LABELS[sort]} · limit ${limit} · offset ${offset}`);
         if (merged.scanned) {
@@ -354,11 +388,7 @@ export const runSearchProjects = async (
         );
         const steps = [...NEXT_STEPS];
         if (merged.more) {
-            steps.splice(
-                1,
-                0,
-                `- For the next ${limit} projects, call again with the same inputs and offset ${offset + merged.records.length}.`,
-            );
+            steps.splice(1, 0, nextPageLine(limit, offset + merged.records.length, keywords, 'projects'));
         }
         const footer = steps.join('\n');
         const items = merged.records.map((record, i) => renderProject(record, offset + i + 1));
@@ -380,7 +410,7 @@ export const searchProjects = defineTool({
     name: 'search_projects',
     title: 'Search World Bank projects',
     description:
-        'Finds World Bank projects (Projects & Operations) by keywords, country, region, status, sector, theme, approval dates and closing dates. Each project shows its ID, name, country, region, status, approval and closing dates, commitment (kept separate from total project cost), lending instrument, implementing agency and record link. Use it to build a set of comparable operations, or a portfolio scan (e.g. status Active, sort closing_soonest). Every result echoes the query it ran and how each term was interpreted: to refine, call again changing one input. For multi-step research, call retrieve_skill first.',
+        'Finds World Bank projects (Projects & Operations) by keywords, country, region, status, sector, theme, approval dates and closing dates. Each project shows its ID, name, country, region, status, approval and closing dates, commitment (kept separate from total project cost), lending instrument, implementing agency and record link. Use it to build a set of comparable operations, or a portfolio scan (e.g. status Active, sort closing_soonest). Every result echoes the query it ran (with its keyword_variants) and how each term was interpreted: to refine or page, call again changing one input and passing the same keyword_variants. For multi-step research, call retrieve_skill first.',
     inputSchema,
     annotations: READ_ONLY_ANNOTATIONS,
     handler: (args, ctx) => runSearchProjects(args, {}, ctx),

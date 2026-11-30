@@ -78,7 +78,10 @@ describe('search_projects: the Q3 and Q4 query shapes', () => {
         );
         expect(output).toContain('closing date 2025-11-24 to any (filtered by this server)');
         expect(output).toContain("'active' matched the status Active.");
-        expect(output).toContain('Matching projects: up to 6 per keyword variant (6, 6)');
+        // The query as typed is also the first variant, so two searches run.
+        expect(output).toContain(
+            'Matching projects, per keyword search before the closing-date filter (separate searches that overlap, so their totals can\'t be added): 6 for agriculture (the query as typed); 6 for "agricultural development".\nMerged: the first 300 of each search, newest approval first; 12 fetched, 6 after removing duplicates. In the closing-date window: 6.\nShowing 1–6, soonest closing date first (projects without one last).',
+        );
         expect(output).toContain('never add them up or call one the other');
         expect(output).toContain('call get_project with its project ID');
         expect(notify).toHaveBeenCalledTimes(1);
@@ -89,7 +92,11 @@ describe('search_projects: the Q3 and Q4 query shapes', () => {
         const { output, requests } = await run({ query: 'rural water', region: 'south asia', status: 'Active' }, [
             [(p) => p.regionname_exact === 'South Asia', 'projects-south-asia-rural-water'],
         ]);
-        expect(requests).toHaveLength(2);
+        expect(requests.map((p) => p.qterm)).toEqual([
+            'rural water',
+            '"rural water"',
+            '"rural water supply" sanitation',
+        ]);
         for (const params of requests) {
             expect(params).toMatchObject({
                 regionname_exact: 'South Asia',
@@ -120,7 +127,9 @@ describe('search_projects: the Q3 and Q4 query shapes', () => {
         expect(output).toContain('Filters: country: Peru or Bolivia or Ecuador or Colombia');
         expect(ids(output)).toHaveLength(10);
         expect(output).toContain('Matching projects: 17.');
-        expect(output).toContain('For the next 10 projects, call again with the same inputs and offset 10.');
+        expect(output).toContain(
+            'For the next 10 projects, call again with the same inputs, keyword_variants as listed above, and offset 10.',
+        );
         // P504400 (Q3-04): v2 showed US$0.3 million.
         expect(output).toContain(
             '1. Ecuador Guayas: Resilient Rural Roads (P504400)\n   Country: Ecuador · Region: Latin America and Caribbean · Status: Active\n   Approved: 2024-09-13 · Closing: 2029-12-31\n   World Bank commitment: US$100 million (IBRD)\n',
@@ -185,11 +194,197 @@ describe('search_projects: the Q3 and Q4 query shapes', () => {
     it('merges variants by approval date when sorting by it', async () => {
         scriptHaiku({ variants: ['"rural water"', 'sanitation'] });
         const { output } = await run({ query: 'rural water', sort: 'approval_newest' }, [
+            [(p) => p.qterm === 'rural water', () => json({ total: 0, projects: {} })],
             [(p) => p.qterm === '"rural water"', 'projects-south-asia-rural-water'],
             [(p) => p.qterm === 'sanitation', 'projects-andean-rural-roads'],
         ]);
         const approvals = [...output.matchAll(/Approved: (\S+)/g)].map((m) => m[1]);
         expect(approvals.slice(0, 3)).toEqual(['2024-09-13', '2024-05-28', '2023-06-26']);
+    });
+});
+
+const projectsReply = (total: number, list: { id: string; closing?: string; approved?: string }[]) => () =>
+    json({
+        total,
+        projects: Object.fromEntries(
+            list.map(({ id, closing, approved }) => [
+                id,
+                { id, project_name: `Project ${id}`, closingdate: closing, boardapprovaldate: approved },
+            ]),
+        ),
+    });
+
+describe('search_projects: search and term handling (MCP-161)', () => {
+    it('Q3-04: the query as typed runs even when Haiku adds words that match nothing', async () => {
+        scriptHaiku({ variants: ['"rural roads" World Bank project', '"rural roads" evaluation'] });
+        const { output, requests } = await run(
+            { query: 'rural roads', countries: ['Peru', 'Bolivia', 'Ecuador', 'Colombia'] },
+            [
+                [(p) => p.qterm === 'rural roads', 'projects-andean-rural-roads'],
+                [() => true, projectsReply(0, [])],
+            ],
+        );
+        expect(requests.map((p) => p.qterm)).toEqual([
+            'rural roads',
+            '"rural roads" World Bank project',
+            '"rural roads" evaluation',
+            // Each quoted variant that matched nothing, without quotes.
+            'rural roads World Bank project',
+            'rural roads evaluation',
+        ]);
+        expect(ids(output)[0]).toBe('P504400');
+        expect(output).toContain('17 for rural roads (the query as typed)');
+    });
+
+    it('Q3-06: closing-date searches give each total, what was scanned and what is in the window', async () => {
+        scriptHaiku({ variants: ['"electricity access" off-grid'] });
+        const { output } = await run(
+            { query: 'electrification', status: 'Closed', closing_from: '2019', sort: 'closing_latest' },
+            [
+                [
+                    (p) => p.qterm === 'electrification',
+                    projectsReply(5000, [
+                        { id: 'P1', closing: '2024-06-30' },
+                        { id: 'P2', closing: '2018-12-31' },
+                        { id: 'P3', closing: '2021-03-31' },
+                    ]),
+                ],
+                [
+                    (p) => p.qterm === '"electricity access" off-grid',
+                    projectsReply(2, [
+                        { id: 'P4', closing: '2025-12-31' },
+                        { id: 'P1', closing: '2024-06-30' },
+                    ]),
+                ],
+            ],
+        );
+        // A search that reached the scan limit doesn't crowd out the other's records: P4 closes latest.
+        expect(ids(output)).toEqual(['P4', 'P1', 'P3']);
+        expect(output).toContain(
+            'Matching projects, per keyword search before the closing-date filter (separate searches that overlap, so their totals can\'t be added): 5,000 for electrification (the query as typed); 2 for "electricity access" off-grid.\nMerged: the first 300 of each search, newest approval first; 5 fetched, 4 after removing duplicates. In the closing-date window: 3.\nShowing 1–3, latest closing date first (projects without one last).',
+        );
+        expect(output).toContain(`over the first ${MAX_CLOSING_SCAN} matches of each search only`);
+    });
+
+    it('Q4-11: broadens a quoted search that matched nothing in a closing-date search too', async () => {
+        scriptHaiku({});
+        const { output, requests } = await run({ query: '"solar mini-grid"', closing_to: '2030' }, [
+            [(p) => p.qterm === '"solar mini-grid"', projectsReply(0, [])],
+            [(p) => p.qterm === 'solar mini-grid', projectsReply(1, [{ id: 'P149239', closing: '2026-12-31' }])],
+        ]);
+        // The first page of the closing-date scan; each answer holds every match.
+        expect(requests.map((p) => [p.qterm, p.os])).toEqual([
+            ['"solar mini-grid"', '0'],
+            ['solar mini-grid', '0'],
+        ]);
+        expect(ids(output)).toEqual(['P149239']);
+        expect(output).toContain(
+            '0 for "solar mini-grid" (the query as typed); 1 for solar mini-grid ("solar mini-grid" without quotes, because it matched nothing).\nMerged: the first 300 of each search, by relevance; 1 fetched, 1 after removing duplicates. In the closing-date window: 1.',
+        );
+    });
+
+    it('Q1-09: repeats the keyword_variants given instead of making new ones', async () => {
+        scriptHaiku({ variants: ['other', 'words'] });
+        const { output, requests } = await run(
+            { query: 'rural water', keyword_variants: ['rural water', '"rural water"'], offset: 10 },
+            [[() => true, 'projects-south-asia-rural-water']],
+        );
+        expect(requests.map((p) => [p.qterm, p.rows, p.os])).toEqual([
+            ['rural water', '20', '0'],
+            ['"rural water"', '20', '0'],
+        ]);
+        expect(output).toContain('pass keyword_variants: ["rural water","\\"rural water\\""]');
+        expect(output).toContain(
+            'Ran the keyword_variants given, with the query as typed first; no new variants were made.',
+        );
+    });
+});
+
+// Energy sectors as the Projects API v3 facet names them (2026-11-30).
+const ENERGY = [
+    'FY17 - Other Energy and Extractives',
+    'FY17 - Energy Transmission and Distribution',
+    'Power',
+    'FY17 - Public Administration - Energy and Extractives',
+    'FY17 - Renewable Energy Solar',
+    'FY17 - Oil and Gas',
+    'FY17 - Renewable Energy Biomass',
+    'FY17 - Renewable Energy Wind',
+    'FY17 - Renewable Energy Geothermal',
+    'FY17 - Mining',
+    'Energy Networks and Storage',
+    '(Historic)Hydro',
+    'Renewable energy',
+    'FY17 - Renewable Energy Hydro',
+    'Public Administration - Energy',
+    '(Historic)Distribution and transmission',
+    '(Historic)Thermal',
+    'FY17 - Non-Renewable Energy Generation',
+    'Non-Renewable Energy Generation',
+    'Oil and gas',
+    'Mining',
+    'Other Energy and Extractives',
+    '(Historic)Oil and gas',
+    '(Historic)Coal',
+    '(Historic)Power',
+];
+
+describe('search_projects: broad sectors (MCP-161, check 5)', () => {
+    const addSectors = (values: string[]) =>
+        vocabulary.lists.projects.sectors.values.push(...values.map((value) => ({ value, count: 10 })));
+
+    it('Q3-06, Q4-09: "Energy" is searched as every energy sector, longer than 500 characters, not refused', async () => {
+        addSectors([...ENERGY, 'FY17 - Energy Networks and Storage']);
+        scriptHaiku({ choose: { Energy: ENERGY } });
+        const { result, output, requests } = await run({ sector: 'Energy', status: 'Closed' }, [
+            [() => true, 'projects-south-asia-rural-water'],
+        ]);
+        expect(result.isError).toBeUndefined();
+        const sent = requests[0].sector_exact.split('^');
+        // Each listed twin right after its own name.
+        expect(sent.indexOf('FY17 - Energy Networks and Storage')).toBe(
+            sent.indexOf('Energy Networks and Storage') + 1,
+        );
+        expect(new Set(sent)).toEqual(new Set([...ENERGY, 'FY17 - Energy Networks and Storage']));
+        expect(requests[0].sector_exact.length).toBeGreaterThan(500);
+        expect(output).toContain(
+            "'Energy' is not a World Bank sector; searched the sectors FY17 - Other Energy and Extractives, FY17 - Energy Transmission and Distribution, Power,",
+        );
+        expect(output).toContain('and 15 more.');
+        expect(output).not.toContain('did not fit');
+    });
+
+    it('keeps the values that fit in one request and says which were left out', async () => {
+        const many = Array.from(
+            { length: 60 },
+            (_, i) => `Energy sector number ${String(i).padStart(2, '0')} with a long name`,
+        );
+        addSectors(many);
+        scriptHaiku({ choose: { Energy: many } });
+        const { result, output, requests } = await run({ sector: 'Energy' }, [
+            [() => true, 'projects-south-asia-rural-water'],
+        ]);
+        expect(result.isError).toBeUndefined();
+        const sent = requests[0].sector_exact;
+        expect(sent.length).toBeLessThanOrEqual(2000);
+        const kept = sent.split('^');
+        expect(kept).toEqual(many.slice(0, kept.length));
+        expect(output).toContain(
+            `${60 - kept.length} of the 60 sectors did not fit in one request (the API takes about 2,000 characters) and were left out: ${many.slice(kept.length).join('; ')}. To include them, call again with a narrower term or name them.`,
+        );
+    });
+
+    it('summarises many other-taxonomy names in one note', async () => {
+        const current = ['Power', 'Mining', 'Oil and gas', 'Renewable energy'];
+        addSectors([...current, ...current.map((v) => `FY17 - ${v}`)]);
+        scriptHaiku({ choose: { Energy: current } });
+        const { output, requests } = await run({ sector: 'Energy' }, [[() => true, 'projects-south-asia-rural-water']]);
+        expect(requests[0].sector_exact).toBe(
+            'Power^FY17 - Power^Mining^FY17 - Mining^Oil and gas^FY17 - Oil and gas^Renewable energy^FY17 - Renewable energy',
+        );
+        expect(output).toContain(
+            '4 sectors also match their name in the other taxonomy: the Projects API names sectors in two taxonomies (the older one starts "FY17 - "), so both are searched.',
+        );
     });
 });
 
