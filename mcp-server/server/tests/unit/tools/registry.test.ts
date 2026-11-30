@@ -7,14 +7,14 @@ import { jsonRpc, mcpPost, messagesIn } from '../helpers';
 const TOOL_NAMES = ['search_documents', 'search_projects', 'get_project', 'read_document', 'retrieve_skill'];
 
 describe('tool registry', () => {
-    it('lists the five tools and diagnostic', () => {
-        expect(TOOLS.map((tool) => tool.name)).toEqual([...TOOL_NAMES, 'diagnostic']);
+    it('lists the five tools', () => {
+        expect(TOOLS.map((tool) => tool.name)).toEqual(TOOL_NAMES);
     });
 
     it('declares every tool read-only, non-destructive and open-world in tools/list', async () => {
         const res = await createApp().fetch(mcpPost(jsonRpc(1, 'tools/list')));
         const [message] = messagesIn(await res.text());
-        expect(message.result.tools).toHaveLength(6);
+        expect(message.result.tools).toHaveLength(5);
         for (const tool of message.result.tools) {
             expect(tool.annotations).toEqual({ readOnlyHint: true, destructiveHint: false, openWorldHint: true });
         }

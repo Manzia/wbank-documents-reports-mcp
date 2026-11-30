@@ -1,9 +1,12 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { PassThrough } from 'node:stream';
-import { describe, expect, it, jest } from '@jest/globals';
+import { afterAll, beforeAll, describe, expect, it, jest } from '@jest/globals';
 import type { Context } from 'aws-lambda';
+import * as z from 'zod';
 import { createApp, lambdaHandler } from '../../../src/handlers/mcp';
+import { TOOLS } from '../../../src/tools/registry';
+import { READ_ONLY_ANNOTATIONS, defineTool } from '../../../src/tools/types';
 import type { HttpResponseMetadata } from '../../setup/awslambda';
 import { LEGACY_PROTOCOL_VERSION, initializeParams, jsonRpc, mcpPost, messagesIn } from '../helpers';
 
@@ -69,7 +72,7 @@ describe('MCP handler (stateless, legacy 2025 fallback)', () => {
         expect(message.result.capabilities.tools).toBeDefined();
     });
 
-    it('answers tools/list with the six tools', async () => {
+    it('answers tools/list with the five tools', async () => {
         const res = await app.fetch(
             mcpPost(jsonRpc(2, 'tools/list'), { 'mcp-protocol-version': LEGACY_PROTOCOL_VERSION }),
         );
@@ -81,7 +84,6 @@ describe('MCP handler (stateless, legacy 2025 fallback)', () => {
             'get_project',
             'read_document',
             'retrieve_skill',
-            'diagnostic',
         ]);
     });
 
@@ -109,37 +111,65 @@ describe('MCP handler (2026-07-28 revision)', () => {
         );
         expect(res.status).toBe(200);
         const [message] = messagesIn(await res.text());
-        expect(message.result.tools).toHaveLength(6);
+        expect(message.result.tools).toHaveLength(5);
+    });
+});
+
+// A slow tool that exists only in these tests, registered for the streaming checks below.
+const slowTool = defineTool({
+    name: 'slow_test_tool',
+    title: 'Slow (test only)',
+    description: 'Sends one progress notification, waits the given milliseconds, then returns.',
+    inputSchema: z.object({ ms: z.number().int().min(0).describe('How long to wait') }),
+    annotations: READ_ONLY_ANNOTATIONS,
+    handler: async ({ ms }, ctx) => {
+        const progressToken = ctx.mcpReq._meta?.progressToken;
+        if (progressToken !== undefined) {
+            await ctx.mcpReq.notify({
+                method: 'notifications/progress',
+                params: { progressToken, progress: 0, total: 1, message: 'waiting' },
+            });
+        }
+        await new Promise((resolve) => setTimeout(resolve, ms));
+        return { content: [{ type: 'text', text: `Waited ${ms} ms.` }] };
+    },
+});
+
+describe('SSE streaming of a long tool call', () => {
+    beforeAll(() => {
+        TOOLS.push(slowTool);
+    });
+    afterAll(() => {
+        TOOLS.splice(TOOLS.indexOf(slowTool), 1);
     });
 
-    it('streams progress and the result of a diagnostic call', async () => {
-        const res = await app.fetch(
+    it('streams progress and the result (2026-07-28 revision)', async () => {
+        const res = await createApp().fetch(
             mcpPost(
                 jsonRpc(5, 'tools/call', {
-                    name: 'diagnostic',
-                    arguments: { seconds: 0 },
+                    name: 'slow_test_tool',
+                    arguments: { ms: 0 },
                     _meta: { ...modernMeta, progressToken: 'p1' },
                 }),
-                modernHeaders('tools/call', 'diagnostic'),
+                modernHeaders('tools/call', 'slow_test_tool'),
             ),
         );
         expect(res.headers.get('content-type')).toBe('text/event-stream');
         const messages = messagesIn(await res.text());
+        expect(messages[0]).toMatchObject({ method: 'notifications/progress', params: { progressToken: 'p1' } });
         expect(messages.at(-1).id).toBe(5);
-        expect(messages.at(-1).result.content[0].text).toMatch(/Waited 0 seconds/);
+        expect(messages.at(-1).result.content[0].text).toBe('Waited 0 ms.');
     });
-});
 
-describe('SSE keep-alive', () => {
     it('sends keep-alive comment frames while a tool call is running', async () => {
         const app = createApp({ keepAliveMs: 50 });
         const res = await app.fetch(
-            mcpPost(jsonRpc(6, 'tools/call', { name: 'diagnostic', arguments: { seconds: 1 } })),
+            mcpPost(jsonRpc(6, 'tools/call', { name: 'slow_test_tool', arguments: { ms: 1000 } })),
         );
         expect(res.headers.get('content-type')).toBe('text/event-stream');
         const body = await res.text();
         expect((body.match(/^: keepalive$/gm) ?? []).length).toBeGreaterThanOrEqual(5);
-        expect(messagesIn(body).at(-1).result.content[0].text).toMatch(/Waited 1 seconds/);
+        expect(messagesIn(body).at(-1).result.content[0].text).toBe('Waited 1000 ms.');
     });
 });
 
@@ -155,7 +185,7 @@ describe('Lambda response streaming bridge', () => {
     it('streams a tools/list response through the function URL handler', async () => {
         const { metadata, body } = await invokeLambda(functionUrlEvent(jsonRpc(2, 'tools/list')));
         expect(metadata?.statusCode).toBe(200);
-        expect(messagesIn(body)[0].result.tools).toHaveLength(6);
+        expect(messagesIn(body)[0].result.tools).toHaveLength(5);
     });
 
     it('answers the sample event in mcp-server/events/', async () => {

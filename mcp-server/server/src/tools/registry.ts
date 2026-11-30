@@ -1,5 +1,4 @@
 import { McpServer } from '@modelcontextprotocol/server';
-import { diagnostic } from './diagnostic';
 import { getProject } from './get-project';
 import { readDocument } from './read-document';
 import { retrieveSkill } from './retrieve-skill';
@@ -16,14 +15,7 @@ export const SERVER_INFO = {
 };
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-export const TOOLS: ToolDefinition<any>[] = [
-    searchDocuments,
-    searchProjects,
-    getProject,
-    readDocument,
-    retrieveSkill,
-    diagnostic,
-];
+export const TOOLS: ToolDefinition<any>[] = [searchDocuments, searchProjects, getProject, readDocument, retrieveSkill];
 
 export const createServer = (): McpServer => {
     const server = new McpServer(SERVER_INFO);
