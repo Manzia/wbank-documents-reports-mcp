@@ -1,9 +1,11 @@
 import type { CallToolResult, ServerContext } from '@modelcontextprotocol/server';
 import * as z from 'zod';
-import type { ProjectRecord } from '../upstream/normalise';
+import { projectFinancing, type ProjectRecord } from '../upstream/normalise';
 import { MAX_OFFSET, type ParamValue, type QueryParams } from '../upstream/params';
 import { searchProjects as searchProjectsApi, type SearchResult } from '../upstream/search';
 import { openUpstream } from '../upstream/transport';
+import type { Vocabulary } from '../vocabulary/format';
+import { loadVocabulary } from '../vocabulary/load';
 import {
     DATE_INPUT,
     DEFAULT_LIMIT,
@@ -13,7 +15,6 @@ import {
     dateWindow,
     failure,
     field,
-    fieldList,
     joinParts,
     keywordSearches,
     notifyProgress,
@@ -32,6 +33,7 @@ import { READ_ONLY_ANNOTATIONS, defineTool } from './types';
 // the first matches, up to this many.
 export const MAX_CLOSING_SCAN = 300;
 
+// Projects API v3 fields. v3 always adds proj_id and project_abstract; it has no lending instrument or link.
 const FIELDS = [
     'id',
     'project_name',
@@ -40,13 +42,19 @@ const FIELDS = [
     'status',
     'boardapprovaldate',
     'closingdate',
-    'curr_total_commitment',
-    'totalcommamt',
+    'totalamt',
+    'curr_ibrd_commitment',
+    'curr_ida_commitment',
+    'financers',
     'curr_project_cost',
-    'lendinginstr',
     'impagency',
-    'url',
 ].join(',');
+
+// The Projects API names sectors and themes in two taxonomies: projects classified under the older one carry
+// "FY17 - " names (sector_exact "FY17 - Health": 2,168 projects; "Health": 195; MCP-160). A sector or theme
+// filter also matches its name in the other taxonomy when the vocabulary lists it.
+export const OLDER_TAXONOMY = 'FY17 - ';
+const TAXONOMY_LISTS = { sector_exact: 'sectors', theme_exact: 'themes' } as const;
 
 const SORTS = ['relevance', 'approval_newest', 'approval_oldest', 'closing_soonest', 'closing_latest'] as const;
 type Sort = (typeof SORTS)[number];
@@ -89,31 +97,72 @@ const byDate =
         return direction === 'asc' ? x.localeCompare(y) : y.localeCompare(x);
     };
 
-// "174,940,000" or 174940000 → "US$174.9 million"; the Projects API gives curr_* amounts in millions.
-const usd = (raw: unknown, millions = false): string | undefined => {
-    const text = field(raw);
-    if (!text) return undefined;
-    const value = Number(text.replace(/,/g, '')) * (millions ? 1_000_000 : 1);
-    if (!Number.isFinite(value) || value < 0) return undefined;
+// 174940000 → "US$174.9 million"; Projects API v3 amounts are in US$.
+const usd = (value: number | null): string | undefined => {
+    if (value === null) return undefined;
     if (value === 0) return 'US$0';
     if (value >= 1e9) return `US$${(value / 1e9).toFixed(2)} billion`;
     return `US$${(value / 1e6).toFixed(value >= 1e8 ? 0 : 1)} million`;
 };
 
 const financing = (f: Readonly<Record<string, unknown>>): string => {
-    const commitment = usd(f.totalcommamt);
-    const current = usd(f.curr_total_commitment, true);
-    const cost = usd(f.curr_project_cost);
-    const parts = [
-        commitment ? `Commitment: ${commitment}` : current ? `Commitment: ${current}` : 'Commitment: not given',
-        commitment && current && current !== commitment && `current commitment ${current}`,
+    const plan = projectFinancing(f);
+    const sources = [plan.ibrd && 'IBRD', plan.ida && 'IDA'].filter(Boolean).join(' and ');
+    const bank = usd(plan.bank);
+    const label = plan.proposed ? 'Proposed World Bank financing (not yet approved)' : 'World Bank commitment';
+    const cost = usd(plan.cost);
+    return joinParts([
+        bank ? `${label}: ${bank}${sources ? ` (${sources})` : ''}` : `${label}: not given`,
+        plan.cofinancing !== null &&
+            plan.cofinancing > 0 &&
+            `co-financing and trust funds ${usd(plan.cofinancing)} (other financiers, not World Bank)`,
         cost && cost !== 'US$0' && `total project cost ${cost} (a cost, not a commitment)`,
-    ];
-    return joinParts(parts);
+    ]);
+};
+
+// Adds the other taxonomy's name of each sector and theme filter value, where the vocabulary lists it.
+const withOtherTaxonomy = async (
+    filters: Record<string, string[]>,
+    deps: SearchDeps,
+): Promise<{ filters: Record<string, string[]>; notes: string[] }> => {
+    const wanted = Object.keys(TAXONOMY_LISTS).filter((parameter) => filters[parameter]?.length);
+    if (!wanted.length) return { filters, notes: [] };
+    let vocabulary: Vocabulary;
+    try {
+        vocabulary = await (deps.vocabulary ?? loadVocabulary)();
+    } catch {
+        return { filters, notes: [] };
+    }
+    const out = { ...filters };
+    const notes: string[] = [];
+    for (const parameter of wanted as (keyof typeof TAXONOMY_LISTS)[]) {
+        const listed = new Set(vocabulary.lists.projects[TAXONOMY_LISTS[parameter]].values.map((v) => v.value));
+        const values = [...filters[parameter]];
+        for (const value of filters[parameter]) {
+            const other = value.startsWith(OLDER_TAXONOMY)
+                ? value.slice(OLDER_TAXONOMY.length)
+                : `${OLDER_TAXONOMY}${value}`;
+            if (!listed.has(other) || values.includes(other)) continue;
+            values.push(other);
+            notes.push(
+                `'${value}' also matches ${other}: the Projects API names ${TAXONOMY_LISTS[parameter]} in two taxonomies (the older one starts "${OLDER_TAXONOMY}"), so both are searched.`,
+            );
+        }
+        out[parameter] = values;
+    }
+    return { filters: out, notes };
+};
+
+// v3 joins several agencies with a bare comma ("A,B"); a comma inside a name is followed by a space.
+const agenciesOf = (raw: unknown, max = 3): string | undefined => {
+    const names = (field(raw) ?? '').split(/,(?=\S)/).filter(Boolean);
+    if (!names.length) return undefined;
+    return names.length > max ? `${names.slice(0, max).join('; ')} and ${names.length - max} more` : names.join('; ');
 };
 
 const renderProject = (record: ProjectRecord, index: number): string => {
     const f = record.fields;
+    const agencies = agenciesOf(f.impagency);
     return [
         `${index}. ${record.title} (${record.projectId ?? 'no ID'})`,
         `   ${joinParts([
@@ -123,10 +172,7 @@ const renderProject = (record: ProjectRecord, index: number): string => {
         ])}`,
         `   ${joinParts([`Approved: ${record.approvalDate ?? 'not given'}`, `Closing: ${record.closingDate ?? 'not given'}`])}`,
         `   ${financing(f)}`,
-        `   ${joinParts([
-            field(f.lendinginstr) && `Lending instrument: ${field(f.lendinginstr)}`,
-            fieldList(f.impagency, 'impagency') && `Implementing agency: ${fieldList(f.impagency, 'impagency')}`,
-        ])}`,
+        agencies ? `   Implementing agency: ${agencies}` : '',
         `   Record: ${record.recordUrl ?? 'none listed'}`,
     ]
         .filter((line) => line.trim())
@@ -225,6 +271,9 @@ export const runSearchProjects = async (
             ],
             deps,
         );
+        const taxonomy = await withOtherTaxonomy(resolved.filters, deps);
+        resolved.filters = taxonomy.filters;
+        resolved.interpretedAs.push(...taxonomy.notes);
         const keywords = await keywordSearches(input.query, resolved.freeText, deps);
         const hasKeywords = keywords.qterms.some(Boolean);
         const sort: Sort = input.sort ?? (hasKeywords ? 'relevance' : 'approval_newest');
@@ -301,7 +350,7 @@ export const runSearchProjects = async (
             sections.push(['Interpreted as:', ...resolved.interpretedAs.map((s) => `- ${s}`)].join('\n'));
         }
         sections.push(
-            'Amounts: "commitment" is the World Bank financing committed (US$); total project cost is a separate figure and is not a commitment.',
+            'Amounts (US$, from the Projects API): "World Bank commitment" is IBRD and IDA financing (loans, credits and IDA grants); co-financing and trust funds are other financiers\' money; total project cost covers all sources. They are separate figures: never add them up or call one the other.',
         );
         const steps = [...NEXT_STEPS];
         if (merged.more) {

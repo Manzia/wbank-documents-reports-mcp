@@ -61,16 +61,25 @@ describe('search_projects: the Q3 and Q4 query shapes', () => {
             });
         }
         // Closing dates on or after 2025-11-24, soonest first; the same projects from both variants once.
-        expect(ids(output)).toEqual(['P175820', 'P161534', 'P181563', 'P176374', 'P172499', 'P178985']);
-        expect(output).toContain('Approved: 2021-05-20 · Closing: 2026-05-28');
-        expect(output).toContain('Implementing agency: Social Development Foundation');
+        expect(ids(output)).toEqual(['P517487', 'P161534', 'P181563', 'P176374', 'P508058', 'P506770']);
+        // Projects API v3 values (MCP-150: v2 showed P161534 closing 2026-06-30 with US$120 million).
+        expect(output).toContain('Approved: 2021-03-09 · Closing: 2027-06-30');
         expect(output).toContain(
-            'Commitment: US$300 million · total project cost US$341 million (a cost, not a commitment)',
+            'World Bank commitment: US$75.7 million (IDA) · total project cost US$155 million (a cost, not a commitment)',
         );
-        expect(output).toContain('Commitment: US$0 · total project cost US$14.5 million');
+        expect(output).toContain('Implementing agency: Department of Agricultural Extension; Ministry of Agriculture');
+        // P176374 (Q4-09): the IFAD grant is not part of the World Bank commitment.
+        expect(output).toContain(
+            'World Bank commitment: US$500 million (IDA) · co-financing and trust funds US$43.0 million (other financiers, not World Bank) · total project cost US$1.34 billion (a cost, not a commitment)',
+        );
+        expect(output).not.toContain('US$543');
+        expect(output).toContain(
+            'World Bank commitment: not given · co-financing and trust funds US$14.5 million (other financiers, not World Bank)',
+        );
         expect(output).toContain('closing date 2025-11-24 to any (filtered by this server)');
         expect(output).toContain("'active' matched the status Active.");
-        expect(output).toContain('Matching projects: up to 12 per keyword variant (12, 12)');
+        expect(output).toContain('Matching projects: up to 6 per keyword variant (6, 6)');
+        expect(output).toContain('never add them up or call one the other');
         expect(output).toContain('call get_project with its project ID');
         expect(notify).toHaveBeenCalledTimes(1);
     });
@@ -90,9 +99,11 @@ describe('search_projects: the Q3 and Q4 query shapes', () => {
             });
             expect(params.srt).toBeUndefined();
         }
-        expect(ids(output)).toEqual(['P179039', 'P169342', 'P158146', 'P170843', 'P169071']);
+        expect(ids(output)).toEqual(['P501274', 'P179184', 'P179039', 'P176589', 'P169342']);
         expect(output).toContain('Showing 1–5, relevance (not date order).');
         expect(output).toContain('Country: India · Region: South Asia · Status: Active');
+        // P169342 (Q4-02): v3's closing date; v2 had 2025-10-31.
+        expect(output).toContain('Approved: 2020-09-25 · Closing: 2026-12-31');
         expect(output).toContain(
             'Record: https://projects.worldbank.org/en/projects-operations/project-detail/P179039',
         );
@@ -107,8 +118,14 @@ describe('search_projects: the Q3 and Q4 query shapes', () => {
         expect(requests).toHaveLength(1);
         expect(requests[0].countryshortname_exact).toBe('Peru^Bolivia^Ecuador^Colombia');
         expect(output).toContain('Filters: country: Peru or Bolivia or Ecuador or Colombia');
-        expect(ids(output)).toHaveLength(5);
-        expect(output).toContain('For the next 10 projects, call again with the same inputs and offset 5.');
+        expect(ids(output)).toHaveLength(10);
+        expect(output).toContain('Matching projects: 17.');
+        expect(output).toContain('For the next 10 projects, call again with the same inputs and offset 10.');
+        // P504400 (Q3-04): v2 showed US$0.3 million.
+        expect(output).toContain(
+            '1. Ecuador Guayas: Resilient Rural Roads (P504400)\n   Country: Ecuador · Region: Latin America and Caribbean · Status: Active\n   Approved: 2024-09-13 · Closing: 2029-12-31\n   World Bank commitment: US$100 million (IBRD)\n',
+        );
+        expect(output).toContain('World Bank commitment: US$118 million (IBRD and IDA)');
     });
 
     it('"Across recently closed urban transport projects in Latin America": closing-date window, latest first', async () => {
@@ -123,7 +140,19 @@ describe('search_projects: the Q3 and Q4 query shapes', () => {
             },
             [[(p) => p.regionname_exact === 'Latin America and Caribbean', 'projects-latam-urban-transport-closed']],
         );
-        expect(ids(output)).toEqual(['P132505', 'P111996', 'P169272', 'P117947', 'P145610']);
+        // P165300, Bogotá Metro (Q4-10): Closed in v3, Active in v2.
+        expect(ids(output)).toEqual([
+            'P181306',
+            'P165300',
+            'P181080',
+            'P178067',
+            'P180496',
+            'P179182',
+            'P178729',
+            'P132505',
+            'P147280',
+            'P170595',
+        ]);
         expect(output).toContain('Matching projects: 30 before the closing-date filter.');
         expect(output).not.toContain('over the first');
     });
@@ -160,7 +189,55 @@ describe('search_projects: the Q3 and Q4 query shapes', () => {
             [(p) => p.qterm === 'sanitation', 'projects-andean-rural-roads'],
         ]);
         const approvals = [...output.matchAll(/Approved: (\S+)/g)].map((m) => m[1]);
-        expect(approvals.slice(0, 3)).toEqual(['2023-03-28', '2021-06-18', '2021-06-10']);
+        expect(approvals.slice(0, 3)).toEqual(['2024-09-13', '2024-05-28', '2023-06-26']);
+    });
+});
+
+describe('search_projects: sector and theme taxonomies (MCP-160)', () => {
+    const withBoth = () => {
+        vocabulary.lists.projects.sectors.values.push({ value: 'FY17 - Health', count: 2168 });
+        vocabulary.lists.projects.themes.values.push(
+            { value: 'FY17 - Rural services and infrastructure', count: 10 },
+            { value: 'FY17 - Climate change', count: 10 },
+        );
+    };
+
+    it('searches a sector and a theme under both their names', async () => {
+        withBoth();
+        const { output, requests } = await run({ sector: 'Health', theme: 'Rural services and infrastructure' }, [
+            [() => true, 'projects-south-asia-rural-water'],
+        ]);
+        expect(requests[0]).toMatchObject({
+            sector_exact: 'Health^FY17 - Health',
+            theme_exact: 'Rural services and infrastructure^FY17 - Rural services and infrastructure',
+        });
+        expect(output).toContain('sector: Health or FY17 - Health');
+        expect(output).toContain(
+            '\'Health\' also matches FY17 - Health: the Projects API names sectors in two taxonomies (the older one starts "FY17 - "), so both are searched.',
+        );
+    });
+
+    it('adds the current name to an older one, and nothing the vocabulary does not list', async () => {
+        withBoth();
+        const { requests } = await run({ sector: 'FY17 - Health', theme: 'FY17 - Climate change' }, [
+            [() => true, 'projects-south-asia-rural-water'],
+        ]);
+        expect(requests[0].sector_exact).toBe('FY17 - Health^Health');
+        expect(requests[0].theme_exact).toBe('FY17 - Climate change');
+        const plain = await run({ sector: 'Roads and highways' }, [[() => true, 'projects-south-asia-rural-water']]);
+        expect(plain.requests[0].sector_exact).toBe('Roads and highways');
+    });
+
+    it('sends the value as given when the vocabulary cannot be loaded', async () => {
+        const { upstream, recorder } = routed([[() => true, 'projects-south-asia-rural-water']]);
+        await runSearchProjects(
+            { sector: 'Health' },
+            {
+                upstream,
+                vocabulary: () => Promise.reject(new Error('no snapshot')),
+            },
+        );
+        expect(recorder.requests[0].sector_exact).toBe('Health');
     });
 });
 
@@ -184,25 +261,32 @@ describe('search_projects: limits and errors', () => {
         const sorted = await run({ sort: 'closing_latest' }, [[() => true, () => json({ total: 2, projects })]]);
         expect(ids(sorted.output)).toEqual(['P4', 'P3']);
         expect(sorted.output).toContain('Approved: not given · Closing: not given');
-        expect(sorted.output).toContain('Commitment: not given');
+        expect(sorted.output).toContain('World Bank commitment: not given');
         const window = await run({ closing_to: '2030' }, [[() => true, () => json({ total: 2, projects })]]);
         expect(ids(window.output)).toEqual(['P4']);
         const none = await run({ closing_to: '2020' }, [[() => true, () => json({ total: 2, projects })]]);
         expect(none.output).toContain('No projects matched.');
     });
 
-    it('shows a current commitment that differs from the total commitment', async () => {
-        const { output } = await run({ status: 'Active' }, [[() => true, 'projects-latam-urban-transport-closed']]);
-        expect(output).toMatch(/Commitment: US\$[\d.]+ (million|billion)/);
-        const kenya = await run({ status: 'Active' }, [
-            [
-                () => true,
-                () => ({
-                    body: recorded('projects-bangladesh-agriculture-active').replace('"120,000,000"', '"174,940,000"'),
-                }),
-            ],
-        ]);
-        expect(kenya.output).toContain('Commitment: US$175 million · current commitment US$120 million');
+    it('labels pipeline amounts as proposed and never shows grantamt or curr_total_commitment', async () => {
+        const projects = {
+            P508686: {
+                id: 'P508686',
+                project_name: 'Pipeline',
+                status: 'Pipeline',
+                totalamt: '322000000',
+                curr_ibrd_commitment: '322000000',
+                curr_ida_commitment: '0',
+                grantamt: '677000000',
+                curr_total_commitment: '999000000',
+                curr_project_cost: '0',
+                impagency: 'Agency A,Agency B, with a comma,Agency C,Agency D',
+            },
+        };
+        const { output } = await run({ status: 'Pipeline' }, [[() => true, () => json({ total: 1, projects })]]);
+        expect(output).toContain('Proposed World Bank financing (not yet approved): US$322 million (IBRD)\n');
+        expect(output).not.toMatch(/677|999/);
+        expect(output).toContain('Implementing agency: Agency A; Agency B, with a comma; Agency C and 1 more');
     });
 
     it('refuses an approval window that ends before it starts', async () => {
@@ -258,7 +342,7 @@ describe('search_projects tool', () => {
             const result = await searchProjects.handler({}, {} as never);
             expect(text(result)).toContain('(P179039)');
             const sent = new URL(String(fetch.mock.calls[0][0]));
-            expect(`${sent.hostname}${sent.pathname}`).toBe('search.worldbank.org/api/v2/projects');
+            expect(`${sent.hostname}${sent.pathname}`).toBe('search.worldbank.org/api/v3/projects');
         } finally {
             blockNetwork();
             sharedCache.clear();

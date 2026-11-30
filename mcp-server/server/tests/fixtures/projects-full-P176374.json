@@ -1,0 +1,1199 @@
+{
+ "rows": 1,
+ "os": "0",
+ "page": "1",
+ "total": "1",
+ "projects": {
+  "P176374": {
+   "id": "P176374",
+   "themev2_level1_exact": [
+    "FY17 - Environment and Natural Resource Management",
+    "FY17 - Environment and Natural Resource Management",
+    "FY17 - Human Development and Gender",
+    "FY17 - Human Development and Gender",
+    "FY17 - Human Development and Gender",
+    "FY17 - Human Development and Gender",
+    "FY17 - Private Sector Development",
+    "FY17 - Private Sector Development",
+    "FY17 - Private Sector Development",
+    "FY17 - Private Sector Development",
+    "FY17 - Public Sector Management",
+    "FY17 - Urban and Rural Development",
+    "FY17 - Urban and Rural Development"
+   ],
+   "themev2_level2_exact": [
+    "FY17 - Business Enabling Environment",
+    "FY17 - Climate change",
+    "FY17 - Climate change",
+    "FY17 - Data Development and Capacity Building",
+    "FY17 - Enterprise Development",
+    "FY17 - Enterprise Development",
+    "FY17 - Gender",
+    "FY17 - ICT",
+    "FY17 - Labor Market Policy and Programs",
+    "FY17 - Nutrition and Food Security",
+    "FY17 - Nutrition and Food Security",
+    "FY17 - Rural Development",
+    "FY17 - Rural Development"
+   ],
+   "themev2_level3_exact": [
+    "FY17 - Adaptation",
+    "FY17 - Data production, accessibility and use",
+    "FY17 - Entrepreneurship",
+    "FY17 - Food Security",
+    "FY17 - Global value chains",
+    "FY17 - ICT Solutions",
+    "FY17 - Mitigation",
+    "FY17 - Nutrition",
+    "FY17 - Regulation and Competition Policy",
+    "FY17 - Rural Infrastructure and service delivery",
+    "FY17 - Rural Markets",
+    "FY17 - Skills Development"
+   ],
+   "proj_id": "P176374",
+   "countryshortname": "Bangladesh",
+   "boardapprovaldate": "2023-04-27T00:00:00Z",
+   "curr_ibrd_commitment": "0",
+   "grantamt": "43000000",
+   "totalamt": "500000000",
+   "regionname": "South Asia",
+   "lendprojectcost": "1343000060",
+   "closingdate": "2028-12-31",
+   "borrower": "People's Republic of Bangladesh",
+   "impagency": "Bangladesh Agricultural Development Corporation,Bangladesh Agricultural Research Council,Bangladesh Agricultural Research Institute,Bangladesh Rice Research Institute,Barind Multipurpose Development Authority,Department of Agricultural Extension,Department of Agricultural Marketing,Ministry of Agriculture",
+   "sector_name": "FY17 - Agricultural Extension, Research, and Other Support Activities,FY17 - Agricultural markets, commercialization and agri-business,FY17 - Crops,FY17 - Irrigation and Drainage,FY17 - Other Industry, Trade and Services",
+   "sector_percent": "11.0,12.0,17.0,26.0,34.0",
+   "sectorcode": "AB,AH,AI,YA,YZ",
+   "major_sectors": [
+    {
+     "major_sector": {
+      "major_sector_code": "AX",
+      "major_sector_name": "FY17 - Agriculture, Fishing and Forestry",
+      "sectors": [
+       {
+        "sector_name": "FY17 - Agricultural Extension, Research, and Other Support Activities",
+        "sector_code": "AB",
+        "sector_percent": "34.0"
+       },
+       {
+        "sector_name": "FY17 - Crops",
+        "sector_code": "AH",
+        "sector_percent": "12.0"
+       },
+       {
+        "sector_name": "FY17 - Irrigation and Drainage",
+        "sector_code": "AI",
+        "sector_percent": "11.0"
+       }
+      ]
+     }
+    },
+    {
+     "major_sector": {
+      "major_sector_code": "YX",
+      "major_sector_name": "FY17 - Industry, Trade and Services",
+      "sectors": [
+       {
+        "sector_name": "FY17 - Agricultural markets, commercialization and agri-business",
+        "sector_code": "YA",
+        "sector_percent": "26.0"
+       },
+       {
+        "sector_name": "FY17 - Other Industry, Trade and Services",
+        "sector_code": "YZ",
+        "sector_percent": "17.0"
+       }
+      ]
+     }
+    }
+   ],
+   "idacommamt": "500000000",
+   "boardapprovaldate_exact": "2023-04-27",
+   "countryshortname_exact": "Bangladesh",
+   "regionname_exact": "South Asia",
+   "borrower_exact": "People's Republic of Bangladesh",
+   "impagency_exact": "Bangladesh Agricultural Development Corporation,Bangladesh Agricultural Research Council,Bangladesh Agricultural Research Institute,Bangladesh Rice Research Institute,Barind Multipurpose Development Authority,Department of Agricultural Extension,Department of Agricultural Marketing,Ministry of Agriculture",
+   "sector_exact": "FY17 - Agricultural Extension, Research, and Other Support Activities,FY17 - Agricultural markets, commercialization and agri-business,FY17 - Crops,FY17 - Irrigation and Drainage,FY17 - Other Industry, Trade and Services",
+   "sectorcode_exact": "AB,AH,AI,YA,YZ",
+   "major_sector_name": "FY17 - Agriculture, Fishing and Forestry,FY17 - Industry, Trade and Services",
+   "major_sector_code": "AX,YX",
+   "indicators": [
+    {
+     "Name": "Agricultural Annual Performance Report prepared and published",
+     "Type": "Intermediate Results Indicator",
+     "Subtype": null,
+     "Baseline": {
+      "Value": "No",
+      "Date": "2023-07-03T00:00:00Z",
+      "Comment": null
+     },
+     "Current": {
+      "Value": "No",
+      "Date": "2023-12-29T00:00:00Z",
+      "Comment": null
+     },
+     "Target": {
+      "Value": "Yes",
+      "Date": "2028-06-30T00:00:00Z",
+      "Comment": null
+     }
+    },
+    {
+     "Name": "Biannual Agricultural Policy Notes prepared and published",
+     "Type": "Intermediate Results Indicator",
+     "Subtype": null,
+     "Baseline": {
+      "Value": "No",
+      "Date": "2023-07-03T00:00:00Z",
+      "Comment": null
+     },
+     "Current": {
+      "Value": "No",
+      "Date": "2023-12-29T00:00:00Z",
+      "Comment": null
+     },
+     "Target": {
+      "Value": "Yes",
+      "Date": "2028-06-30T00:00:00Z",
+      "Comment": null
+     }
+    },
+    {
+     "Name": "Certified non-rice seeds produced and marketed through the networks",
+     "Type": "Intermediate Results Indicator",
+     "Subtype": null,
+     "Baseline": {
+      "Value": "0.00",
+      "Date": "2023-07-03T00:00:00Z",
+      "Comment": null
+     },
+     "Current": {
+      "Value": "0.00",
+      "Date": "2023-12-29T00:00:00Z",
+      "Comment": null
+     },
+     "Target": {
+      "Value": "5000.00",
+      "Date": "2028-06-30T00:00:00Z",
+      "Comment": null
+     }
+    },
+    {
+     "Name": "Certified rice seeds produced and marketed through the network",
+     "Type": "Intermediate Results Indicator",
+     "Subtype": null,
+     "Baseline": {
+      "Value": "0.00",
+      "Date": "2023-07-03T00:00:00Z",
+      "Comment": null
+     },
+     "Current": {
+      "Value": "0.00",
+      "Date": "2023-12-29T00:00:00Z",
+      "Comment": null
+     },
+     "Target": {
+      "Value": "3500.00",
+      "Date": "2027-06-30T00:00:00Z",
+      "Comment": null
+     }
+    },
+    {
+     "Name": "E-voucher pilot for new input subsidy mechanism implemented in targeted Upazilas",
+     "Type": "Intermediate Results Indicator",
+     "Subtype": null,
+     "Baseline": {
+      "Value": "0.00",
+      "Date": "2023-07-03T00:00:00Z",
+      "Comment": null
+     },
+     "Current": {
+      "Value": "0.00",
+      "Date": "2023-12-29T00:00:00Z",
+      "Comment": null
+     },
+     "Target": {
+      "Value": "15.00",
+      "Date": "2028-06-30T00:00:00Z",
+      "Comment": null
+     }
+    },
+    {
+     "Name": "Extension staff trained in e-extension service delivery and digital M&E tools",
+     "Type": "Intermediate Results Indicator",
+     "Subtype": null,
+     "Baseline": {
+      "Value": "0.00",
+      "Date": "2023-07-03T00:00:00Z",
+      "Comment": null
+     },
+     "Current": {
+      "Value": "0.00",
+      "Date": "2023-12-29T00:00:00Z",
+      "Comment": null
+     },
+     "Target": {
+      "Value": "1500.00",
+      "Date": "2028-06-30T00:00:00Z",
+      "Comment": null
+     }
+    },
+    {
+     "Name": "Farmers adopting improved agricultural technology",
+     "Type": "Intermediate Results Indicator",
+     "Subtype": null,
+     "Baseline": {
+      "Value": "0.00",
+      "Date": "2023-07-03T00:00:00Z",
+      "Comment": null
+     },
+     "Current": {
+      "Value": "0.00",
+      "Date": "2023-12-29T00:00:00Z",
+      "Comment": null
+     },
+     "Target": {
+      "Value": "1000000.00",
+      "Date": "2028-06-30T00:00:00Z",
+      "Comment": null
+     }
+    },
+    {
+     "Name": "Farmers adopting improved agricultural technology - Female",
+     "Type": "Intermediate Results Indicator",
+     "Subtype": "Supplemental",
+     "Baseline": {
+      "Value": "0.00",
+      "Date": null,
+      "Comment": null
+     },
+     "Current": {
+      "Value": "0.00",
+      "Date": null,
+      "Comment": null
+     },
+     "Target": {
+      "Value": "30000.00",
+      "Date": null,
+      "Comment": null
+     }
+    },
+    {
+     "Name": "Farmers and certification staff trained in GAP certification",
+     "Type": "Intermediate Results Indicator",
+     "Subtype": null,
+     "Baseline": {
+      "Value": "0.00",
+      "Date": "2023-07-03T00:00:00Z",
+      "Comment": null
+     },
+     "Current": {
+      "Value": "0.00",
+      "Date": "2023-12-29T00:00:00Z",
+      "Comment": null
+     },
+     "Target": {
+      "Value": "1001500.00",
+      "Date": "2028-06-30T00:00:00Z",
+      "Comment": null
+     }
+    },
+    {
+     "Name": "Farmers receiving services through KSC",
+     "Type": "Intermediate Results Indicator",
+     "Subtype": null,
+     "Baseline": {
+      "Value": "0.00",
+      "Date": "2023-07-03T00:00:00Z",
+      "Comment": null
+     },
+     "Current": {
+      "Value": "0.00",
+      "Date": "2023-12-29T00:00:00Z",
+      "Comment": null
+     },
+     "Target": {
+      "Value": "5000000.00",
+      "Date": "2028-06-30T00:00:00Z",
+      "Comment": null
+     }
+    },
+    {
+     "Name": "GAP standards and protocols for fruits and vegetables developed and approved by MoA",
+     "Type": "Intermediate Results Indicator",
+     "Subtype": null,
+     "Baseline": {
+      "Value": "0.00",
+      "Date": "2023-07-03T00:00:00Z",
+      "Comment": null
+     },
+     "Current": {
+      "Value": "0.00",
+      "Date": "2023-12-29T00:00:00Z",
+      "Comment": null
+     },
+     "Target": {
+      "Value": "15.00",
+      "Date": "2028-06-30T00:00:00Z",
+      "Comment": null
+     }
+    },
+    {
+     "Name": "Increase in R&D budget for NARS Institutes",
+     "Type": "Intermediate Results Indicator",
+     "Subtype": null,
+     "Baseline": {
+      "Value": "100.00",
+      "Date": "2023-07-03T00:00:00Z",
+      "Comment": null
+     },
+     "Current": {
+      "Value": "100.00",
+      "Date": "2023-12-29T00:00:00Z",
+      "Comment": null
+     },
+     "Target": {
+      "Value": "161.00",
+      "Date": "2028-06-30T00:00:00Z",
+      "Comment": null
+     }
+    },
+    {
+     "Name": "Increased area under buried pipe and AWD",
+     "Type": "PDO Indicator",
+     "Subtype": "Breakdown",
+     "Baseline": {
+      "Value": "0.00",
+      "Date": "2023-07-03T00:00:00Z",
+      "Comment": null
+     },
+     "Current": {
+      "Value": "0.00",
+      "Date": "2023-12-29T00:00:00Z",
+      "Comment": null
+     },
+     "Target": {
+      "Value": "99000.00",
+      "Date": "2028-06-30T00:00:00Z",
+      "Comment": null
+     }
+    },
+    {
+     "Name": "Increased area under drip irrigation",
+     "Type": "PDO Indicator",
+     "Subtype": "Breakdown",
+     "Baseline": {
+      "Value": "0.00",
+      "Date": "2023-07-03T00:00:00Z",
+      "Comment": null
+     },
+     "Current": {
+      "Value": "0.00",
+      "Date": "2023-12-29T00:00:00Z",
+      "Comment": null
+     },
+     "Target": {
+      "Value": "500.00",
+      "Date": "2028-06-30T00:00:00Z",
+      "Comment": null
+     }
+    },
+    {
+     "Name": "Increased area under fruits and vegetables with GAP certification",
+     "Type": "PDO Indicator",
+     "Subtype": null,
+     "Baseline": {
+      "Value": "0.00",
+      "Date": "2023-07-03T00:00:00Z",
+      "Comment": null
+     },
+     "Current": {
+      "Value": "0.00",
+      "Date": "2023-12-29T00:00:00Z",
+      "Comment": null
+     },
+     "Target": {
+      "Value": "300000.00",
+      "Date": "2028-06-30T00:00:00Z",
+      "Comment": null
+     }
+    },
+    {
+     "Name": "Increased area under high-yielding rice varieties",
+     "Type": "Intermediate Results Indicator",
+     "Subtype": null,
+     "Baseline": {
+      "Value": "0.00",
+      "Date": "2023-07-03T00:00:00Z",
+      "Comment": null
+     },
+     "Current": {
+      "Value": "0.00",
+      "Date": "2023-12-29T00:00:00Z",
+      "Comment": null
+     },
+     "Target": {
+      "Value": "200000.00",
+      "Date": "2028-06-30T00:00:00Z",
+      "Comment": null
+     }
+    },
+    {
+     "Name": "Increased area under non-rice cereals, pulses, oilseeds, and horticulture crops",
+     "Type": "PDO Indicator",
+     "Subtype": null,
+     "Baseline": {
+      "Value": "0.00",
+      "Date": "2023-07-03T00:00:00Z",
+      "Comment": null
+     },
+     "Current": {
+      "Value": "0.00",
+      "Date": "2023-12-29T00:00:00Z",
+      "Comment": null
+     },
+     "Target": {
+      "Value": "200000.00",
+      "Date": "2028-06-30T00:00:00Z",
+      "Comment": null
+     }
+    },
+    {
+     "Name": "Increased area under resilience-building, efficient irrigation technologies",
+     "Type": "PDO Indicator",
+     "Subtype": null,
+     "Baseline": {
+      "Value": "0.00",
+      "Date": "2023-07-03T00:00:00Z",
+      "Comment": null
+     },
+     "Current": {
+      "Value": "0.00",
+      "Date": "2023-12-29T00:00:00Z",
+      "Comment": null
+     },
+     "Target": {
+      "Value": "100000.00",
+      "Date": "2028-06-30T00:00:00Z",
+      "Comment": null
+     }
+    },
+    {
+     "Name": "Increased area under sprinkler irrigation",
+     "Type": "PDO Indicator",
+     "Subtype": "Breakdown",
+     "Baseline": {
+      "Value": "0.00",
+      "Date": "2023-07-03T00:00:00Z",
+      "Comment": null
+     },
+     "Current": {
+      "Value": "0.00",
+      "Date": "2023-12-29T00:00:00Z",
+      "Comment": null
+     },
+     "Target": {
+      "Value": "500.00",
+      "Date": "2028-06-30T00:00:00Z",
+      "Comment": null
+     }
+    },
+    {
+     "Name": "Institutions providing financial services to at least 5,000 farmers",
+     "Type": "Intermediate Results Indicator",
+     "Subtype": null,
+     "Baseline": {
+      "Value": "0.00",
+      "Date": "2023-07-03T00:00:00Z",
+      "Comment": null
+     },
+     "Current": {
+      "Value": "0.00",
+      "Date": "2023-12-29T00:00:00Z",
+      "Comment": null
+     },
+     "Target": {
+      "Value": "20.00",
+      "Date": "2028-06-30T00:00:00Z",
+      "Comment": null
+     }
+    },
+    {
+     "Name": "Laboratories receiving accreditation for a testing process",
+     "Type": "Intermediate Results Indicator",
+     "Subtype": null,
+     "Baseline": {
+      "Value": "0.00",
+      "Date": "2023-07-03T00:00:00Z",
+      "Comment": null
+     },
+     "Current": {
+      "Value": "0.00",
+      "Date": "2023-12-29T00:00:00Z",
+      "Comment": null
+     },
+     "Target": {
+      "Value": "10.00",
+      "Date": "2028-06-30T00:00:00Z",
+      "Comment": null
+     }
+    },
+    {
+     "Name": "MoUs and agreements on research collaboration with international research labs and the PS",
+     "Type": "Intermediate Results Indicator",
+     "Subtype": null,
+     "Baseline": {
+      "Value": "0.00",
+      "Date": "2023-07-03T00:00:00Z",
+      "Comment": null
+     },
+     "Current": {
+      "Value": "0.00",
+      "Date": "2023-12-29T00:00:00Z",
+      "Comment": null
+     },
+     "Target": {
+      "Value": "25.00",
+      "Date": "2028-06-30T00:00:00Z",
+      "Comment": null
+     }
+    },
+    {
+     "Name": "MoUs with businesses and financial institutions for OJT and financial support",
+     "Type": "Intermediate Results Indicator",
+     "Subtype": null,
+     "Baseline": {
+      "Value": "0.00",
+      "Date": "2023-07-03T00:00:00Z",
+      "Comment": null
+     },
+     "Current": {
+      "Value": "0.00",
+      "Date": "2023-12-29T00:00:00Z",
+      "Comment": null
+     },
+     "Target": {
+      "Value": "30.00",
+      "Date": "2028-06-30T00:00:00Z",
+      "Comment": null
+     }
+    },
+    {
+     "Name": "Promotional bodies for select commodities established and operational",
+     "Type": "Intermediate Results Indicator",
+     "Subtype": null,
+     "Baseline": {
+      "Value": "0.00",
+      "Date": "2023-07-03T00:00:00Z",
+      "Comment": null
+     },
+     "Current": {
+      "Value": "0.00",
+      "Date": "2023-12-29T00:00:00Z",
+      "Comment": null
+     },
+     "Target": {
+      "Value": "5.00",
+      "Date": "2028-06-30T00:00:00Z",
+      "Comment": null
+     }
+    },
+    {
+     "Name": "Share of beneficiaries who received support from the Program who are satisfied",
+     "Type": "Intermediate Results Indicator",
+     "Subtype": null,
+     "Baseline": {
+      "Value": "0.00",
+      "Date": "2023-07-03T00:00:00Z",
+      "Comment": null
+     },
+     "Current": {
+      "Value": "0.00",
+      "Date": "2023-12-29T00:00:00Z",
+      "Comment": null
+     },
+     "Target": {
+      "Value": "80.00",
+      "Date": "2028-06-30T00:00:00Z",
+      "Comment": null
+     }
+    },
+    {
+     "Name": "Share of which women",
+     "Type": "Intermediate Results Indicator",
+     "Subtype": "Supplemental",
+     "Baseline": {
+      "Value": "0.00",
+      "Date": null,
+      "Comment": null
+     },
+     "Current": {
+      "Value": "0.00",
+      "Date": null,
+      "Comment": null
+     },
+     "Target": {
+      "Value": "30.00",
+      "Date": null,
+      "Comment": null
+     }
+    },
+    {
+     "Name": "Share of which women",
+     "Type": "Intermediate Results Indicator",
+     "Subtype": "Supplemental",
+     "Baseline": {
+      "Value": "0.00",
+      "Date": null,
+      "Comment": null
+     },
+     "Current": {
+      "Value": "0.00",
+      "Date": null,
+      "Comment": null
+     },
+     "Target": {
+      "Value": "40.00",
+      "Date": null,
+      "Comment": null
+     }
+    },
+    {
+     "Name": "Share of which women",
+     "Type": "Intermediate Results Indicator",
+     "Subtype": "Supplemental",
+     "Baseline": {
+      "Value": "0.00",
+      "Date": null,
+      "Comment": null
+     },
+     "Current": {
+      "Value": "0.00",
+      "Date": null,
+      "Comment": null
+     },
+     "Target": {
+      "Value": "40.00",
+      "Date": null,
+      "Comment": null
+     }
+    },
+    {
+     "Name": "Share of which women",
+     "Type": "Intermediate Results Indicator",
+     "Subtype": "Supplemental",
+     "Baseline": {
+      "Value": "0.00",
+      "Date": null,
+      "Comment": null
+     },
+     "Current": {
+      "Value": "0.00",
+      "Date": null,
+      "Comment": null
+     },
+     "Target": {
+      "Value": "60.00",
+      "Date": null,
+      "Comment": null
+     }
+    },
+    {
+     "Name": "Share of which women",
+     "Type": "PDO Indicator",
+     "Subtype": "Supplemental",
+     "Baseline": {
+      "Value": "0.00",
+      "Date": null,
+      "Comment": null
+     },
+     "Current": {
+      "Value": "0.00",
+      "Date": null,
+      "Comment": null
+     },
+     "Target": {
+      "Value": "60.00",
+      "Date": null,
+      "Comment": null
+     }
+    },
+    {
+     "Name": "Stakeholders' organizations of selected VCs strengthened with institutional capacity building support",
+     "Type": "Intermediate Results Indicator",
+     "Subtype": null,
+     "Baseline": {
+      "Value": "0.00",
+      "Date": "2023-07-03T00:00:00Z",
+      "Comment": null
+     },
+     "Current": {
+      "Value": "0.00",
+      "Date": "2023-12-29T00:00:00Z",
+      "Comment": null
+     },
+     "Target": {
+      "Value": "500.00",
+      "Date": "2028-06-30T00:00:00Z",
+      "Comment": null
+     }
+    },
+    {
+     "Name": "Stress-tolerant and nutrient-dense non-rice varieties generated",
+     "Type": "Intermediate Results Indicator",
+     "Subtype": null,
+     "Baseline": {
+      "Value": "0.00",
+      "Date": "2023-07-03T00:00:00Z",
+      "Comment": null
+     },
+     "Current": {
+      "Value": "0.00",
+      "Date": "2023-12-29T00:00:00Z",
+      "Comment": null
+     },
+     "Target": {
+      "Value": "15.00",
+      "Date": "2028-06-30T00:00:00Z",
+      "Comment": null
+     }
+    },
+    {
+     "Name": "Stress-tolerant and nutrient-dense rice varieties generated",
+     "Type": "Intermediate Results Indicator",
+     "Subtype": null,
+     "Baseline": {
+      "Value": "0.00",
+      "Date": "2023-07-03T00:00:00Z",
+      "Comment": null
+     },
+     "Current": {
+      "Value": "0.00",
+      "Date": "2023-12-29T00:00:00Z",
+      "Comment": null
+     },
+     "Target": {
+      "Value": "5.00",
+      "Date": "2028-06-30T00:00:00Z",
+      "Comment": null
+     }
+    },
+    {
+     "Name": "Testing processes for agricultural commodities accredited",
+     "Type": "Intermediate Results Indicator",
+     "Subtype": null,
+     "Baseline": {
+      "Value": "0.00",
+      "Date": "2023-07-03T00:00:00Z",
+      "Comment": null
+     },
+     "Current": {
+      "Value": "0.00",
+      "Date": "2023-12-29T00:00:00Z",
+      "Comment": null
+     },
+     "Target": {
+      "Value": "20.00",
+      "Date": "2028-06-30T00:00:00Z",
+      "Comment": null
+     }
+    },
+    {
+     "Name": "Upazilas with staff equipped in high quality data collection capacity",
+     "Type": "Intermediate Results Indicator",
+     "Subtype": null,
+     "Baseline": {
+      "Value": "0.00",
+      "Date": "2023-07-03T00:00:00Z",
+      "Comment": null
+     },
+     "Current": {
+      "Value": "0.00",
+      "Date": "2023-12-29T00:00:00Z",
+      "Comment": null
+     },
+     "Target": {
+      "Value": "495.00",
+      "Date": "2028-06-30T00:00:00Z",
+      "Comment": null
+     }
+    },
+    {
+     "Name": "Women and youth trained under the Program",
+     "Type": "Intermediate Results Indicator",
+     "Subtype": null,
+     "Baseline": {
+      "Value": "0.00",
+      "Date": "2023-07-03T00:00:00Z",
+      "Comment": null
+     },
+     "Current": {
+      "Value": "0.00",
+      "Date": "2023-12-29T00:00:00Z",
+      "Comment": null
+     },
+     "Target": {
+      "Value": "20000.00",
+      "Date": "2028-06-30T00:00:00Z",
+      "Comment": null
+     }
+    },
+    {
+     "Name": "Women and youth trained under the Program achieving at least a 30 percent income increase",
+     "Type": "PDO Indicator",
+     "Subtype": null,
+     "Baseline": {
+      "Value": "0.00",
+      "Date": "2023-07-03T00:00:00Z",
+      "Comment": null
+     },
+     "Current": {
+      "Value": "0.00",
+      "Date": "2023-12-29T00:00:00Z",
+      "Comment": null
+     },
+     "Target": {
+      "Value": "12000.00",
+      "Date": "2028-06-30T00:00:00Z",
+      "Comment": null
+     }
+    }
+   ],
+   "countrycode": [
+    "BD"
+   ],
+   "status": "Active",
+   "status_exact": [
+    "Active"
+   ],
+   "mjsector": "FY17 - Agricultural Extension, Research, and Other Support Activities,FY17 - Agricultural markets, commercialization and agri-business,FY17 - Crops,FY17 - Irrigation and Drainage,FY17 - Other Industry, Trade and Services",
+   "mjsector_exact": [
+    "FY17 - Agricultural Extension, Research, and Other Support Activities",
+    "FY17 - Agricultural markets, commercialization and agri-business",
+    "FY17 - Crops",
+    "FY17 - Irrigation and Drainage",
+    "FY17 - Other Industry, Trade and Services"
+   ],
+   "theme": "FY17 - Adaptation,FY17 - Business Enabling Environment,FY17 - Climate change,FY17 - Data Development and Capacity Building,FY17 - Data production, accessibility and use,FY17 - Enterprise Development,FY17 - Entrepreneurship,FY17 - Environment and Natural Resource Management,FY17 - Food Security,FY17 - Gender,FY17 - Global value chains,FY17 - Human Development and Gender,FY17 - ICT,FY17 - ICT Solutions,FY17 - Labor Market Policy and Programs,FY17 - Mitigation,FY17 - Nutrition,FY17 - Nutrition and Food Security,FY17 - Private Sector Development,FY17 - Public Sector Management,FY17 - Regulation and Competition Policy,FY17 - Rural Development,FY17 - Rural Infrastructure and service delivery,FY17 - Rural Markets,FY17 - Skills Development,FY17 - Urban and Rural Development",
+   "pdo": "The Program Development Objective (PDO) is to promote diversification, food safety, entrepreneurship, and climate resilience in the agri-food systems of Bangladesh.",
+   "regionhomepageurl": "http://www.worldbank.org/sar",
+   "themecode": "20,21,212,24,241,242,26,261,40,44,441,60,61,66,661,67,671,672,70,72,721,723,80,81,811,812",
+   "theme_exact": [
+    "FY17 - Adaptation",
+    "FY17 - Business Enabling Environment",
+    "FY17 - Climate change",
+    "FY17 - Data Development and Capacity Building",
+    "FY17 - Data production, accessibility and use",
+    "FY17 - Enterprise Development",
+    "FY17 - Entrepreneurship",
+    "FY17 - Environment and Natural Resource Management",
+    "FY17 - Food Security",
+    "FY17 - Gender",
+    "FY17 - Global value chains",
+    "FY17 - Human Development and Gender",
+    "FY17 - ICT",
+    "FY17 - ICT Solutions",
+    "FY17 - Labor Market Policy and Programs",
+    "FY17 - Mitigation",
+    "FY17 - Nutrition",
+    "FY17 - Nutrition and Food Security",
+    "FY17 - Private Sector Development",
+    "FY17 - Public Sector Management",
+    "FY17 - Regulation and Competition Policy",
+    "FY17 - Rural Development",
+    "FY17 - Rural Infrastructure and service delivery",
+    "FY17 - Rural Markets",
+    "FY17 - Skills Development",
+    "FY17 - Urban and Rural Development"
+   ],
+   "themecode_exact": [
+    "20",
+    "21",
+    "212",
+    "24",
+    "241",
+    "242",
+    "26",
+    "261",
+    "40",
+    "44",
+    "441",
+    "60",
+    "61",
+    "66",
+    "661",
+    "67",
+    "671",
+    "672",
+    "70",
+    "72",
+    "721",
+    "723",
+    "80",
+    "81",
+    "811",
+    "812"
+   ],
+   "p2a_updated_date": "2023-04-27",
+   "p2a_flag": "Y",
+   "prodline_exact": "PE",
+   "project_name": "Program on Agricultural and Rural Transformation for Nutrition, Entrepreneurship, and Resilience in Bangladesh(PARTNER)",
+   "isr_ratings": [
+    {
+     "name": "Counterpart Funding",
+     "code": "25",
+     "isr_date": "2026-11-01",
+     "value": "Moderately Satisfactory"
+    },
+    {
+     "name": "Monitoring and Evaluation",
+     "code": "125",
+     "isr_date": "2026-11-01",
+     "value": "Moderately Satisfactory"
+    },
+    {
+     "name": "Overall Implementation Progress (IP)",
+     "code": "10",
+     "isr_date": "2026-11-01",
+     "value": "Moderately Satisfactory"
+    },
+    {
+     "name": "Progress towards achievement of PDO",
+     "code": "5",
+     "isr_date": "2026-11-01",
+     "value": "Moderately Satisfactory"
+    }
+   ],
+   "financers": [
+    {
+     "fincrname": "Borrower/Recipient",
+     "fincr_curr_amt": "800000000",
+     "fincr_usd_amt": "800000000",
+     "fincr_id": "BORR",
+     "fincr_curr_id": "USD  ",
+     "projectfinancialtype": "Local Contributor"
+    },
+    {
+     "fincrname": "IDA Credit",
+     "fincr_curr_amt": "500000000",
+     "fincr_usd_amt": "500000000",
+     "fincr_id": "IDA",
+     "fincr_curr_id": "USD  ",
+     "projectfinancialtype": "World Bank Group"
+    },
+    {
+     "fincrname": "International Fund for Agriculture Development",
+     "fincr_curr_amt": "43000000",
+     "fincr_usd_amt": "43000000",
+     "fincr_id": "IFAD",
+     "fincr_curr_id": "USD  ",
+     "projectfinancialtype": "Multilateral Agency"
+    }
+   ],
+   "fiscalyear": "2023",
+   "cons_serv_reqd_ind": "No",
+   "countryname": "People's Republic of Bangladesh",
+   "projectfinancialtype": [
+    "IDA",
+    "Other",
+    "Other"
+   ],
+   "projectfinancialtype_exact": "IDA,Other,Other",
+   "proj_last_upd_date": "2024-03-25T00:00:00Z",
+   "curr_project_cost": "1343000060",
+   "last_stage_reached_name": "Board Approved",
+   "cons_serv_reqd_ind_exact": "No",
+   "curr_total_commitment": "543000000",
+   "countryhomepageurl": "http://www.worldbank.org/en/country/bangladesh",
+   "curr_ida_commitment": "500000000",
+   "projid_id_display": "P176374",
+   "public_disclosure_date": "2021-06-18",
+   "loan_effective_date": "2023-06-22",
+   "theme_list": [
+    {
+     "name": "FY17 - Environment and Natural Resource Management",
+     "code": "80",
+     "seqno": "23",
+     "percent": "56",
+     "theme2": [
+      {
+       "name": "FY17 - Climate change",
+       "code": "81",
+       "seqno": "24",
+       "percent": "56",
+       "theme3": [
+        {
+         "name": "FY17 - Adaptation",
+         "code": "812",
+         "seqno": "26",
+         "percent": "26"
+        },
+        {
+         "name": "FY17 - Mitigation",
+         "code": "811",
+         "seqno": "25",
+         "percent": "28"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "FY17 - Human Development and Gender",
+     "code": "60",
+     "seqno": "12",
+     "percent": "40",
+     "theme2": [
+      {
+       "name": "FY17 - Gender",
+       "code": "61",
+       "seqno": "13",
+       "percent": "8"
+      },
+      {
+       "name": "FY17 - Labor Market Policy and Programs",
+       "code": "66",
+       "seqno": "14",
+       "percent": "8",
+       "theme3": [
+        {
+         "name": "FY17 - Skills Development",
+         "code": "661",
+         "seqno": "15",
+         "percent": "8"
+        }
+       ]
+      },
+      {
+       "name": "FY17 - Nutrition and Food Security",
+       "code": "67",
+       "seqno": "16",
+       "percent": "40",
+       "theme3": [
+        {
+         "name": "FY17 - Food Security",
+         "code": "672",
+         "seqno": "18",
+         "percent": "17"
+        },
+        {
+         "name": "FY17 - Nutrition",
+         "code": "671",
+         "seqno": "17",
+         "percent": "22"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "FY17 - Private Sector Development",
+     "code": "20",
+     "seqno": "1",
+     "percent": "13",
+     "theme2": [
+      {
+       "name": "FY17 - Business Enabling Environment",
+       "code": "21",
+       "seqno": "2",
+       "percent": "6",
+       "theme3": [
+        {
+         "name": "FY17 - Regulation and Competition Policy",
+         "code": "212",
+         "seqno": "3",
+         "percent": "6"
+        }
+       ]
+      },
+      {
+       "name": "FY17 - Enterprise Development",
+       "code": "24",
+       "seqno": "4",
+       "percent": "13",
+       "theme3": [
+        {
+         "name": "FY17 - Entrepreneurship",
+         "code": "241",
+         "seqno": "5",
+         "percent": "8"
+        },
+        {
+         "name": "FY17 - Global value chains",
+         "code": "242",
+         "seqno": "6",
+         "percent": "6"
+        }
+       ]
+      },
+      {
+       "name": "FY17 - ICT",
+       "code": "26",
+       "seqno": "7",
+       "percent": "13",
+       "theme3": [
+        {
+         "name": "FY17 - ICT Solutions",
+         "code": "261",
+         "seqno": "8",
+         "percent": "13"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "FY17 - Public Sector Management",
+     "code": "40",
+     "seqno": "9",
+     "percent": "5",
+     "theme2": [
+      {
+       "name": "FY17 - Data Development and Capacity Building",
+       "code": "44",
+       "seqno": "10",
+       "percent": "5",
+       "theme3": [
+        {
+         "name": "FY17 - Data production, accessibility and use",
+         "code": "441",
+         "seqno": "11",
+         "percent": "5"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "FY17 - Urban and Rural Development",
+     "code": "70",
+     "seqno": "19",
+     "percent": "82",
+     "theme2": [
+      {
+       "name": "FY17 - Rural Development",
+       "code": "72",
+       "seqno": "20",
+       "percent": "82",
+       "theme3": [
+        {
+         "name": "FY17 - Rural Infrastructure and service delivery",
+         "code": "723",
+         "seqno": "22",
+         "percent": "59"
+        },
+        {
+         "name": "FY17 - Rural Markets",
+         "code": "721",
+         "seqno": "21",
+         "percent": "40"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "facets": {}
+}

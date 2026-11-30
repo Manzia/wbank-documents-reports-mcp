@@ -4,17 +4,20 @@ import {
     isUpstreamError,
     normaliseDate,
     openUpstream,
+    projectFinancing,
     searchProjects,
     searchWds,
     type DocumentRecord,
     type FacetValue,
+    type Financier,
     type ProjectRecord,
     type Upstream,
 } from '../upstream';
 import { READ_ONLY_ANNOTATIONS, defineTool } from './types';
 
-// Design §5.3: a profile from the full Projects record. Commitments stay separate from project cost, and
-// implementation status is always labelled as coming from the latest *disclosed* ISR, with its date.
+// Design §5.3: a profile from the full Projects API v3 record. World Bank commitments stay separate from
+// co-financing and from project cost, and implementation status is always labelled as coming from the latest ISR
+// the record holds, with its date.
 
 export const ISR_TYPE = 'Implementation Status and Results Report';
 export const MAX_INDICATORS = 30;
@@ -36,8 +39,14 @@ const textOf = (value: unknown): string | null => {
 
 const listOf = (value: unknown): string[] => {
     const items = Array.isArray(value) ? value : value === undefined || value === null ? [] : [value];
-    return items.map(textOf).filter((item): item is string => item !== null);
+    return [...new Set(items.map(textOf).filter((item): item is string => item !== null))];
 };
+
+// v3 joins several names with a bare comma ("A,B"); a comma inside a name is followed by a space.
+const namesOf = (value: unknown): string | null =>
+    textOf(value)
+        ?.split(/,(?=\S)/)
+        .join('; ') ?? null;
 
 const numberOf = (value: unknown): number | null => {
     const raw = textOf(value);
@@ -46,27 +55,14 @@ const numberOf = (value: unknown): number | null => {
     return Number.isFinite(n) ? n : null;
 };
 
+const objects = (value: unknown): Raw[] => (Array.isArray(value) ? value.filter(isObject) : []);
+
 const usd = (dollars: number): string =>
     `US$${(dollars / 1e6).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} million`;
 
 // "MODERATELY UNSATISFACTORY" → "Moderately Unsatisfactory"
 const rating = (value: string): string =>
     value === value.toUpperCase() ? value.toLowerCase().replace(/\b\p{L}/gu, (c) => c.toUpperCase()) : value;
-
-const XML_ENTITIES: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'" };
-
-const decodeXml = (text: string): string =>
-    text.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (entity, code: string) => {
-        if (code.startsWith('#x') || code.startsWith('#X')) return String.fromCodePoint(parseInt(code.slice(2), 16));
-        if (code.startsWith('#')) return String.fromCodePoint(Number(code.slice(1)));
-        return XML_ENTITIES[code.toLowerCase()] ?? entity;
-    });
-
-const attribute = (tag: string, name: string): string =>
-    decodeXml(new RegExp(`\\b${name}="([^"]*)"`).exec(tag)?.[1] ?? '').trim();
-
-const element = (xml: string, name: string): string =>
-    decodeXml(new RegExp(`<${name}>([\\s\\S]*?)</${name}>`).exec(xml)?.[1] ?? '').trim();
 
 // ---------- Results indicators ----------
 
@@ -77,105 +73,62 @@ export interface IndicatorValue {
 
 export interface Indicator {
     name: string;
-    unit: string;
     type: string;
-    child: boolean;
+    // "Breakdown" or "Supplemental": a part of another indicator.
+    subtype: string | null;
     baseline?: IndicatorValue;
     latest?: IndicatorValue;
     target?: IndicatorValue;
 }
 
-export interface ResultsFramework {
-    sequence: string;
-    from: string | null;
-    indicators: Indicator[];
-}
-
-const compactDate = (value: string): string | null => {
-    const match = /^(\d{4})(\d{2})(\d{2})$/.exec(value);
-    return match ? `${match[1]}-${match[2]}-${match[3]}` : null;
+const valueOf = (value: unknown): IndicatorValue | undefined => {
+    if (!isObject(value)) return undefined;
+    const shown = textOf(value.Value);
+    return shown ? { value: shown, date: normaliseDate(value.Date) } : undefined;
 };
 
-const valuesOf = (body: string, tag: string): Record<string, IndicatorValue> => {
-    const last: Record<string, { order: string; value: IndicatorValue }> = {};
-    for (const [, transaction] of body.matchAll(new RegExp(`<${tag}>([\\s\\S]*?)</${tag}>`, 'g'))) {
-        const value = element(transaction, 'VALUE');
-        if (!value) continue;
-        const type = element(transaction, 'ValueType');
-        const order = element(transaction, 'SortOrder');
-        // Baseline: the first; progress and target: the latest by sort order.
-        const keep =
-            type === 'BS'
-                ? !last[type]
-                : !last[type] || order.localeCompare(last[type].order, 'en', { numeric: true }) > 0;
-        if (keep) last[type] = { order, value: { value, date: compactDate(element(transaction, 'ValueDate')) } };
-    }
-    return Object.fromEntries(Object.entries(last).map(([type, { value }]) => [type, value]));
-};
-
-const indicatorOf = (tag: string, body: string, child: boolean): Indicator => {
-    const values = valuesOf(body, child ? 'ChildTransaction' : 'ParentTransaction');
-    return {
-        name: attribute(tag, 'IndicatorName'),
-        unit: attribute(tag, 'IndicatorUOMName'),
-        type: attribute(tag, 'IndicatorTypeName'),
-        child,
-        baseline: values.BS,
-        latest: values.PG,
-        target: values.TG,
-    };
-};
-
-// The Projects API carries the results framework as XML in `indicatormappingdata`; the latest filled-in form is
-// used. Parsed with patterns only: nothing in it is executed or followed.
-export const parseResultsFramework = (xml: unknown): ResultsFramework | null => {
-    if (typeof xml !== 'string') return null;
-    let best: { sequence: number; tag: string; body: string } | null = null;
-    for (const [, tag, body] of xml.matchAll(/<Indicators\b([^>]*?)(?:\/>|>([\s\S]*?)<\/Indicators>)/g)) {
-        if (!body || !body.includes('<ParentIndicator')) continue;
-        const sequence = Number(attribute(tag, 'SequenceNumber')) || 0;
-        if (!best || sequence > best.sequence) best = { sequence, tag, body };
-    }
-    if (!best) return null;
-    const indicators: Indicator[] = [];
-    for (const [, tag, body] of best.body.matchAll(/<ParentIndicator\b([^>]*)>([\s\S]*?)<\/ParentIndicator>/g)) {
-        const parent = indicatorOf(tag, body.replace(/<ChildIndicator\b[\s\S]*?<\/ChildIndicator>/g, ''), false);
-        if (!parent.name) continue;
-        indicators.push(parent);
-        for (const [, childTag, childBody] of body.matchAll(/<ChildIndicator\b([^>]*)>([\s\S]*?)<\/ChildIndicator>/g)) {
-            const child = indicatorOf(childTag, childBody, true);
-            if (child.name) indicators.push(child);
-        }
-    }
-    const from = normaliseDate(attribute(best.tag, 'FromDate'));
-    return { sequence: attribute(best.tag, 'SequenceNumber'), from, indicators };
-};
+// v3 carries the results framework as `indicators`: each with its baseline, current and target value and dates.
+export const parseIndicators = (value: unknown): Indicator[] =>
+    objects(value).flatMap((item) => {
+        const name = textOf(item.Name);
+        if (!name) return [];
+        return [
+            {
+                name,
+                type: textOf(item.Type) ?? '',
+                subtype: textOf(item.Subtype),
+                baseline: valueOf(item.Baseline),
+                latest: valueOf(item.Current),
+                target: valueOf(item.Target),
+            },
+        ];
+    });
 
 const formatValue = ({ value, date }: IndicatorValue): string => {
     const shown = /^-?\d+(?:\.\d+)?$/.test(value)
         ? Number(value).toLocaleString('en-US', { maximumFractionDigits: 2 })
-        : value.replace(/\s+/g, ' ');
+        : value;
     return date ? `${shown} (${date})` : shown;
 };
 
-const indicatorLines = (framework: ResultsFramework): string[] => {
-    // PDO indicators first, each followed by its sub-indicators.
-    const groups: Indicator[][] = [];
-    for (const indicator of framework.indicators) {
-        if (indicator.child && groups.length) groups[groups.length - 1].push(indicator);
-        else groups.push([indicator]);
-    }
-    const isPdo = (group: Indicator[]) => /\bPDO\b/i.test(group[0].type);
-    const ordered = [...groups.filter(isPdo), ...groups.filter((group) => !isPdo(group))].flat();
+// PDO (and GEO) indicators first.
+const isPdo = (indicator: Indicator) => /\b(PDO|GEO)\b/i.test(indicator.type);
+
+const indicatorLines = (indicators: Indicator[]): string[] => {
+    const ordered = [...indicators.filter(isPdo), ...indicators.filter((indicator) => !isPdo(indicator))];
     const lines = ordered.slice(0, MAX_INDICATORS).map((indicator) => {
         const parts = [
             indicator.baseline && `baseline ${formatValue(indicator.baseline)}`,
             indicator.latest && `latest ${formatValue(indicator.latest)}`,
             indicator.target && `target ${formatValue(indicator.target)}`,
         ].filter(Boolean);
-        const kind = indicator.child ? '' : /\bPDO\b/i.test(indicator.type) ? 'PDO indicator: ' : 'Intermediate: ';
-        const unit = indicator.unit ? ` (${indicator.unit})` : '';
-        return `${indicator.child ? '  ' : ''}- ${kind}${indicator.name}${unit}: ${parts.join('; ') || 'no values'}`;
+        const kind = /\bGEO\b/i.test(indicator.type)
+            ? 'GEO indicator'
+            : isPdo(indicator)
+              ? 'PDO indicator'
+              : 'Intermediate';
+        const part = indicator.subtype ? ` (${indicator.subtype.toLowerCase()})` : '';
+        return `- ${kind}${part}: ${indicator.name}: ${parts.join('; ') || 'no values'}`;
     });
     if (ordered.length > MAX_INDICATORS) lines.push(`- (${ordered.length - MAX_INDICATORS} more indicators left out)`);
     return lines;
@@ -199,111 +152,111 @@ const section = (title: string, lines: (string | null | undefined)[]): string =>
 };
 
 const sectorsOf = (fields: Raw): string[] => {
-    const sectors: string[] = [];
-    for (let i = 1; i <= 10; i += 1) {
-        const value = fields[`sector${i}`];
-        if (isObject(value) && textOf(value.Name)) {
-            const percent = numberOf(value.Percent);
-            sectors.push(`${textOf(value.Name)}${percent ? ` (${percent}%)` : ''}`);
-        } else if (typeof value === 'string') {
-            // "Name!$!percent!$!code"
-            const [name, percent] = value.split('!$!');
-            if (name) sectors.push(`${name.trim()}${Number(percent) ? ` (${Number(percent)}%)` : ''}`);
-        }
-    }
-    return sectors.length ? sectors : listOf(fields.sector_exact);
+    const sectors = objects(fields.major_sectors).flatMap((item) =>
+        objects(isObject(item.major_sector) ? item.major_sector.sectors : undefined),
+    );
+    const named = sectors
+        .map((sector) => ({ name: textOf(sector.sector_name), percent: numberOf(sector.sector_percent) ?? 0 }))
+        .filter((sector): sector is { name: string; percent: number } => sector.name !== null)
+        .sort((a, b) => b.percent - a.percent);
+    if (!named.length) return listOf(fields.mjsector_exact);
+    return named.map(({ name, percent }) => `${name}${percent ? ` (${percent}%)` : ''}`);
 };
 
 const themesOf = (fields: Raw): string[] => {
-    const themes = Array.isArray(fields.theme_list) ? fields.theme_list.filter(isObject) : [];
-    if (!themes.length) return listOf(fields.themev2_level1_exact ?? fields.theme_exact);
+    const themes = objects(fields.theme_list);
+    if (!themes.length) return listOf(fields.themev2_level1_exact);
     return themes.map((theme) => {
-        const below = (Array.isArray(theme.theme2) ? theme.theme2 : []).filter(isObject).map((t) => textOf(t.name));
+        const below = objects(theme.theme2).map((t) => textOf(t.name));
         const names = below.filter(Boolean).join('; ');
         return `${textOf(theme.name)}${names ? ` (${names})` : ''}`;
     });
 };
 
+const sources = (financiers: Financier[]): string =>
+    financiers
+        .map(
+            (f) =>
+                `${f.name}${f.type && (f.kind === 'cofinancing' || f.kind === 'group') ? ` (${f.type.toLowerCase()})` : ''} ${f.amount === null ? 'amount not given' : usd(f.amount)}`,
+        )
+        .join('; ');
+
 const financing = (fields: Raw): string[] => {
+    const plan = projectFinancing(fields);
     const lines: (string | null)[] = [];
-    const ida = numberOf(fields.idacommamt);
-    const ibrd = numberOf(fields.ibrdcommamt);
-    const bank = numberOf(fields.totalamt);
-    if (bank !== null) {
-        const split = [ida && `IDA ${usd(ida)}`, ibrd && `IBRD ${usd(ibrd)}`].filter(Boolean).join(', ');
-        lines.push(line('World Bank commitment at approval (IBRD + IDA)', `${usd(bank)}${split ? ` (${split})` : ''}`));
+    const of = (kind: Financier['kind']) => plan.financiers.filter((f) => f.kind === kind);
+    if (plan.bank !== null) {
+        const split = [plan.ibrd && `IBRD ${usd(plan.ibrd)}`, plan.ida && `IDA ${usd(plan.ida)}`].filter(Boolean);
+        const label = plan.proposed
+            ? 'Proposed World Bank financing (IBRD/IDA; the project is in the pipeline, not yet approved)'
+            : 'World Bank commitment (IBRD/IDA, current)';
+        lines.push(line(label, `${usd(plan.bank)}${split.length ? ` (${split.join(', ')})` : ''}`));
     }
-    const grant = numberOf(fields.grantamt);
-    if (grant) lines.push(line('Grant commitment', usd(grant)));
-    const total = numberOf(fields.totalcommamt);
-    if (total !== null && total !== bank)
-        lines.push(line('Total commitment at approval, including grants', usd(total)));
-    const currentIda = numberOf(fields.curr_ida_commitment);
-    const currentIbrd = numberOf(fields.curr_ibrd_commitment);
-    if (currentIda !== null || currentIbrd !== null) {
-        const current = [currentIda && `IDA ${usd(currentIda * 1e6)}`, currentIbrd && `IBRD ${usd(currentIbrd * 1e6)}`];
+    if (of('bank').length) lines.push(line('World Bank financing by source', sources(of('bank'))));
+    if (of('cofinancing').length) {
         lines.push(
-            line('Current World Bank commitment, net of cancellations', current.filter(Boolean).join(', ') || usd(0)),
+            line(
+                "Co-financing and trust funds (other financiers' money, not World Bank commitments)",
+                `${sources(of('cofinancing'))}${of('cofinancing').length > 1 && plan.cofinancing !== null ? `; together ${usd(plan.cofinancing)}` : ''}`,
+            ),
         );
     }
-    const allFinanciers = numberOf(fields.curr_total_commitment);
-    if (allFinanciers !== null) {
-        lines.push(line('Current total commitment, including co-financiers', usd(allFinanciers * 1e6)));
+    if (of('group').length) {
+        lines.push(line('Other World Bank Group financing (not IBRD/IDA)', sources(of('group'))));
     }
-    const names = listOf(fields.fincrname);
-    const amounts = (Array.isArray(fields.fincr_usd_amt) ? fields.fincr_usd_amt : []).map(numberOf);
-    if (names.length && names.length === amounts.length) {
-        const sources = names.map(
-            (name, i) => `${name} ${amounts[i] === null ? 'amount not given' : usd(amounts[i] as number)}`,
-        );
-        lines.push(line('Financing plan by source (current, including any borrower contribution)', sources.join('; ')));
-    }
-    const cost = numberOf(fields.lendprojectcost);
-    const currentCost = numberOf(fields.curr_project_cost);
-    if (cost !== null || currentCost !== null) {
-        const costs = [
-            cost !== null && usd(cost),
-            currentCost !== null && currentCost !== cost && `current ${usd(currentCost)}`,
-        ];
-        lines.push(
-            line('Total project cost (all sources; not a World Bank commitment)', costs.filter(Boolean).join('; ')),
-        );
+    if (of('borrower').length) lines.push(line('Borrower and local contributions', sources(of('borrower'))));
+    if (plan.cost !== null) {
+        lines.push(line('Total project cost (all sources; not a World Bank commitment)', usd(plan.cost)));
     }
     return lines.filter((item): item is string => item !== null);
 };
 
-const ratingsOf = (fields: Raw): string[] => {
-    const lines: string[] = [];
-    const names = (textOf(fields.performance_templatename) ?? '').split(',').map((name) => name.trim());
-    const current = listOf(fields.performance_currrating);
-    const previous = listOf(fields.performance_prevrating);
-    const date = normaliseDate(fields.statusdate);
-    const previousDate = normaliseDate(fields.laststatusdate);
-    current.forEach((value, i) => {
-        const before = previous[i] ? ` (previous ISR${previousDate ? `, ${previousDate}` : ''}: ${previous[i]})` : '';
-        lines.push(`- ${names[i] || `Rating ${i + 1}`}: ${value}${before}`);
-    });
-    const risk = textOf(fields.overall_currentrating);
-    if (risk) lines.push(`- ${textOf(fields.catname) ?? 'Overall risk'}: ${risk}`);
-    if (!lines.length) return ['- No ISR ratings in the Projects API record.'];
+interface IsrRatings {
+    date: string | null;
+    ratings: [string, string[]][];
+}
+
+// The ratings of the latest ISR in `isr_ratings`. The record may repeat a rating; differing values are all shown.
+const isrRatingsOf = (fields: Raw): IsrRatings | null => {
+    const items = objects(fields.isr_ratings).map((item) => ({
+        name: textOf(item.name),
+        date: normaliseDate(item.isr_date),
+        value: textOf(item.value),
+    }));
+    const dates = items.map((item) => item.date ?? '').sort();
+    const latest = dates[dates.length - 1];
+    const ratings = new Map<string, string[]>();
+    for (const { name, date, value } of items) {
+        if (!name || !value || (date ?? '') !== latest) continue;
+        const values = ratings.get(name) ?? [];
+        if (!values.includes(value)) values.push(value);
+        ratings.set(name, values);
+    }
+    return ratings.size ? { date: latest || null, ratings: [...ratings] } : null;
+};
+
+const ratingsLines = (isr: IsrRatings | null): string[] => {
+    if (!isr) return ['- No ISR ratings in the Projects API record.'];
     return [
-        `ISR ratings as recorded in the Projects API, from the disclosed ISR dated ${date ?? 'not given'} (latest disclosed ISR the Projects API holds):`,
-        ...lines,
+        `ISR ratings as recorded in the Projects API, from the ISR dated ${isr.date ?? 'not given'} (the latest ISR ratings the Projects API holds):`,
+        ...isr.ratings.map(
+            ([name, values]) =>
+                `- ${name}: ${values.join(' / ')}${values.length > 1 ? ' (the record gives both values for this ISR)' : ''}`,
+        ),
     ];
 };
 
-const isrLines = (fields: Raw, isr: DocumentRecord | null, notes: string[]): string[] => {
+const isrLines = (ratingsDate: string | null, isr: DocumentRecord | null, notes: string[]): string[] => {
     if (!isr) {
         return notes.some((note) => note.includes('ISR'))
             ? []
             : ['- No disclosed ISR for this project in Documents & Reports.'];
     }
-    const date = normaliseDate(fields.statusdate);
     const ids = [isr.documentId && `document ID ${isr.documentId}`, isr.reportNumber && `report ${isr.reportNumber}`];
     const lines = [
         `- Latest disclosed ISR in Documents & Reports: "${isr.title}", dated ${isr.documentDate ?? 'not given'} (${ids.filter(Boolean).join(', ')})${isr.recordUrl ? `, ${isr.recordUrl}` : ''}`,
     ];
-    if (isr.documentDate && (!date || isr.documentDate > date)) {
+    if (isr.documentDate && (!ratingsDate || isr.documentDate > ratingsDate)) {
         lines.push(
             `- That ISR is newer than the ratings above: read it with read_document (document_id ${isr.documentId}) for its ratings.`,
         );
@@ -311,72 +264,92 @@ const isrLines = (fields: Raw, isr: DocumentRecord | null, notes: string[]): str
     return lines;
 };
 
+const IEG_RATINGS: [string, string][] = [
+    ['Bank performance', 'overallbankperf'],
+    ['quality of supervision', 'bankqualityofsupervision'],
+    ['Borrower performance', 'overallborrowperf'],
+    ['government performance', 'borrowcompliance'],
+    ['implementing agency performance', 'borrowimplementation'],
+    ['ICR quality', 'icrquality'],
+    ['M&E quality', 'mequality'],
+    ['risk to development outcome', 'evaluation_riskdo'],
+];
+
 const iegLines = (fields: Raw): string[] => {
-    const outcome = textOf(fields.outcome);
-    if (!outcome) return ['- No IEG ratings in the record (IEG rates a project after its completion report).'];
-    const date = normaliseDate(fields.evaldate);
-    const type = textOf(fields.evaltype);
-    const rated = (label: string, key: string) => {
-        const value = textOf(fields[key]);
-        return value ? `${label} ${rating(value)}` : null;
-    };
+    const evaluations = objects(fields.ieg_ratings)
+        .filter((item) => textOf(item.outcome))
+        .sort((a, b) => (normaliseDate(b.evaldate) ?? '').localeCompare(normaliseDate(a.evaldate) ?? ''));
+    const latest = evaluations[0];
+    if (!latest) return ['- No IEG ratings in the record (IEG rates a project after its completion report).'];
+    const date = normaliseDate(latest.evaldate);
+    const type = textOf(latest.evaltype);
     const parts = [
-        `outcome ${rating(outcome)}`,
-        rated('Bank performance', 'overallbankperf'),
-        rated('quality at entry', 'bankqualityatentry'),
-        rated('quality of supervision', 'bankqualityofsupervision'),
-        rated('Borrower performance', 'overallborrowperf'),
-        rated('government performance', 'borrowcompliance'),
-        rated('implementing agency performance', 'borrowimplementation'),
-        rated('ICR quality', 'icrquality'),
+        `outcome ${rating(textOf(latest.outcome) as string)}`,
+        ...IEG_RATINGS.map(([label, key]) => {
+            const value = textOf(latest[key]);
+            return value ? `${label} ${rating(value)}` : null;
+        }),
     ];
     const about = [type && `evaluation type ${type}`, date].filter(Boolean).join(', ');
     return [`- IEG evaluation${about ? ` (${about})` : ''}: ${parts.filter(Boolean).join('; ')}`];
 };
 
+const RISK_RATINGS: Record<string, string> = { H: 'High', S: 'Substantial', M: 'Moderate', L: 'Low' };
+
 export const renderProfile = (project: ProjectRecord, extras: ProjectExtras): string => {
     const f = project.fields;
     const id = project.projectId ?? '';
     const country = textOf(f.countryshortname) ?? textOf(f.countryname);
-    const updated = normaliseDate(f.proj_last_upd_date);
     const head = [
         `# ${project.title} (${id})`,
-        `Source: World Bank Projects API record${updated ? `, last updated ${updated}` : ''}.${project.recordUrl ? ` Record: ${project.recordUrl}` : ''}`,
+        `Source: World Bank Projects API record (read live).${project.recordUrl ? ` Project page: ${project.recordUrl}` : ''}`,
     ].join('\n');
+    const risk = textOf(f.esrc_ovrl_risk_rate);
     const identity = section('Identity', [
-        line('Status', textOf(f.status) ?? textOf(f.projectstatusdisplay)),
+        line('Status', textOf(f.status)),
         line('Country', country),
         line('Region', textOf(f.regionname)),
-        line('Borrower', textOf(f.borrower)),
-        line('Implementing agency', textOf(f.impagency) ?? textOf(f.implementingname)),
-        line('Lending instrument', textOf(f.lendinginstr)),
+        line('Borrower', namesOf(f.borrower)),
+        line('Implementing agency', namesOf(f.impagency)),
         line('Environmental assessment category', textOf(f.envassesmentcategorycode)),
+        line('Environmental and social risk rating', risk && (RISK_RATINGS[risk] ?? risk)),
         line('Project development objective (PDO)', textOf(f.pdo)),
     ]);
-    const fiscalYear = textOf(f.approvalfy);
+    const fiscalYear = textOf(f.fiscalyear);
+    const effective = normaliseDate(f.loan_effective_date);
     const dates = section('Key dates', [
         line(
             'Board approval',
             project.approvalDate && `${project.approvalDate}${fiscalYear ? ` (FY${fiscalYear})` : ''}`,
         ),
-        '- Effectiveness: not in the Projects API record; the ICR data sheet or the legal agreement gives it.',
+        effective
+            ? line('Effectiveness', effective)
+            : '- Effectiveness: not in the Projects API record; the ICR data sheet or the legal agreement gives it.',
         line('Closing (current)', project.closingDate),
     ]);
-    const money = section('Financing (commitments are kept separate from project cost)', financing(f));
+    const money = section(
+        'Financing (World Bank commitments are kept separate from co-financing and project cost)',
+        financing(f),
+    );
     const classification = section('Classification', [
         line('Sectors', sectorsOf(f).join('; ')),
         line('Themes', themesOf(f).join('; ')),
     ]);
-    const framework = parseResultsFramework(f.indicatormappingdata);
-    const results = framework
+    const indicators = parseIndicators(f.indicators);
+    const lastValue = indicators
+        .map((indicator) => indicator.latest?.date ?? '')
+        .sort()
+        .pop();
+    const results = indicators.length
         ? [
-              `Results indicators from the results framework the Projects API holds (sequence ${framework.sequence}${framework.from ? `, from ${framework.from}` : ''}):`,
-              ...indicatorLines(framework),
+              `Results indicators as the Projects API holds them${lastValue ? ` (latest values dated up to ${lastValue})` : ''}:`,
+              ...indicatorLines(indicators),
           ]
         : ['- No results indicators in the Projects API record.'];
-    const performance = section('Performance (implementation status from the latest disclosed ISR)', [
-        ...ratingsOf(f),
-        ...isrLines(f, extras.latestIsr, extras.notes),
+    const isr = isrRatingsOf(f);
+    const performance = section('Performance (implementation status from the latest ISR)', [
+        ...ratingsLines(isr),
+        ...isrLines(isr?.date ?? null, extras.latestIsr, extras.notes),
         ...iegLines(f),
         ...results,
     ]);
@@ -447,9 +420,9 @@ export const getProjectWith = (deps: GetProjectDeps = {}) =>
         title: 'Get a World Bank project profile',
         description:
             'Returns the profile of one World Bank project from its Projects API record, given its project ID (e.g. P117635): ' +
-            'objective (PDO), borrower, implementing agency, country, region, status; approval and closing dates; financing, with commitments kept separate from total project cost; ' +
-            'sectors and themes; ISR ratings with their dates and the latest disclosed ISR, IEG ratings where they exist, results indicators; and counts of public documents by type. ' +
-            'Implementation status comes from the latest disclosed ISR, not live data: say so, with its date. Use search_documents and read_document for the documents themselves. ' +
+            'objective (PDO), borrower, implementing agency, country, region, status; approval, effectiveness and closing dates; financing, with the World Bank commitment (IBRD/IDA) kept separate from co-financing and from total project cost; ' +
+            'sectors and themes; ISR ratings with their date and the latest disclosed ISR, IEG ratings where they exist, results indicators; and counts of public documents by type. ' +
+            'Implementation status comes from the latest ISR, not live data: say so, with its date. Use search_documents and read_document for the documents themselves. ' +
             'For a project briefing or other multi-step research, call retrieve_skill first.',
         inputSchema: z.object({
             project_id: z

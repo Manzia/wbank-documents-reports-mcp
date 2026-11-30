@@ -26,7 +26,7 @@ const refused = (api: 'wds' | 'projects', params: QueryParams): UpstreamError =>
 beforeAll(blockNetwork);
 
 describe('allow-lists', () => {
-    it('hold the documented parameters confirmed in MCP-102', () => {
+    it('hold the documented parameters confirmed in MCP-102 (WDS) and MCP-160 (Projects API v3)', () => {
         expect([...ALLOWED_PARAMETERS.wds].sort()).toEqual(
             [
                 'format',
@@ -75,7 +75,6 @@ describe('allow-lists', () => {
                 'enddate',
                 'frmYear',
                 'toYear',
-                'lendinginstr_exact',
             ].sort(),
         );
     });
@@ -162,8 +161,12 @@ describe('values', () => {
         ]) {
             refused('wds', params);
         }
-        // Projects closing dates don't sort upstream (MCP-102 F5).
+        // Projects closing dates don't sort upstream (MCP-102 F5, MCP-160).
         refused('projects', { srt: 'closingdate' });
+        // v3 has no facet for countrycode_exact or lendinginstr_exact, and ignores the latter as a filter.
+        refused('projects', { fct: 'countrycode_exact' });
+        refused('projects', { fct: 'lendinginstr_exact' });
+        refused('projects', { lendinginstr_exact: 'Investment Project Financing' });
         expect(
             buildQuery('projects', { srt: 'boardapprovaldate', fct: 'status_exact, regionname_exact' }).params.fct,
         ).toBe('status_exact,regionname_exact');
@@ -205,5 +208,13 @@ describe('date ranges (MCP-102 F5)', () => {
             enddate: DATE_CEILING,
         });
         expect(buildQuery('wds', { srt: 'docdt', order: 'desc' }).params).not.toHaveProperty('strdate');
+        // Projects API v3 also lists undated projects first (MCP-160).
+        expect(buildQuery('projects', { srt: 'boardapprovaldate', order: 'asc' }).params).toMatchObject({
+            strdate: DATE_FLOOR,
+            enddate: DATE_CEILING,
+        });
+        expect(buildQuery('projects', { srt: 'boardapprovaldate', order: 'desc' }).params).not.toHaveProperty(
+            'strdate',
+        );
     });
 });

@@ -1,31 +1,31 @@
 {
-  "rows": 0,
-  "os": "0",
-  "page": "0",
-  "total": "22729",
-  "projects": {},
-  "facets": {
-    "status_exact": {
-      "0": {
-        "count": "14602",
-        "name": "Closed",
-        "label": "Closed"
-      },
-      "1": {
-        "count": "2666",
-        "name": "Active",
-        "label": "Active"
-      },
-      "2": {
-        "count": "1909",
-        "name": "Dropped",
-        "label": "Dropped"
-      },
-      "3": {
-        "count": "700",
-        "name": "Pipeline",
-        "label": "Pipeline"
-      }
-    }
+ "rows": 0,
+ "os": "0",
+ "page": "0",
+ "total": "28275",
+ "projects": {},
+ "facets": {
+  "status_exact": {
+   "0": {
+    "count": "18333",
+    "name": "Closed",
+    "label": "Closed"
+   },
+   "1": {
+    "count": "6911",
+    "name": "Dropped",
+    "label": "Dropped"
+   },
+   "2": {
+    "count": "2658",
+    "name": "Active",
+    "label": "Active"
+   },
+   "3": {
+    "count": "373",
+    "name": "Pipeline",
+    "label": "Pipeline"
+   }
   }
+ }
 }

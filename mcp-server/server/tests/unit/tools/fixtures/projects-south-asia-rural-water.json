@@ -2,81 +2,172 @@
  "rows": 10,
  "os": "0",
  "page": "1",
- "total": "15",
+ "total": "5",
  "projects": {
-  "P179039": {
-   "curr_project_cost": "1144907500",
-   "curr_total_commitment": "363",
-   "id": "P179039",
+  "P501274": {
+   "id": "P501274",
+   "proj_id": "P501274",
+   "countryshortname": "Bangladesh",
+   "boardapprovaldate": "2024-05-28T00:00:00Z",
+   "curr_ibrd_commitment": "0",
+   "totalamt": "350000000",
    "regionname": "South Asia",
-   "lendinginstr": "Program-for-Results Financing",
-   "project_name": "Karnataka Sustainable Rural Water Supply Program",
-   "impagency": "Rural Drinking Water and Sanitation Department, Government of Karnataka, Rural Development and Panchayat Department, Government of Karnataka",
+   "closingdate": "2028-06-30",
+   "project_abstract": "The developmental object of the Bangladesh - Host and Rohingya Enhancement of Lives Project is to improve access to basic services and enhance disaster and climate resilience of the Host Communities and Displaced Rohingya Population (DRP). The project will consist of the following components - Component 1: Resilient Water, Sanitation, and Hygiene (WASH) (US$105 million – US$55 million credit and U…",
+   "impagency": "Bangladesh Power Development Board (Ministry of Power, Energy and Mineral Resources),Department of Public Health Engineering (Ministry of Local Government, Rural Development and Co-operatives),Local Government Engineering Department (Ministry of Local Government, Rural Development and Co-operatives),Roads and Highways Department (Ministry of Road Transport and Bridges)",
+   "status": "Active",
+   "project_name": "Host and Rohingya Enhancement of Lives Project",
+   "financers": [
+    {
+     "fincrname": "IDA Credit",
+     "fincr_curr_amt": "215000000",
+     "fincr_usd_amt": "215000000",
+     "fincr_id": "IDA",
+     "fincr_curr_id": "USD",
+     "projectfinancialtype": "World Bank Group"
+    },
+    {
+     "fincrname": "IDA Grant",
+     "fincr_curr_amt": "135000000",
+     "fincr_usd_amt": "135000000",
+     "fincr_id": "IDAT",
+     "fincr_curr_id": "USD",
+     "projectfinancialtype": "World Bank Group"
+    }
+   ],
+   "curr_ida_commitment": "350000000"
+  },
+  "P179184": {
+   "id": "P179184",
+   "proj_id": "P179184",
+   "countryshortname": "Bhutan",
+   "boardapprovaldate": "2023-06-26T00:00:00Z",
+   "regionname": "South Asia",
+   "closingdate": "2029-06-30",
+   "project_abstract": "The proposed Additional Financing (AF) contributes to the original Project Development Objective (PDO) of the parent program. This AF will scale up the key activities and incorporate a few changes. Specifically, the AF will support a subset of the government’s 12th Five Year Plan (FYP) by strengthening implementation of selected activities that fall primarily under National Key Results Areas (NKRA…",
+   "impagency": "Ministry of Education,Ministry of Education and Skills Development,Ministry of Labour and Human Resources",
+   "status": "Active",
+   "project_name": "Bhutan HCRRP Additional Financing",
+   "financers": [
+    {
+     "fincrname": "Global Partnership for Education Fund",
+     "fincr_curr_amt": "3000000",
+     "fincr_usd_amt": "3000000",
+     "fincr_id": "GPEF",
+     "fincr_curr_id": "USD  ",
+     "projectfinancialtype": "Trust Funds"
+    }
+   ],
+   "curr_project_cost": "3000000"
+  },
+  "P179039": {
+   "id": "P179039",
+   "proj_id": "P179039",
    "countryshortname": "India",
-   "totalcommamt": "363,000,000",
    "boardapprovaldate": "2023-03-28T00:00:00Z",
-   "closingdate": "6/1/2028 12:00:00 AM",
-   "url": "https://projects.worldbank.org/en/projects-operations/project-detail/P179039",
-   "status": "Active"
+   "curr_ibrd_commitment": "363000000",
+   "totalamt": "363000000",
+   "regionname": "South Asia",
+   "closingdate": "2028-06-01",
+   "impagency": "Rural Development and Panchayat Department, Government of Karnataka,Rural Drinking Water and Sanitation Department, Government of Karnataka",
+   "status": "Active",
+   "project_name": "Karnataka Sustainable Rural Water Supply Program",
+   "financers": [
+    {
+     "fincrname": "Borrower/Recipient",
+     "fincr_curr_amt": "781907520",
+     "fincr_usd_amt": "781907520",
+     "fincr_id": "BORR",
+     "fincr_curr_id": "USD  ",
+     "projectfinancialtype": "Local Contributor"
+    },
+    {
+     "fincrname": "International Bank for Reconstruction and Development",
+     "fincr_curr_amt": "363000000",
+     "fincr_usd_amt": "363000000",
+     "fincr_id": "IBRD",
+     "fincr_curr_id": "USD  ",
+     "projectfinancialtype": "World Bank Group"
+    }
+   ],
+   "curr_project_cost": "1055200000",
+   "curr_ida_commitment": "0"
+  },
+  "P176589": {
+   "id": "P176589",
+   "proj_id": "P176589",
+   "countryshortname": "Nepal",
+   "boardapprovaldate": "2022-06-02T00:00:00Z",
+   "curr_ibrd_commitment": "0",
+   "totalamt": "70055520",
+   "regionname": "South Asia",
+   "closingdate": "2028-07-15",
+   "project_abstract": "The Project aims to provide safely managed water in participating municipalities, ensuring water reaches beneficiaries on premises, available when needed, and free from fecal and priority chemical contamination. The Project also aims to build capacity for service delivery at the local level, empowering municipalities to deliver on their water supply mandate. Given the lack of institutional capacit…",
+   "impagency": "Department of Water Supply and Sewerage Management,Ministry of Water Supply",
+   "status": "Active",
+   "project_name": "Water Sector Governance and Infrastructure Support Project",
+   "financers": [
+    {
+     "fincrname": "Borrower/Recipient",
+     "fincr_curr_amt": "20000000",
+     "fincr_usd_amt": "20000000",
+     "fincr_id": "BORR",
+     "fincr_curr_id": "USD  ",
+     "projectfinancialtype": "Local Contributor"
+    },
+    {
+     "fincrname": "IDA Credit",
+     "fincr_curr_amt": "70055520",
+     "fincr_usd_amt": "70055520",
+     "fincr_id": "IDA",
+     "fincr_curr_id": "USD  ",
+     "projectfinancialtype": "World Bank Group"
+    }
+   ],
+   "curr_project_cost": "100000000",
+   "curr_ida_commitment": "70055520"
   },
   "P169342": {
-   "curr_project_cost": "550500000",
-   "curr_total_commitment": "400",
    "id": "P169342",
-   "regionname": "South Asia",
-   "lendinginstr": "Investment Project Financing",
-   "project_name": "BD Rural Water, Sanitation and Hygiene for Human Capital Development  Project",
-   "impagency": "Department of Public Health Engineering (DPHE), Palli Karma-Sahayak Foundation (PKSF)",
+   "proj_id": "P169342",
    "countryshortname": "Bangladesh",
-   "totalcommamt": "400,000,000",
    "boardapprovaldate": "2020-09-25T00:00:00Z",
-   "closingdate": "10/31/2025 12:00:00 AM",
-   "url": "https://projects.worldbank.org/en/projects-operations/project-detail/P169342",
-   "status": "Active"
-  },
-  "P158146": {
-   "curr_project_cost": "150000000",
-   "curr_total_commitment": "120",
-   "id": "P158146",
+   "curr_ibrd_commitment": "0",
+   "totalamt": "200000000",
    "regionname": "South Asia",
-   "lendinginstr": "Program-for-Results Financing",
-   "project_name": "Uttarakhand Water Supply Program for Peri Urban Areas",
-   "impagency": "Department of Drinking Water and Sanitation, Government of Uttarakhand",
-   "countryshortname": "India",
-   "totalcommamt": "120,000,000",
-   "boardapprovaldate": "2018-01-04T00:00:00Z",
-   "closingdate": "6/30/2025 12:00:00 AM",
-   "url": "https://projects.worldbank.org/en/projects-operations/project-detail/P158146",
-   "status": "Active"
-  },
-  "P170843": {
-   "curr_project_cost": "42740000",
-   "curr_total_commitment": "40",
-   "id": "P170843",
-   "regionname": "South Asia",
-   "lendinginstr": "Investment Project Financing",
-   "project_name": "Water Supply and Sanitation Improvement Project AF",
-   "impagency": "National Water Supply and Drainage Board",
-   "countryshortname": "Sri Lanka",
-   "totalcommamt": "40,000,000",
-   "boardapprovaldate": "2021-06-10T00:00:00Z",
-   "url": "https://projects.worldbank.org/en/projects-operations/project-detail/P170843",
-   "status": "Active"
-  },
-  "P169071": {
-   "curr_project_cost": "553000000",
-   "curr_total_commitment": "442.4",
-   "id": "P169071",
-   "regionname": "South Asia",
-   "lendinginstr": "Investment Project Financing",
-   "project_name": "Punjab Rural Sustainable Water Supply and Sanitation Project",
-   "impagency": "Local Government Department, Government of Punjab",
-   "countryshortname": "Pakistan",
-   "totalcommamt": "442,400,000",
-   "boardapprovaldate": "2021-06-18T00:00:00Z",
-   "closingdate": "6/30/2028 12:00:00 AM",
-   "url": "https://projects.worldbank.org/en/projects-operations/project-detail/P169071",
-   "status": "Active"
+   "closingdate": "2026-12-31",
+   "project_abstract": "The objective of the Rural Water, Sanitation, and Hygiene for Human Capital Development Project is to: (a) improve access to ‘safely-managed’ water supply and sanitation in selected areas of rural Bangladesh; and (b) strengthen sector institutional capacity for water and sanitation. There are six components to the project, the first component being Investments in water supply. The second component…",
+   "impagency": "Department of Public Health Engineering (DPHE),Palli Karma-Sahayak Foundation (PKSF)",
+   "status": "Active",
+   "project_name": "BD Rural Water, Sanitation and Hygiene for Human Capital Development  Project",
+   "financers": [
+    {
+     "fincrname": "Asian Infrastructure Investment Bank",
+     "fincr_curr_amt": "200000000",
+     "fincr_usd_amt": "200000000",
+     "fincr_id": "AIIB",
+     "fincr_curr_id": "USD  ",
+     "projectfinancialtype": "Multilateral Agency"
+    },
+    {
+     "fincrname": "Borrowing Agency",
+     "fincr_curr_amt": "150500000",
+     "fincr_usd_amt": "150500000",
+     "fincr_id": "BOAG",
+     "fincr_curr_id": "USD  ",
+     "projectfinancialtype": "Local Contributor"
+    },
+    {
+     "fincrname": "IDA Credit",
+     "fincr_curr_amt": "200000000",
+     "fincr_usd_amt": "200000000",
+     "fincr_id": "IDA",
+     "fincr_curr_id": "USD  ",
+     "projectfinancialtype": "World Bank Group"
+    }
+   ],
+   "curr_project_cost": "550499970",
+   "curr_ida_commitment": "200000000"
   }
  },
  "facets": {}

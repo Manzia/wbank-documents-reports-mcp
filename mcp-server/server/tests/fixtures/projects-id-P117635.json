@@ -1,58 +1,63 @@
 {
-  "rows": 10,
-  "os": "0",
-  "page": "1",
-  "total": "1",
-  "projects": {
-    "P117635": {
-      "id": "P117635",
-      "project_name": "Kenya Water Security and Climate Resilience Project",
-      "url": "https://projects.worldbank.org/en/projects-operations/project-detail/P117635",
-      "boardapprovaldate": "2013-06-18T00:00:00Z",
-      "closingdate": "5/31/2025 12:00:00 AM",
-      "status": "Active",
-      "countryshortname": "Kenya",
-      "countrycode": [
-        "KE"
-      ],
-      "regionname": "Eastern and Southern Africa",
-      "curr_project_cost": "146060000",
-      "curr_total_commitment": "131.26",
-      "totalcommamt": "174,940,000",
-      "totalamt": "155,000,000",
-      "idacommamt": "155,000,000",
-      "ibrdcommamt": "0",
-      "lendinginstr": "Investment Project Financing",
-      "impagency": "The National Land Commission, Ministry of Water, Sanitation and Irrigation",
-      "borrower": "Republic of Kenya",
-      "pdo": "(a) increase access to irrigation water for project beneficiaries and (b) enhance the institutional framework and strengthen capacity for water security and climate resilience in certain areas of the territory of the Recipient.",
-      "sector": [
-        {
-          "Name": "Agricultural markets, commercialization and agri-business",
-          "code": "YX"
-        },
-        {
-          "Name": "Water Supply",
-          "code": "WX"
-        },
-        {
-          "Name": "Irrigation and Drainage",
-          "code": "AX"
-        },
-        {
-          "Name": "Other Water Supply, Sanitation and Waste Management",
-          "code": "WX"
-        },
-        {
-          "Name": "Public Administration - Water, Sanitation and Waste Management",
-          "code": "WX"
-        }
-      ],
-      "approvalfy": "2013",
-      "envassesmentcategorycode": "A",
-      "proj_last_upd_date": "2024-05-22T00:00:00Z",
-      "projectstatusdisplay": "Active"
+ "rows": 10,
+ "os": "0",
+ "page": "1",
+ "total": "1",
+ "projects": {
+  "P117635": {
+   "id": "P117635",
+   "proj_id": "P117635",
+   "countryshortname": "Kenya",
+   "boardapprovaldate": "2013-06-18T00:00:00Z",
+   "curr_ibrd_commitment": "0",
+   "totalamt": "111320000",
+   "regionname": "Eastern and Southern Africa",
+   "closingdate": "2025-05-31",
+   "borrower": "Republic of Kenya",
+   "impagency": "Ministry of Water, Sanitation and Irrigation,The National Land Commission",
+   "countrycode": [
+    "KE"
+   ],
+   "status": "Closed",
+   "pdo": "(a) increase access to irrigation water for project beneficiaries and (b) enhance the institutional framework and strengthen capacity for water security and climate resilience in certain areas of the territory of the Recipient.",
+   "project_name": "Kenya Water Security and Climate Resilience Project",
+   "financers": [
+    {
+     "fincrname": "Borrower/Recipient",
+     "fincr_curr_amt": "14800000",
+     "fincr_usd_amt": "14800000",
+     "fincr_id": "BORR",
+     "fincr_curr_id": "USD  ",
+     "projectfinancialtype": "Local Contributor"
+    },
+    {
+     "fincrname": "GERMANY: KREDITANSTALT FUR WIEDERAUFBAU (KFW)",
+     "fincr_curr_amt": "16440000",
+     "fincr_usd_amt": "16440000",
+     "fincr_id": "KFW",
+     "fincr_curr_id": "USD  ",
+     "projectfinancialtype": "Bilateral Agency"
+    },
+    {
+     "fincrname": "IDA Credit",
+     "fincr_curr_amt": "111320000",
+     "fincr_usd_amt": "111320000",
+     "fincr_id": "IDA",
+     "fincr_curr_id": "USD  ",
+     "projectfinancialtype": "World Bank Group"
+    },
+    {
+     "fincrname": "Korea Trust Fund",
+     "fincr_curr_amt": "3500000",
+     "fincr_usd_amt": "3500000",
+     "fincr_id": "KTF",
+     "fincr_curr_id": "USD  ",
+     "projectfinancialtype": "Trust Funds"
     }
-  },
-  "facets": {}
+   ],
+   "curr_project_cost": "182670000",
+   "curr_ida_commitment": "111320000"
+  }
+ },
+ "facets": {}
 }

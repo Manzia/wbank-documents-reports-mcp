@@ -215,10 +215,11 @@ describe('fetchVocabulary', () => {
         });
         const vocabulary = await fetchVocabulary({ upstream, sleep: async () => {} });
         expect(vocabulary.lists.wds.regions.values[0]).toEqual({ value: 'Eastern and Southern Africa', count: 92842 });
+        // Recorded from Projects API v3 (MCP-160).
         expect(vocabulary.lists.projects.statuses.values.map((v) => v.value)).toEqual([
             'Closed',
-            'Active',
             'Dropped',
+            'Active',
             'Pipeline',
         ]);
         expect(vocabulary.lists.projects.regions.values).toHaveLength(9);

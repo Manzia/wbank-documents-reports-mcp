@@ -107,8 +107,14 @@ export const normaliseDocument = (raw: Raw): DocumentRecord => {
     };
 };
 
+// Projects API v3 records carry no link, so the project's page is built from its ID.
+export const PROJECT_PAGE = 'https://projects.worldbank.org/en/projects-operations/project-detail/';
+
+export const projectPage = (projectId: string | null): string | null =>
+    projectId && /^P\d{5,7}$/.test(projectId) ? `${PROJECT_PAGE}${projectId}` : null;
+
 export const normaliseProject = (raw: Raw): ProjectRecord => {
-    const projectId = str(raw.id) ?? str(raw.projectid);
+    const projectId = str(raw.id) ?? str(raw.proj_id);
     return {
         source: 'projects',
         documentId: null,
@@ -118,11 +124,78 @@ export const normaliseProject = (raw: Raw): ProjectRecord => {
         documentDate: null,
         disclosureDate: null,
         documentType: null,
-        recordUrl: https(raw.url),
+        recordUrl: projectPage(projectId),
         fileUrl: null,
         approvalDate: normaliseDate(raw.boardapprovaldate),
         closingDate: normaliseDate(raw.closingdate),
         fields: raw,
+    };
+};
+
+// ---------- Project amounts (MCP-160) ----------
+
+// What each amount is. v3 amounts are in US$. `grantamt` is the other financiers' money, not a World Bank grant,
+// and `curr_total_commitment` adds it to the World Bank's: neither is read. IDA grants are World Bank financing.
+export type FinancierKind = 'bank' | 'group' | 'cofinancing' | 'borrower';
+
+export interface Financier {
+    name: string;
+    // The API's own label, e.g. "Trust Funds", "Bilateral Agency".
+    type: string | null;
+    kind: FinancierKind;
+    amount: number | null;
+}
+
+export interface ProjectFinancing {
+    // IBRD + IDA (credits and grants), current; null when the record gives neither.
+    bank: number | null;
+    ibrd: number | null;
+    ida: number | null;
+    // The financing plan by source, from `financers`.
+    financiers: Financier[];
+    // Co-financing and trust funds: other financiers' money, not World Bank commitments.
+    cofinancing: number | null;
+    // Total project cost, all sources.
+    cost: number | null;
+    // A pipeline project's amounts are proposed, not approved.
+    proposed: boolean;
+}
+
+export const amount = (value: unknown): number | null => {
+    const raw = str(first(value));
+    if (raw === null) return null;
+    const n = Number(raw.replace(/,/g, ''));
+    return Number.isFinite(n) && n >= 0 ? n : null;
+};
+
+const BANK_SOURCE = /^(IDA\b|International Bank for Reconstruction and Development$)/i;
+
+const financierKind = (name: string, type: string | null): FinancierKind => {
+    if (type === 'World Bank Group') return BANK_SOURCE.test(name) ? 'bank' : 'group';
+    return type === 'Local Contributor' ? 'borrower' : 'cofinancing';
+};
+
+const sum = (values: (number | null)[]): number | null =>
+    values.some((value) => value !== null) ? values.reduce<number>((total, value) => total + (value ?? 0), 0) : null;
+
+export const projectFinancing = (fields: Readonly<Record<string, unknown>>): ProjectFinancing => {
+    const financiers = (Array.isArray(fields.financers) ? fields.financers : []).filter(isObject).flatMap((item) => {
+        const name = str(item.fincrname);
+        if (!name) return [];
+        const type = str(item.projectfinancialtype);
+        return [{ name, type, kind: financierKind(name, type), amount: amount(item.fincr_usd_amt) }];
+    });
+    const ibrd = amount(fields.curr_ibrd_commitment);
+    const ida = amount(fields.curr_ida_commitment);
+    const cofinancing = financiers.filter((f) => f.kind === 'cofinancing');
+    return {
+        bank: sum([ibrd, ida]) ?? amount(fields.totalamt),
+        ibrd,
+        ida,
+        financiers,
+        cofinancing: cofinancing.length ? sum(cofinancing.map((f) => f.amount)) : null,
+        cost: amount(fields.curr_project_cost) ?? amount(fields.lendprojectcost),
+        proposed: str(first(fields.status)) === 'Pipeline',
     };
 };
 

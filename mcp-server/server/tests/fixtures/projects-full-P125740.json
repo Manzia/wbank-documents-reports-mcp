@@ -1,498 +1,689 @@
 {
- "rows": 5,
+ "rows": 1,
  "os": "0",
  "page": "1",
- "total": "794",
+ "total": "1",
  "projects": {
   "P125740": {
+   "id": "P125740",
    "themev2_level1_exact": [
-    "Human Development and Gender",
-    "Public Sector Management"
+    "FY17 - Human Development and Gender",
+    "FY17 - Public Sector Management"
    ],
    "themev2_level2_exact": [
-    "Health Systems and Policies",
-    "Public Administration"
+    "FY17 - Health Systems and Policies",
+    "FY17 - Public Administration"
    ],
    "themev2_level3_exact": [
-    "Health System Strengthening",
-    "Municipal Institution Building"
+    "FY17 - Health System Strengthening",
+    "FY17 - Municipal Institution Building"
    ],
-   "curr_project_cost": "2721800000",
-   "curr_total_commitment": "1062.2",
+   "proj_id": "P125740",
+   "countryshortname": "Tanzania",
+   "boardapprovaldate": "2011-12-20T00:00:00Z",
    "curr_ibrd_commitment": "0",
-   "curr_ida_commitment": "100",
-   "id": "P125740",
-   "projectfinancialtype": [
-    "Other",
-    "Other",
-    "IDA"
-   ],
+   "envassesmentcategorycode": "B",
+   "grantamt": "962200000",
+   "totalamt": "100000000",
    "regionname": "Eastern and Southern Africa",
-   "countryname": [
-    "United Republic of Tanzania"
-   ],
-   "countryname_exact": [
-    "United Republic of Tanzania"
-   ],
-   "prodline": "PE",
-   "lendinginstr": "Investment Project Financing",
-   "lendinginstrtype": "IN",
-   "supplementprojectflg": "N",
-   "projectstatusdisplay": "Closed",
-   "project_name": "Tanzania - Basic Health Services Project",
-   "project_name_exact": "Tanzania - Basic Health Services Project",
-   "board_approval_month": "December",
-   "board_approval_year": "2011",
-   "totalamt": "100,000,000",
+   "lendprojectcost": "2721799940",
+   "closingdate": "2016-10-30",
+   "project_abstract": "The objective of the Basic Health Services Project for Tanzania is to improve the geographic accessibility and use of basic health services by financing health service delivery and encouraging effective and efficient management of health services at the local level. There are three components to the project. The first component of the project is support to local government service delivery. This component will finance annual per capita grants to Local Government Authorities (LGAs) of approximately $0.30 per person per year to support service delivery at the district level, as well as funding medical supplies, medicines, vaccines and contraceptive commodities which will be procured centrally and used at the district level. The second component of the project is capacity building in local governments. This component will provides funding through the capacity building grant mechanism to improve the capacity of local governments to manage their health services, and will finance technical assistance, training and systems strengthening interventions, with a focus on improved public financial management (PFM), monitoring and evaluation (M&E), facility management, human resources management, procurement and governance and accountability mechanisms (including social accountability). The third component of the project is central programs to support local service delivery. This component will provides funding for central level interventions including training, central level PFM and M&E initiatives, technical assistance for development of central level initiatives, management guidance through the Prime Minister's Office - Regional Administration and Local Government (PMO-RALG) and the Regional Health Management Teams (RHMTs), initiatives to support the performance management process at the central and regional levels, and strengthening of central level oversight structures.",
    "borrower": "Ministry of Finance",
-   "impagency": "Ministry of Health and Social Welfare, Project Coordinator, Regional Administration and Local Government",
+   "impagency": "Ministry of Health and Social Welfare,Project Coordinator,Regional Administration and Local Government",
+   "sector_name": "FY17 - Health,FY17 - Public Administration - Health,FY17 - Sub-National Government",
+   "sector_percent": "12.0,3.0,85.0",
+   "sectorcode": "BH,HF,HG",
+   "major_sectors": [
+    {
+     "major_sector": {
+      "major_sector_code": "BX",
+      "major_sector_name": "FY17 - Public Administration",
+      "sectors": [
+       {
+        "sector_name": "FY17 - Sub-National Government",
+        "sector_code": "BH",
+        "sector_percent": "12.0"
+       }
+      ]
+     }
+    },
+    {
+     "major_sector": {
+      "major_sector_code": "HX",
+      "major_sector_name": "FY17 - Health",
+      "sectors": [
+       {
+        "sector_name": "FY17 - Public Administration - Health",
+        "sector_code": "HF",
+        "sector_percent": "3.0"
+       },
+       {
+        "sector_name": "FY17 - Health",
+        "sector_code": "HG",
+        "sector_percent": "85.0"
+       }
+      ]
+     }
+    }
+   ],
+   "idacommamt": "100000000",
+   "boardapprovaldate_exact": "2011-12-20",
+   "countryshortname_exact": "Tanzania",
+   "regionname_exact": "Eastern and Southern Africa",
+   "borrower_exact": "Ministry of Finance",
+   "impagency_exact": "Ministry of Health and Social Welfare,Project Coordinator,Regional Administration and Local Government",
+   "sector_exact": "FY17 - Health,FY17 - Public Administration - Health,FY17 - Sub-National Government",
+   "sectorcode_exact": "BH,HF,HG",
+   "major_sector_name": "FY17 - Health,FY17 - Public Administration",
+   "major_sector_code": "BX,HX",
+   "indicators": [
+    {
+     "Name": "Average outpatient attendances per capita broken down by LGA",
+     "Type": "PDO Indicator",
+     "Subtype": null,
+     "Baseline": {
+      "Value": "0.83",
+      "Date": "2010-12-31T00:00:00Z",
+      "Comment": null
+     },
+     "Current": {
+      "Value": "0.70",
+      "Date": "2016-09-15T00:00:00Z",
+      "Comment": null
+     },
+     "Target": {
+      "Value": "1.00",
+      "Date": "2016-04-30T00:00:00Z",
+      "Comment": null
+     }
+    },
+    {
+     "Name": "Average outpatient attendances per clinical staff broken down by LGA",
+     "Type": "PDO Indicator",
+     "Subtype": null,
+     "Baseline": {
+      "Value": "1395.00",
+      "Date": "2010-12-31T00:00:00Z",
+      "Comment": null
+     },
+     "Current": {
+      "Value": "2259.00",
+      "Date": "2016-09-15T00:00:00Z",
+      "Comment": null
+     },
+     "Target": {
+      "Value": "1600.00",
+      "Date": "2016-04-30T00:00:00Z",
+      "Comment": null
+     }
+    },
+    {
+     "Name": "Births attended in health facility broken down by LGA",
+     "Type": "PDO Indicator",
+     "Subtype": null,
+     "Baseline": {
+      "Value": "58.40",
+      "Date": "2010-12-31T00:00:00Z",
+      "Comment": null
+     },
+     "Current": {
+      "Value": "65.90",
+      "Date": "2016-09-15T00:00:00Z",
+      "Comment": null
+     },
+     "Target": {
+      "Value": "69.00",
+      "Date": "2016-04-30T00:00:00Z",
+      "Comment": null
+     }
+    },
+    {
+     "Name": "Children immunized (number)",
+     "Type": "Intermediate Results Indicator",
+     "Subtype": null,
+     "Baseline": {
+      "Value": "0.00",
+      "Date": "2011-12-20T00:00:00Z",
+      "Comment": null
+     },
+     "Current": {
+      "Value": "8016240.00",
+      "Date": "2016-09-15T00:00:00Z",
+      "Comment": null
+     },
+     "Target": {
+      "Value": "6142347.00",
+      "Date": "2016-04-30T00:00:00Z",
+      "Comment": null
+     }
+    },
+    {
+     "Name": "Children receiving a dose of Vitamin A",
+     "Type": "Intermediate Results Indicator",
+     "Subtype": null,
+     "Baseline": {
+      "Value": "0.00",
+      "Date": "2010-12-31T00:00:00Z",
+      "Comment": null
+     },
+     "Current": {
+      "Value": "29730482.00",
+      "Date": "2016-09-15T00:00:00Z",
+      "Comment": null
+     },
+     "Target": {
+      "Value": "28978389.00",
+      "Date": "2016-04-30T00:00:00Z",
+      "Comment": null
+     }
+    },
+    {
+     "Name": "Council Health Services Boards (CHSB) that meet on a quarterly basis",
+     "Type": "Intermediate Results Indicator",
+     "Subtype": null,
+     "Baseline": {
+      "Value": "60.00",
+      "Date": "2010-12-31T00:00:00Z",
+      "Comment": null
+     },
+     "Current": {
+      "Value": "64.00",
+      "Date": "2015-12-31T00:00:00Z",
+      "Comment": null
+     },
+     "Target": {
+      "Value": "86.00",
+      "Date": "2016-04-30T00:00:00Z",
+      "Comment": null
+     }
+    },
+    {
+     "Name": "Direct project beneficiaries",
+     "Type": "Intermediate Results Indicator",
+     "Subtype": null,
+     "Baseline": {
+      "Value": "0.00",
+      "Date": "2010-12-31T00:00:00Z",
+      "Comment": null
+     },
+     "Current": {
+      "Value": "48605919.00",
+      "Date": "2016-09-15T00:00:00Z",
+      "Comment": null
+     },
+     "Target": {
+      "Value": "37118980.00",
+      "Date": "2016-04-30T00:00:00Z",
+      "Comment": null
+     }
+    },
+    {
+     "Name": "District Readiness for Service Delivery",
+     "Type": "Intermediate Results Indicator",
+     "Subtype": null,
+     "Baseline": {
+      "Value": "0.00",
+      "Date": "2011-09-30T00:00:00Z",
+      "Comment": null
+     },
+     "Current": {
+      "Value": "0.00",
+      "Date": "2014-12-31T00:00:00Z",
+      "Comment": null
+     },
+     "Target": {
+      "Value": "65.00",
+      "Date": "2015-12-31T00:00:00Z",
+      "Comment": null
+     }
+    },
+    {
+     "Name": "Female beneficiaries",
+     "Type": "Intermediate Results Indicator",
+     "Subtype": "Supplemental",
+     "Baseline": {
+      "Value": "0.00",
+      "Date": "2010-12-31T00:00:00Z",
+      "Comment": null
+     },
+     "Current": {
+      "Value": "51.40",
+      "Date": "2016-09-15T00:00:00Z",
+      "Comment": null
+     },
+     "Target": {
+      "Value": "50.50",
+      "Date": "2016-04-30T00:00:00Z",
+      "Comment": null
+     }
+    },
+    {
+     "Name": "Health centers in each LGA that provide emergency obstetrical care (EMOC)",
+     "Type": "Intermediate Results Indicator",
+     "Subtype": null,
+     "Baseline": {
+      "Value": "0.00",
+      "Date": "2011-09-30T00:00:00Z",
+      "Comment": null
+     },
+     "Current": {
+      "Value": "48.00",
+      "Date": "2016-09-15T00:00:00Z",
+      "Comment": null
+     },
+     "Target": {
+      "Value": "45.00",
+      "Date": "2016-04-30T00:00:00Z",
+      "Comment": null
+     }
+    },
+    {
+     "Name": "Health facilities with any stockouts of tracer medicines and vaccines according to CCHP",
+     "Type": "PDO Indicator",
+     "Subtype": null,
+     "Baseline": {
+      "Value": "28.00",
+      "Date": "2011-08-31T00:00:00Z",
+      "Comment": null
+     },
+     "Current": {
+      "Value": "5.28",
+      "Date": "2016-09-15T00:00:00Z",
+      "Comment": null
+     },
+     "Target": {
+      "Value": "5.00",
+      "Date": "2016-04-30T00:00:00Z",
+      "Comment": null
+     }
+    },
+    {
+     "Name": "Health personnel receiving training (number)",
+     "Type": "Intermediate Results Indicator",
+     "Subtype": null,
+     "Baseline": {
+      "Value": "0.00",
+      "Date": "2011-12-20T00:00:00Z",
+      "Comment": null
+     },
+     "Current": {
+      "Value": "32945.00",
+      "Date": "2014-12-31T00:00:00Z",
+      "Comment": null
+     },
+     "Target": {
+      "Value": "25500.00",
+      "Date": "2015-12-31T00:00:00Z",
+      "Comment": null
+     }
+    },
+    {
+     "Name": "LGAs which have implemented one or more community or social accountability mechanisms",
+     "Type": "Intermediate Results Indicator",
+     "Subtype": null,
+     "Baseline": {
+      "Value": "0.00",
+      "Date": "2011-12-20T00:00:00Z",
+      "Comment": null
+     },
+     "Current": {
+      "Value": "667.00",
+      "Date": "2016-02-23T00:00:00Z",
+      "Comment": null
+     },
+     "Target": {
+      "Value": "15.00",
+      "Date": "2016-04-30T00:00:00Z",
+      "Comment": null
+     }
+    },
+    {
+     "Name": "LGAs which have implemented the new DMIS system",
+     "Type": "Intermediate Results Indicator",
+     "Subtype": null,
+     "Baseline": {
+      "Value": "0.00",
+      "Date": "2011-12-20T00:00:00Z",
+      "Comment": null
+     },
+     "Current": {
+      "Value": "100.00",
+      "Date": "2015-12-31T00:00:00Z",
+      "Comment": null
+     },
+     "Target": {
+      "Value": "70.00",
+      "Date": "2016-04-30T00:00:00Z",
+      "Comment": null
+     }
+    },
+    {
+     "Name": "LGAs with unqualified audit reports",
+     "Type": "Intermediate Results Indicator",
+     "Subtype": null,
+     "Baseline": {
+      "Value": "32.00",
+      "Date": "2010-06-30T00:00:00Z",
+      "Comment": null
+     },
+     "Current": {
+      "Value": "77.60",
+      "Date": "2016-02-23T00:00:00Z",
+      "Comment": null
+     },
+     "Target": {
+      "Value": "48.00",
+      "Date": "2016-04-30T00:00:00Z",
+      "Comment": null
+     }
+    },
+    {
+     "Name": "Pregnant women receiving antenatal care during a visit to a health provider (number)",
+     "Type": "Intermediate Results Indicator",
+     "Subtype": null,
+     "Baseline": {
+      "Value": "0.00",
+      "Date": "2011-12-20T00:00:00Z",
+      "Comment": null
+     },
+     "Current": {
+      "Value": "9250455.00",
+      "Date": "2015-12-31T00:00:00Z",
+      "Comment": null
+     },
+     "Target": {
+      "Value": "6471889.00",
+      "Date": "2016-04-30T00:00:00Z",
+      "Comment": null
+     }
+    },
+    {
+     "Name": "Ratio of the 10 best performing LGAs to the 10 worst performing LGAs in indicators 1 through 3",
+     "Type": "PDO Indicator",
+     "Subtype": null,
+     "Baseline": {
+      "Value": "(1)8.1; (2)2:1; (3)17:4",
+      "Date": "2010-12-31T00:00:00Z",
+      "Comment": null
+     },
+     "Current": {
+      "Value": "(1) 5.32)15.4 3)11.5",
+      "Date": "2016-09-15T00:00:00Z",
+      "Comment": null
+     },
+     "Target": {
+      "Value": "15% decrease",
+      "Date": "2016-04-30T00:00:00Z",
+      "Comment": null
+     }
+    },
+    {
+     "Name": "Ratio of the 10 best performing LGA’s to the 10 worst performing LGAs in IND1 (Births attended)",
+     "Type": "PDO Indicator",
+     "Subtype": "Breakdown",
+     "Baseline": {
+      "Value": "8.1",
+      "Date": "2010-12-31T00:00:00Z",
+      "Comment": null
+     },
+     "Current": {
+      "Value": "8.4",
+      "Date": "2016-09-15T00:00:00Z",
+      "Comment": null
+     },
+     "Target": {
+      "Value": "6.9",
+      "Date": "2016-04-30T00:00:00Z",
+      "Comment": null
+     }
+    },
+    {
+     "Name": "Ratio of the 10 best performing LGA’s to the 10 worst performing LGAs in IND2 (OP per clinician)",
+     "Type": "PDO Indicator",
+     "Subtype": "Breakdown",
+     "Baseline": {
+      "Value": "2:1",
+      "Date": "2010-12-31T00:00:00Z",
+      "Comment": null
+     },
+     "Current": {
+      "Value": "1:6",
+      "Date": "2016-09-15T00:00:00Z",
+      "Comment": null
+     },
+     "Target": {
+      "Value": "1:8",
+      "Date": "2016-04-30T00:00:00Z",
+      "Comment": null
+     }
+    },
+    {
+     "Name": "Ratio of the 10 best performing LGA’s to the 10 worst performing LGAs in IND3 (Per capita outpatient)",
+     "Type": "PDO Indicator",
+     "Subtype": "Breakdown",
+     "Baseline": {
+      "Value": "17:4",
+      "Date": "2010-12-31T00:00:00Z",
+      "Comment": null
+     },
+     "Current": {
+      "Value": "8.1",
+      "Date": "2016-09-15T00:00:00Z",
+      "Comment": null
+     },
+     "Target": {
+      "Value": "12:8",
+      "Date": "2016-04-30T00:00:00Z",
+      "Comment": null
+     }
+    },
+    {
+     "Name": "Regional Health Management Teams that have implemented performance monitoring and verification initiatives",
+     "Type": "Intermediate Results Indicator",
+     "Subtype": null,
+     "Baseline": {
+      "Value": "0.00",
+      "Date": "2011-12-20T00:00:00Z",
+      "Comment": null
+     },
+     "Current": {
+      "Value": "0.00",
+      "Date": "2014-12-31T00:00:00Z",
+      "Comment": null
+     },
+     "Target": {
+      "Value": "35.00",
+      "Date": "2015-12-31T00:00:00Z",
+      "Comment": null
+     }
+    },
+    {
+     "Name": "Use of performance and equity indicators in LGA allocations and use of the approach developed under this project for service delivery grants in other sectors",
+     "Type": "Intermediate Results Indicator",
+     "Subtype": null,
+     "Baseline": {
+      "Value": "0.00",
+      "Date": "2011-12-20T00:00:00Z",
+      "Comment": null
+     },
+     "Current": {
+      "Value": "0.00",
+      "Date": "2014-12-31T00:00:00Z",
+      "Comment": null
+     },
+     "Target": {
+      "Value": "0.00",
+      "Date": "2016-04-30T00:00:00Z",
+      "Comment": null
+     }
+    }
+   ],
    "countrycode": [
     "TZ"
    ],
-   "countryshortname": "Tanzania",
-   "indextype": "extprojdetails",
-   "sector1": {
-    "Name": "Health",
-    "Percent": 85
-   },
-   "sector2": {
-    "Name": "Sub-National Government",
-    "Percent": 12
-   },
-   "sector3": {
-    "Name": "Public Administration - Health",
-    "Percent": 3
-   },
-   "sector": [
-    {
-     "Name": "Public Administration - Health",
-     "code": "HX"
-    },
-    {
-     "Name": "Sub-National Government",
-     "code": "BX"
-    },
-    {
-     "Name": "Health",
-     "code": "HX"
-    }
+   "status": "Closed",
+   "status_exact": [
+    "Closed"
    ],
-   "mjsector": [
-    {
-     "Name": "Health",
-     "code": "HX"
-    },
-    {
-     "Name": "Public Administration",
-     "code": "BX"
-    },
-    {
-     "Name": "Health",
-     "code": "HX"
-    }
+   "mjsector": "FY17 - Health,FY17 - Public Administration - Health,FY17 - Sub-National Government",
+   "mjsector_exact": [
+    "FY17 - Health",
+    "FY17 - Public Administration - Health",
+    "FY17 - Sub-National Government"
    ],
-   "mjsectorcode": [
-    "HX",
-    "BX",
-    "HX"
+   "theme": "FY17 - Health System Strengthening,FY17 - Health Systems and Policies,FY17 - Human Development and Gender,FY17 - Municipal Institution Building,FY17 - Public Administration,FY17 - Public Sector Management",
+   "pdo": "The PDO for this project is to assist the Government of the United Republic of Tanzania in improving the equity of geographic access and use of basic health services across districts and enhancing the quality of health services being delivered.  This would be achieved by introducing innovative financing mechanisms for health service delivery which encourage both effective and efficient management of health services at the local level and a focus on quality improvement, and would be accomplished within the framework of theHealth Sector Strategic Plan III.",
+   "regionhomepageurl": "http://www.worldbank.org/afr",
+   "themecode": "40,43,437,60,63,631",
+   "theme_exact": [
+    "FY17 - Health System Strengthening",
+    "FY17 - Health Systems and Policies",
+    "FY17 - Human Development and Gender",
+    "FY17 - Municipal Institution Building",
+    "FY17 - Public Administration",
+    "FY17 - Public Sector Management"
    ],
-   "theme1": "Health system performance!$!70!$!67",
-   "theme2": "Decentralization!$!30!$!26",
-   "theme": [
-    "Decentralization",
-    "Health system performance"
-   ],
-   "financier1": "!$!IDA50290",
-   "totalcommamt": "100,000,000",
-   "projectfinancialtype_exact": [
-    "Other",
-    "Other",
-    "IDA"
-   ],
-   "project_name_srt": "Tanzania - Basic Health Services Project",
-   "totalcommamt_srt": "100.0",
-   "lang": [
-    "French",
-    "Russian",
-    "Spanish",
-    "Arabic",
-    "Chinese",
-    "Portuguese",
-    "English"
-   ],
-   "lang_exact": [
-    "French",
-    "Russian",
-    "Spanish",
-    "Arabic",
-    "Chinese",
-    "Portuguese",
-    "English"
-   ],
-   "approvalfy": "2012",
-   "source": [
-    "IBRD"
+   "themecode_exact": [
+    "40",
+    "43",
+    "437",
+    "60",
+    "63",
+    "631"
    ],
    "prodline_exact": "PE",
-   "regionname_exact": "Eastern and Southern Africa",
-   "lendinginstr_exact": "Investment Project Financing",
-   "lendinginstrtype_exact": "IN",
-   "borrower_exact": "Ministry of Finance",
-   "supplementprojectflg_exact": "N",
-   "impagency_exact": "Ministry of Health and Social Welfare, Project Coordinator, Regional Administration and Local Government",
-   "status_exact": "Closed",
-   "sector_exact": [
-    "Public Administration - Health",
-    "Sub-National Government",
-    "Health"
+   "project_name": "Tanzania - Basic Health Services Project",
+   "icr_ratings": [
+    {
+     "bankqualityentry": "Not Rated",
+     "banksupervision": "Not Rated",
+     "borrgovt": "Moderately Satisfactory",
+     "borrimplegency": "Moderately Unsatisfactory",
+     "borroverall": "Moderately Unsatisfactory",
+     "completion_riskdo": "Modest",
+     "outratingind": "Moderately Unsatisfactory",
+     "overallrating": "Unsatisfactory",
+     "value": "2017-04-21"
+    }
    ],
-   "mjsector_exact": [
-    "Health",
-    "Public Administration",
-    "Health"
+   "ieg_ratings": [
+    {
+     "evaldate": "2017-06-23",
+     "borrowcompliance": "Moderately Satisfactory",
+     "icrquality": "Substantial",
+     "mequality": "Modest",
+     "outcome": "Moderately Unsatisfactory",
+     "overallbankperf": "Unsatisfactory",
+     "overallborrowperf": "Moderately Unsatisfactory",
+     "evaluation_riskdo": "Modest",
+     "bankqualityofsupervision": "Unsatisfactory",
+     "borrowimplementation": "Moderately Unsatisfactory",
+     "evaltype": "ES"
+    }
    ],
-   "mjsectorcode_exact": [
-    "HX",
-    "BX",
-    "HX"
+   "isr_ratings": [
+    {
+     "name": "Counterpart Funding",
+     "code": "25",
+     "isr_date": "2016-10-28",
+     "value": "Satisfactory"
+    },
+    {
+     "name": "Financial Management",
+     "code": "18",
+     "isr_date": "2016-10-28",
+     "value": "Moderately Satisfactory"
+    },
+    {
+     "name": "Monitoring and Evaluation",
+     "code": "125",
+     "isr_date": "2016-10-28",
+     "value": "Moderately Satisfactory"
+    },
+    {
+     "name": "Overall Implementation Progress (IP)",
+     "code": "10",
+     "isr_date": "2016-10-28",
+     "value": "Moderately Satisfactory"
+    },
+    {
+     "name": "Procurement",
+     "code": "27",
+     "isr_date": "2016-10-28",
+     "value": "Satisfactory"
+    },
+    {
+     "name": "Progress towards achievement of PDO",
+     "code": "5",
+     "isr_date": "2016-10-28",
+     "value": "Moderately Unsatisfactory"
+    },
+    {
+     "name": "Project Management",
+     "code": "20",
+     "isr_date": "2016-10-28",
+     "value": "Moderately Satisfactory"
+    }
    ],
-   "theme_exact": [
-    "Decentralization",
-    "Health system performance"
+   "financers": [
+    {
+     "fincrname": "Bilateral Agencies (unidentified)",
+     "fincr_curr_amt": "0",
+     "fincr_usd_amt": "962200000",
+     "fincr_id": "ZBIL",
+     "fincr_curr_id": "     ",
+     "projectfinancialtype": "Bilateral Agency"
+    },
+    {
+     "fincrname": "Borrower/Recipient",
+     "fincr_curr_amt": "0",
+     "fincr_usd_amt": "1659600000",
+     "fincr_id": "BORR",
+     "fincr_curr_id": "     ",
+     "projectfinancialtype": "Local Contributor"
+    },
+    {
+     "fincrname": "IDA Credit",
+     "fincr_curr_amt": "63100000",
+     "fincr_usd_amt": "100000000",
+     "fincr_id": "IDA",
+     "fincr_curr_id": "XDR  ",
+     "projectfinancialtype": "World Bank Group"
+    }
    ],
-   "board_approval_month_exact": "December",
-   "board_approval_year_exact": "2011",
-   "countrycode_exact": [
-    "TZ"
-   ],
-   "countryshortname_exact": "Tanzania",
-   "mjtheme": [
-    "Public sector governance",
-    "Human development"
-   ],
-   "sectorcode": [
-    "HG",
-    "BH",
-    "HF"
-   ],
-   "sectorcode_exact": [
-    "HG",
-    "BH",
-    "HF"
-   ],
-   "themecode": "67,26",
-   "themecode_exact": [
-    "67",
-    "26"
-   ],
-   "mjthemecode": "2,8",
-   "mjthemecode_exact": "2,8",
-   "goal1": "Corporate Advocacy Priorities!$!CAP",
-   "goal2": "Corporate Advocacy Priorities!$!CAP",
    "fiscalyear": "2012",
-   "fiscalyear_exact": 2012,
-   "project_gp_info": "<PROJECT_GP_MAPPING PROJECTID=\"P125740\"><GP_PRACTICE_DETAILS><GP_PRACTICE_CODE>HNP</GP_PRACTICE_CODE><GP_PRACTICE_NAME><![CDATA[Health, Nutrition & Population]]",
-   "theme_namecodelist": [
-    "Human Development and Gender~60$Health Systems and Policies~63$Health System Strengthening~631",
-    "Public Sector Management~40$Public Administration~43$Municipal Institution Building~437"
+   "countryname": "United Republic of Tanzania",
+   "projectfinancialtype": [
+    "IDA",
+    "Other",
+    "Other"
    ],
-   "theme_level1data": [
-    "Human Development and Gender~60",
-    "Public Sector Management~40"
-   ],
-   "theme_namecodelist_exact": [
-    "Human Development and Gender~60$Health Systems and Policies~63$Health System Strengthening~631",
-    "Public Sector Management~40$Public Administration~43$Municipal Institution Building~437"
-   ],
-   "theme_level1data_exact": [
-    "Human Development and Gender~60",
-    "Public Sector Management~40"
-   ],
-   "indicatormappingdata": "<Results><Indicators ProjectId=\"P125740\" FormId=\"FRM0096604\" SequenceNumber=\"7\" FromDate=\"2014-05-29T00:00:00\"/><Indicators ProjectId=\"P125740\" FormId=\"FRM0281719\" SequenceNumber=\"10\" FromDate=\"2016-10-28T00:00:00\"><ParentIndicator IndicatorID=\"IN00417168\" IndicatorName=\"Births attended in health facility broken down by LGA\" IndicatorDescription=\"\" IndicatorUOM=\"UOM0000003\" IndicatorUOMName=\"Percentage\" IndicatorType=\"PD\" IndicatorTypeName=\"PDO Indicator\" IndicatorSubType=\"\" IndicatorLevel=\"01\" IndicatorParentID=\"\" BaselineExists=\"Y\" ProjectLevel=\"\"><ParentTransaction><ProjectId>P125740</ProjectId><IndicatorID>IN00417168</IndicatorID><ValueType>BS</ValueType><ValueDate>20101231</ValueDate><ValueCalendar>2010</ValueCalendar><ValueFiscal>2011</ValueFiscal><VALUE>58.40</VALUE><SortOrder>BS1</SortOrder><ValueComments/></ParentTransaction><ParentTransaction><ProjectId>P125740</ProjectId><IndicatorID>IN00417168</IndicatorID><ValueType>PG</ValueType><ValueDate/><ValueCalendar/><ValueFiscal/><VALUE>0.00</VALUE><SortOrder>PG01</SortOrder><ValueComments/></ParentTransaction><ParentTransaction><ProjectId>P125740</ProjectId><IndicatorID>IN00417168</IndicatorID><ValueType>PG</ValueType><ValueDate>20111230</ValueDate><ValueCalendar>2011</ValueCalendar><ValueFiscal>2012</ValueFiscal><VALUE>59.10</VALUE><SortOrder>PG02</SortOrder><ValueComments/></ParentTransaction><ParentTransaction><ProjectId>P125740</ProjectId><IndicatorID>IN00417168</IndicatorID><ValueType>PG</ValueType><ValueDate>20111230</ValueDate><ValueCalendar>2011</ValueCalendar><ValueFiscal>2012</ValueFiscal><VALUE>59.10</VALUE><SortOrder>PG03</SortOrder><ValueComments/></ParentTransaction><ParentTransaction><ProjectId>P125740</ProjectId><IndicatorID>IN00417168</IndicatorID><ValueType>PG</ValueType><ValueDate>20121231</ValueDate><ValueCalendar>2012</ValueCalendar><ValueFiscal>2013</ValueFiscal><VALUE>60.50</VALUE><SortOrder>PG04</SortOrder><ValueComments/></ParentTransaction><ParentTransaction><ProjectId>P125740</ProjectId><IndicatorID>IN00417168</IndicatorID><ValueType>PG</ValueType><ValueDate>20121231</ValueDate><ValueCalendar>2012</ValueCalendar><ValueFiscal>2013</ValueFiscal><VALUE>60.50</VALUE><SortOrder>PG05</SortOrder><ValueComments/></ParentTransaction><ParentTransaction><ProjectId>P125740</ProjectId><IndicatorID>IN00417168</IndicatorID><ValueType>PG</ValueType><ValueDate>20131231</ValueDate><ValueCalendar>2013</ValueCalendar><ValueFiscal>2014</ValueFiscal><VALUE>58.00</VALUE><SortOrder>PG06</SortOrder><ValueComments/></ParentTransaction><ParentTransaction><ProjectId>P125740</ProjectId><IndicatorID>IN00417168</IndicatorID><ValueType>PG</ValueType><ValueDate>20141231</ValueDate><ValueCalendar>2014</ValueCalendar><ValueFiscal>2015</ValueFiscal><VALUE>77.60</VALUE><SortOrder>PG07</SortOrder><ValueComments/></ParentTransaction><ParentTransaction><ProjectId>P125740</ProjectId><IndicatorID>IN00417168</IndicatorID><ValueType>PG</ValueType><ValueDate>20141231</ValueDate><ValueCalendar>2014</ValueCalendar><ValueFiscal>2015</ValueFiscal><VALUE>77.60</VALUE><SortOrder>PG08</SortOrder><ValueComments/></ParentTransaction><ParentTransaction><ProjectId>P125740</ProjectId><IndicatorID>IN00417168</IndicatorID><ValueType>PG</ValueType><ValueDate>20160531</ValueDate><ValueCalendar>2016</ValueCalendar><ValueFiscal>2016</ValueFiscal><VALUE>65.90</VALUE><SortOrder>PG09</SortOrder><ValueComments/></ParentTransaction><ParentTransaction><ProjectId>P125740</ProjectId><IndicatorID>IN00417168</IndicatorID><ValueType>PG</ValueType><ValueDate>20160915</ValueDate><ValueCalendar>2016</ValueCalendar><ValueFiscal>2017</ValueFiscal><VALUE>65.90</VALUE><SortOrder>PG10</SortOrder><ValueComments/></ParentTransaction><ParentTransaction><ProjectId>P125740</ProjectId><IndicatorID>IN00417168</IndicatorID><ValueType>TG</ValueType><ValueDate/><ValueCalendar>0</ValueCalendar><ValueFiscal/><VALUE>0.00</VALUE><SortOrder>TG01</SortOrder><ValueComments/></ParentTransaction><ParentTransaction><ProjectId>P125740</ProjectId><IndicatorID>IN00417168</IndicatorID><ValueType>TG</ValueType><ValueDate/><ValueCalendar>0</ValueCalendar><ValueFiscal/><VALUE>0.00</VALUE><SortOrder>TG02</SortOrder><ValueComments/></ParentTransaction><ParentTransaction><ProjectId>P125740</ProjectId><IndicatorID>IN00417168</IndicatorID><ValueType>TG</ValueType><ValueDate/><ValueCalendar>0</ValueCalendar><ValueFiscal/><VALUE>0.00</VALUE><SortOrder>TG03</SortOrder><ValueComments/></ParentTransaction><ParentTransaction><ProjectId>P125740</ProjectId><IndicatorID>IN00417168</IndicatorID><ValueType>TG</ValueType><ValueDate/><ValueCalendar>0</ValueCalendar><ValueFiscal/><VALUE>0.00</VALUE><SortOrder>TG04</SortOrder><ValueComments/></ParentTransaction><ParentTransaction><ProjectId>P125740</ProjectId><IndicatorID>IN00417168</IndicatorID><ValueType>TG</ValueType><ValueDate/><ValueCalendar>0</ValueCalendar><ValueFiscal/><VALUE>0.00</VALUE><SortOrder>TG05</SortOrder><ValueComments/></ParentTransaction><ParentTransaction><ProjectId>P125740</ProjectId><IndicatorID>IN00417168</IndicatorID><ValueType>TG</ValueType><ValueDate/><ValueCalendar>0</ValueCalendar><ValueFiscal/><VALUE>0.00</VALUE><SortOrder>TG06</SortOrder><ValueComments/></ParentTransaction><ParentTransaction><ProjectId>P125740</ProjectId><IndicatorID>IN00417168</IndicatorID><ValueType>TG</ValueType><ValueDate/><ValueCalendar>0</ValueCalendar><ValueFiscal/><VALUE>0.00</VALUE><SortOrder>TG07</SortOrder><ValueComments/></ParentTransaction><ParentTransaction><ProjectId>P125740</ProjectId><IndicatorID>IN00417168</IndicatorID><ValueType>TG</ValueType><ValueDate/><ValueCalendar>0</ValueCalendar><ValueFiscal/><VALUE>0.00</VALUE><SortOrder>TG08</SortOrder><ValueComments/></ParentTransaction><ParentTransaction><ProjectId>P125740</ProjectId><IndicatorID>IN00417168</IndicatorID><ValueType>TG</ValueType><ValueDate/><ValueCalendar>0</ValueCalendar><ValueFiscal/><VALUE>0.00</VALUE><SortOrder>TG09</SortOrder><ValueComments/></ParentTransaction><ParentTransaction><ProjectId>P125740</ProjectId><IndicatorID>IN00417168</IndicatorID><ValueType>TG</ValueType><ValueDate>20160430</ValueDate><ValueCalendar>2016</ValueCalendar><ValueFiscal>2016</ValueFiscal><VALUE>69.00</VALUE><SortOrder>TG10</SortOrder><ValueComments/></ParentTransaction></ParentIndicator><ParentIndicator IndicatorID=\"IN00417169\" IndicatorName=\"Average outpatient attendances per clinical staff broken down by LGA\" IndicatorDescription=\"\" IndicatorUOM=\"UOM0000002\" IndicatorUOMName=\"Number\" IndicatorType=\"PD\" IndicatorTypeName=\"PDO Indicator\" IndicatorSubType=\"\" IndicatorLevel=\"01\" IndicatorParentID=\"\" BaselineExists=\"Y\" ProjectLevel=\"\"><ParentTransaction><ProjectId>P125740</ProjectId><IndicatorID>IN00417169</IndicatorID><ValueType>BS</ValueType><ValueDate>20101231</ValueDate><ValueCalendar>2010</ValueCalendar><ValueFiscal>2011</ValueFiscal><VALUE>1395.00</VALUE><SortOrder>BS1</SortOrder><ValueComments/></ParentTransaction><ParentTransaction><ProjectId>P125740</ProjectId><IndicatorID>IN00417169</IndicatorID><ValueType>PG</ValueType><ValueDate/><ValueCalendar/><ValueFiscal/><VALUE>0.00</VALUE><SortOrder>PG01</SortOrder><ValueComments/></ParentTransaction><ParentTransaction><ProjectId>P125740</ProjectId><IndicatorID>IN00417169</IndicatorID><ValueType>PG</ValueType><ValueDate>20111230</ValueDate><ValueCalendar>2011</ValueCalendar><ValueFiscal>2012</ValueFiscal><VALUE>1466.00</VALUE><SortOrder>PG02</SortOrder><ValueComments/></ParentTransaction><ParentTransaction><ProjectId>P125740</ProjectId><IndicatorID>IN00417169</IndicatorID><ValueType>PG</ValueType><ValueDate>20111230</ValueDate><ValueCalendar>2011</ValueCalendar><ValueFiscal>2012</ValueFiscal><VALUE>1466.00</VALUE><SortOrder>PG03</SortOrder><ValueComments/></ParentTransaction><ParentTransaction><ProjectId>P125740</ProjectId><IndicatorID>IN00417169</IndicatorID><ValueType>PG</ValueType><ValueDate>20111230</ValueDate><ValueCalendar>2011</ValueCalendar><ValueFiscal>2012</ValueFiscal><VALUE>1466.00</VALUE><SortOrder>PG04</SortOrder><ValueComments/></ParentTransaction><ParentTransaction><ProjectId>P125740</ProjectId><IndicatorID>IN00417169</IndicatorID><ValueType>PG</ValueType><ValueDate>20111230</ValueDate><ValueCalendar>2011</ValueCalendar><ValueFiscal>2012</ValueFiscal><VALUE>1466.00</VALUE><SortOrder>PG05</SortOrder><ValueComments/></ParentTransaction><ParentTransaction><ProjectId>P125740</ProjectId><IndicatorID>IN00417169</IndicatorID><ValueType>PG</ValueType><ValueDate>20131231</ValueDate><ValueCalendar>2013</ValueCalendar><ValueFiscal>2014</ValueFiscal><VALUE>2719.00</VALUE><SortOrder>PG06</SortOrder><ValueComments/></ParentTransaction><ParentTransaction><ProjectId>P125740</ProjectId><IndicatorID>IN00417169</IndicatorID><ValueType>PG</ValueType><ValueDate>20141231</ValueDate><ValueCalendar>2014</ValueCalendar><ValueFiscal>2015</ValueFiscal><VALUE>2534.00</VALUE><SortOrder>PG07</SortOrder><ValueComments/></ParentTransaction><ParentTransaction><ProjectId>P125740</ProjectId><IndicatorID>IN00417169</IndicatorID><ValueType>PG</ValueType><ValueDate>20141231</ValueDate><ValueCalendar>2014</ValueCalendar><ValueFiscal>2015</ValueFiscal><VALUE>2534.00</VALUE><SortOrder>PG08</SortOrder><ValueComments/></ParentTransaction><ParentTransaction><ProjectId>P125740</ProjectId><IndicatorID>IN00417169</IndicatorID><ValueType>PG</ValueType><ValueDate>20160223</ValueDate><ValueCalendar>2016</ValueCalendar><ValueFiscal>2016</ValueFiscal><VALUE>2413.00</VALUE><SortOrder>PG09</SortOrder><ValueComments/></ParentTransaction><ParentTransaction><ProjectId>P125740</ProjectId><IndicatorID>IN00417169</IndicatorID><ValueType>PG</ValueType><ValueDate>20160915</ValueDate><ValueCalendar>2016</ValueCalendar><ValueFiscal>2017</ValueFiscal><VALUE>2259.00</VALUE><SortOrder>PG10</SortOrder><ValueComments/></ParentTransaction><ParentTransaction><ProjectId>P125740</ProjectId><IndicatorID>IN00417169</IndicatorID><ValueType>TG</ValueType><ValueDate/><ValueCalendar>0</ValueCalendar><ValueFiscal/><VALUE>0.00</VALUE><SortOrder>TG01</SortOrder><ValueComments/></ParentTransaction><ParentTransaction><ProjectId>P125740</ProjectId><IndicatorID>IN00417169</IndicatorID><ValueType>TG</ValueType><ValueDate/><ValueCalendar>0</ValueCalendar><ValueFiscal/><VALUE>0.00</VALUE><SortOrder>TG02</SortOrder><ValueComments/></ParentTransaction><ParentTransaction><ProjectId>P125740</ProjectId><IndicatorID>IN00417169</IndicatorID><ValueType>TG</ValueType><ValueDate/><ValueCalendar>0</ValueCalendar><ValueFiscal/><VALUE>0.00</VALUE><SortOrder>TG03</SortOrder><ValueComments/></ParentTransaction><ParentTransaction><ProjectId>P125740</ProjectId><IndicatorID>IN00417169</IndicatorID><ValueType>TG</ValueType><ValueDate/><ValueCalendar>0</ValueCalendar><ValueFiscal/><VALUE>0.00</VALUE><SortOrder>TG04</SortOrder><ValueComments/></ParentTransaction><ParentTransaction><ProjectId>P125740</ProjectId><IndicatorID>IN00417169</IndicatorID><ValueType>TG</ValueType><ValueDate/><ValueCalendar>0</ValueCalendar><ValueFiscal/><VALUE>0.00</VALUE><SortOrder>TG05</SortOrder><ValueComments/></ParentTransaction><ParentTransaction><ProjectId>P125740</ProjectId><IndicatorID>IN00417169</IndicatorID><ValueType>TG</ValueType><ValueDate/><ValueCalendar>0</ValueCalendar><ValueFiscal/><VALUE>0.00</VALUE><SortOrder>TG06</SortOrder><ValueComments/></ParentTransaction><ParentTransaction><ProjectId>P125740</ProjectId><IndicatorID>IN00417169</IndicatorID><ValueType>TG</ValueType><ValueDate/><ValueCalendar>0</ValueCalendar><ValueFiscal/><VALUE>0.00</VALUE><SortOrder>TG07</SortOrder><ValueComments/></ParentTransaction><ParentTransaction><ProjectId>P125740</ProjectId><IndicatorID>IN00417169</IndicatorID><ValueType>TG</ValueType><ValueDate/><ValueCalendar>0</ValueCalendar><ValueFiscal/><VALUE>0.00</VALUE><SortOrder>TG08</SortOrder><ValueComments/></ParentTransaction><ParentTransaction><ProjectId>P125740</ProjectId><IndicatorID>IN00417169</IndicatorID><ValueType>TG</ValueType><ValueDate/><ValueCalendar>0</ValueCalendar><ValueFiscal/><VALUE>0.00</VALUE><SortOrder>TG09</SortOrder><ValueComments/></ParentTransaction><ParentTransaction><ProjectId>P125740</ProjectId><IndicatorID>IN00417169</IndicatorID><ValueType>TG</ValueType><ValueDate>20160430</ValueDate><ValueCalendar>2016</ValueCalendar><ValueFiscal>2016</ValueFiscal><VALUE>1600.00</VALUE><SortOrder>TG10</SortOrder><ValueComments/></ParentTransaction></ParentIndicator><ParentIndicator IndicatorID=\"IN00417167\" IndicatorName=\"Children immunized (number)\" IndicatorDescription=\"\" IndicatorUOM=\"UOM0000002\" IndicatorUOMName=\"Number\" IndicatorType=\"IO\" IndicatorTypeName=\"Intermediate Results Indicator\" IndicatorSubType=\"\" IndicatorLevel=\"01\" IndicatorParentID=\"\" BaselineExists=\"Y\" ProjectLevel=\"\"><ParentTransaction><ProjectId>P125740</ProjectId><IndicatorID>IN00417167</IndicatorID><ValueType>BS</ValueType><ValueDate>20111220</ValueDate><ValueCalendar>2011</ValueCalendar><ValueFiscal>2012</ValueFiscal><VALUE>0.00</VALUE><SortOrder>BS1</SortOrder><ValueComments/></ParentTransaction><ParentTransaction><ProjectId>P125740</ProjectId><IndicatorID>IN00417167</IndicatorID><ValueType>PG</ValueType><ValueDate/><ValueCalendar/><ValueFiscal/><VALUE>0.00</VALUE><SortOrder>PG01</SortOrder><ValueComments/></ParentTransaction><ParentTransaction><ProjectId>P125740</ProjectId><IndicatorID>IN00417167</IndicatorID><ValueType>PG</ValueType><ValueDate>20120629</ValueDate><ValueCalendar>2012</ValueCalendar><ValueFiscal>2012</ValueFiscal><VALUE>733284.00</VALUE><SortOrder>PG02</SortOrder><ValueComments/></ParentTransaction><ParentTransaction><ProjectId>P125740</ProjectId><IndicatorID>IN00417167</IndicatorID><ValueType>PG</ValueType><ValueDate>20120629</ValueDate><ValueCalendar>2012</ValueCalendar><ValueFiscal>2012</ValueFiscal><VALUE>733284.00</VALUE><SortOrder>PG03</SortOrder><ValueComments/></ParentTransaction><ParentTransaction><ProjectId>P125740</ProjectId><IndicatorID>IN00417167</IndicatorID><ValueType>PG</ValueType><ValueDate>20130630</ValueDate><ValueCalendar>2013</ValueCalendar><ValueFiscal>2013</ValueFiscal><VALUE>2645913.00</VALUE><SortOrder>PG04</SortOrder><ValueComments/></ParentTransaction><ParentTransaction><ProjectId>P125740</ProjectId><IndicatorID>IN00417167</IndicatorID><ValueType>PG</ValueType><ValueDate>20130630</ValueDate><ValueCalendar>2013</ValueCalendar><ValueFiscal>2013</ValueFiscal><VALUE>2645913.00</VALUE><SortOrder>PG05</SortOrder><ValueComments/></ParentTransaction><ParentTransaction><ProjectId>P125740</ProjectId><IndicatorID>IN00417167</IndicatorID><ValueType>PG</ValueType><ValueDate>20131231</ValueDate><ValueCalendar>2013</ValueCalendar><ValueFiscal>2014</ValueFiscal><VALUE>4668145.00</VALUE><SortOrder>PG06</SortOrder><ValueComments/></ParentTransaction><ParentTransaction><ProjectId>P125740</ProjectId><IndicatorID>IN00417167</IndicatorID><ValueType>PG</ValueType><ValueDate>20141231</ValueDate><ValueCalendar>2014</ValueCalendar><ValueFiscal>2015</ValueFiscal><VALUE>6091030.00</VALUE><SortOrder>PG07</SortOrder><ValueComments/></ParentTransaction><ParentTransaction><ProjectId>P125740</ProjectId><IndicatorID>IN00417167</IndicatorID><ValueType>PG</ValueType><ValueDate>20141231</ValueDate><ValueCalendar>2014</ValueCalendar><ValueFiscal>2015</ValueFiscal><VALUE>6091030.00</VALUE><SortOrder>PG08</SortOrder><ValueComments/></ParentTransaction><ParentTransaction><ProjectId>P125740</ProjectId><IndicatorID>IN00417167</IndicatorID><ValueType>PG</ValueType><ValueDate>20160223</ValueDate><ValueCalendar>2016</ValueCalendar><ValueFiscal>2016</ValueFiscal><VALUE>8015440.00</VALUE><SortOrder>PG09</SortOrder><ValueComments/></ParentTransaction><ParentTransaction><ProjectId>P125740</ProjectId><IndicatorID>IN00417167</IndicatorID><ValueType>PG</ValueType><ValueDate>20160915</ValueDate><ValueCalendar>2016</ValueCalendar><ValueFiscal>2017</ValueFiscal><VALUE>8016240.00</VALUE><SortOrder>PG10</SortOrder><ValueComments/></ParentTransaction><ParentTransaction><ProjectId>P125740</ProjectId><IndicatorID>IN00417167</IndicatorID><ValueType>TG</ValueType><ValueDate/><ValueCalendar>0</ValueCalendar><ValueFiscal/><VALUE>0.00</VALUE><SortOrder>TG01</SortOrder><ValueComments/></ParentTransaction><ParentTransaction><ProjectId>P125740</ProjectId><IndicatorID>IN00417167</IndicatorID><ValueType>TG</ValueType><ValueDate/><ValueCalendar>0</ValueCalendar><ValueFiscal/><VALUE>0.00</VALUE><SortOrder>TG02</SortOrder><ValueComments/></ParentTransaction><ParentTransaction><ProjectId>P125740</ProjectId><IndicatorID>IN00417167</IndicatorID><ValueType>TG</ValueType><ValueDate/><ValueCalendar>0</ValueCalendar><ValueFiscal/><VALUE>0.00</VALUE><SortOrder>TG03</SortOrder><ValueComments/></ParentTransaction><ParentTransaction><ProjectId>P125740</ProjectId><IndicatorID>IN00417167</IndicatorID><ValueType>TG</ValueType><ValueDate/><ValueCalendar>0</ValueCalendar><ValueFiscal/><VALUE>0.00</VALUE><SortOrder>TG04</SortOrder><ValueComments/></ParentTransaction><ParentTransaction><ProjectId>P125740</ProjectId><IndicatorID>IN00417167</IndicatorID><ValueType>TG</ValueType><ValueDate/><ValueCalendar>0</ValueCalendar><ValueFiscal/><VALUE>0.00</VALUE><SortOrder>TG05</SortOrder><ValueComments/></ParentTransaction><ParentTransaction><ProjectId>P125740</ProjectId><IndicatorID>IN00417167</IndicatorID><ValueType>TG</ValueType><ValueDate/><ValueCalendar>0</ValueCalendar><ValueFiscal/><VALUE>0.00</VALUE><SortOrder>TG06</SortOrder><ValueComments/></ParentTransaction><ParentTransaction><ProjectId>P125740</ProjectId><IndicatorID>IN00417167</IndicatorID><ValueType>TG</ValueType><ValueDate/><ValueCalendar>0</ValueCalendar><ValueFiscal/><VALUE>0.00</VALUE><SortOrder>TG07</SortOrder><ValueComments/></ParentTransaction><ParentTransaction><ProjectId>P125740</ProjectId><IndicatorID>IN00417167</IndicatorID><ValueType>TG</ValueType><ValueDate/><ValueCalendar>0</ValueCalendar><ValueFiscal/><VALUE>0.00</VALUE><SortOrder>TG08</SortOrder><ValueComments/></ParentTransaction><ParentTransaction><ProjectId>P125740</ProjectId><IndicatorID>IN00417167</IndicatorID><ValueType>TG</ValueType><ValueDate/><ValueCalendar>0</ValueCalendar><ValueFiscal/><VALUE>0.00</VALUE><SortOrder>TG09</SortOrder><ValueComments/></ParentTransaction><ParentTransaction><ProjectId>P125740</ProjectId><IndicatorID>IN00417167</IndicatorID><ValueType>TG</ValueType><ValueDate>20160430</ValueDate><ValueCalendar>2016</ValueCalendar><ValueFiscal>2016</ValueFiscal><VALUE>6142347.00</VALUE><SortOrder>TG10</SortOrder><ValueComments/></ParentTransaction></ParentIndicator><ParentIndicator IndicatorID=\"IN00417193\" IndicatorName=\"Direct project beneficiaries\" IndicatorDescription=\"\" IndicatorUOM=\"UOM0000002\" IndicatorUOMName=\"Number\" IndicatorType=\"IO\" IndicatorTypeName=\"Intermediate Results Indicator\" IndicatorSubType=\"\" IndicatorLevel=\"01\" IndicatorParentID=\"\" BaselineExists=\"Y\" ProjectLevel=\"\"><ParentTransaction><ProjectId>P125740</ProjectId><IndicatorID>IN00417193</IndicatorID><ValueType>BS</ValueType><ValueDate>20101231</ValueDate><ValueCalendar>2010</ValueCalendar><ValueFiscal>2011</ValueFiscal><VALUE>0.00</VALUE><SortOrder>BS1</SortOrder><ValueComments/></ParentTransaction><ParentTransaction><ProjectId>P125740</ProjectId><IndicatorID>IN00417193</IndicatorID><ValueType>PG</ValueType><ValueDate/><ValueCalendar/><ValueFiscal/><VALUE>0.00</VALUE><SortOrder>PG01</SortOrder><ValueComments/></ParentTransaction><ParentTransaction><ProjectId>P125740</ProjectId><IndicatorID>IN00417193</IndicatorID><ValueType>PG</ValueType><ValueDate>20120629</ValueDate><ValueCalendar>2012</ValueCalendar><ValueFiscal>2012</ValueFiscal><VALUE>4146046.00</VALUE><SortOrder>PG02</SortOrder><ValueComments/></ParentTransaction><ParentTransaction><ProjectId>P125740</ProjectId><IndicatorID>IN00417193</IndicatorID><ValueType>PG</ValueType><ValueDate>20120629</ValueDate><ValueCalendar>2012</ValueCalendar><ValueFiscal>2012</ValueFiscal><VALUE>4146046.00</VALUE><SortOrder>PG03</SortOrder><ValueComments/></ParentTransaction><ParentTransaction><ProjectId>P125740</ProjectId><IndicatorID>IN00417193</IndicatorID><ValueType>PG</ValueType><ValueDate>20130630</ValueDate><ValueCalendar>2013</ValueCalendar><ValueFiscal>2013</ValueFiscal><VALUE>14703973.00</VALUE><SortOrder>PG04</SortOrder><ValueComments/></ParentTransaction><ParentTransaction><ProjectId>P125740</ProjectId><IndicatorID>IN00417193</IndicatorID><ValueType>PG</ValueType><ValueDate>20130630</ValueDate><ValueCalendar>2013</ValueCalendar><ValueFiscal>2013</ValueFiscal><VALUE>14703973.00</VALUE><SortOrder>PG05</SortOrder><ValueComments/></ParentTransaction><ParentTransaction><ProjectId>P125740</ProjectId><IndicatorID>IN00417193</IndicatorID><ValueType>PG</ValueType><ValueDate>20130630</ValueDate><ValueCalendar>2013</ValueCalendar><ValueFiscal>2013</ValueFiscal><VALUE>14703973.00</VALUE><SortOrder>PG06</SortOrder><ValueComments/></ParentTransaction><ParentTransaction><ProjectId>P125740</ProjectId><IndicatorID>IN00417193</IndicatorID><ValueType>PG</ValueType><ValueDate>20141231</ValueDate><ValueCalendar>2014</ValueCalendar><ValueFiscal>2015</ValueFiscal><VALUE>36612263.00</VALUE><SortOrder>PG07</SortOrder><ValueComments/></ParentTransaction><ParentTransaction><ProjectId>P125740</ProjectId><IndicatorID>IN00417193</IndicatorID><ValueType>PG</ValueType><ValueDate>20141231</ValueDate><ValueCalendar>2014</ValueCalendar><ValueFiscal>2015</ValueFiscal><VALUE>36612263.00</VALUE><SortOrder>PG08</SortOrder><ValueComments/></ParentTransaction><ParentTransaction><ProjectId>P125740</ProjectId><IndicatorID>IN00417193</IndicatorID><ValueType>PG</ValueType><ValueDate>20141231</ValueDate><ValueCalendar>2014</ValueCalendar><ValueFiscal>2015</ValueFiscal><VALUE>36612263.00</VALUE><SortOrder>PG09</SortOrder><ValueComments/></ParentTransaction><ParentTransaction><ProjectId>P125740</ProjectId><IndicatorID>IN00417193</IndicatorID><ValueType>PG</ValueType><ValueDate>20160915</ValueDate><ValueCalendar>2016</ValueCalendar><ValueFiscal>2017</ValueFiscal><VALUE>48605919.00</VALUE><SortOrder>PG10</SortOrder><ValueComments/></ParentTransaction><ParentTransaction><ProjectId>P125740</ProjectId><IndicatorID>IN00417193</IndicatorID><ValueType>TG</ValueType><ValueDate/><ValueCalendar>0</ValueCalendar><ValueFiscal/><VALUE>0.00</VALUE><SortOrder>TG01</SortOrder><ValueComments/></ParentTransaction><ParentTransaction><ProjectId>P125740</ProjectId><IndicatorID>IN00417193</IndicatorID><ValueType>TG</ValueType><ValueDate/><ValueCalendar>0</ValueCalendar><ValueFiscal/><VALUE>0.00</VALUE><SortOrder>TG02</SortOrder><ValueComments/></ParentTransaction><ParentTransaction><ProjectId>P125740</ProjectId><IndicatorID>IN00417193</IndicatorID><ValueType>TG</ValueType><ValueDate/><ValueCalendar>0</ValueCalendar><ValueFiscal/><VALUE>0.00</VALUE><SortOrder>TG03</SortOrder><ValueComments/></ParentTransaction><ParentTransaction><ProjectId>P125740</ProjectId><IndicatorID>IN00417193</IndicatorID><ValueType>TG</ValueType><ValueDate/><ValueCalendar>0</ValueCalendar><ValueFiscal/><VALUE>0.00</VALUE><SortOrder>TG04</SortOrder><ValueComments/></ParentTransaction><ParentTransaction><ProjectId>P125740</ProjectId><IndicatorID>IN00417193</IndicatorID><ValueType>TG</ValueType><ValueDate/><ValueCalendar>0</ValueCalendar><ValueFiscal/><VALUE>0.00</VALUE><SortOrder>TG05</SortOrder><ValueComments/></ParentTransaction><ParentTransaction><ProjectId>P125740</ProjectId><IndicatorID>IN00417193</IndicatorID><ValueType>TG</ValueType><ValueDate/><ValueCalendar>0</ValueCalendar><ValueFiscal/><VALUE>0.00</VALUE><SortOrder>TG06</SortOrder><ValueComments/></ParentTransaction><ParentTransaction><ProjectId>P125740</ProjectId><IndicatorID>IN00417193</IndicatorID><ValueType>TG</ValueType><ValueDate/><ValueCalendar>0</ValueCalendar><ValueFiscal/><VALUE>0.00</VALUE><SortOrder>TG07</SortOrder><ValueComments/></ParentTransaction><ParentTransaction><ProjectId>P125740</ProjectId><IndicatorID>IN00417193</IndicatorID><ValueType>TG</ValueType><ValueDate/><ValueCalendar>0</ValueCalendar><ValueFiscal/><VALUE>0.00</VALUE><SortOrder>TG08</SortOrder><ValueComments/></ParentTransaction><ParentTransaction><ProjectId>P125740</ProjectId><IndicatorID>IN00417193</IndicatorID><ValueType>TG</ValueType><ValueDate/><ValueCalendar>0</ValueCalendar><ValueFiscal/><VALUE>0.00</VALUE><SortOrder>TG09</SortOrder><ValueComments/></ParentTransaction><ParentTransaction><ProjectId>P125740</ProjectId><IndicatorID>IN00417193</IndicatorID><ValueType>TG</ValueType><ValueDate>20160430</ValueDate><ValueCalendar>2016</ValueCalendar><ValueFiscal>2016</ValueFiscal><VALUE>37118980.00</VALUE><SortOrder>TG10</SortOrder><ValueComments/></ParentTransaction><ChildIndicator IndicatorID=\"IN00417206\" IndicatorName=\"Female beneficiaries\" IndicatorDescription=\"\" IndicatorUOM=\"UOM0000003\" IndicatorUOMName=\"Percentage\" IndicatorType=\"IO\" IndicatorTypeName=\"Intermediate Results Indicator\" IndicatorSubType=\"Supplemental\" IndicatorLevel=\"02\" IndicatorParentID=\"IN00417193\" BaselineExists=\"\" ProjectLevel=\"\"><ChildTransaction><ProjectId>P125740</ProjectId><IndicatorID>IN00417206</IndicatorID><ValueType>BS</ValueType><ValueDate>20101231</ValueDate><ValueCalendar>2010</ValueCalendar><ValueFiscal>2011</ValueFiscal><VALUE>0.00</VALUE><SortOrder>BS1</SortOrder><ValueComments/></ChildTransaction><ChildTransaction><ProjectId>P125740</ProjectId><IndicatorID>IN00417206</IndicatorID><ValueType>PG</ValueType><ValueDate/><ValueCalendar/><ValueFiscal/><VALUE>0.00</VALUE><SortOrder>PG01</SortOrder><ValueComments/></ChildTransaction><ChildTransaction><ProjectId>P125740</ProjectId><IndicatorID>IN00417206</IndicatorID><ValueType>PG</ValueType><ValueDate>20120629</ValueDate><ValueCalendar>2012</ValueCalendar><ValueFiscal>2012</ValueFiscal><VALUE>50.74</VALUE><SortOrder>PG02</SortOrder><ValueComments/></ChildTransaction><ChildTransaction><ProjectId>P125740</ProjectId><IndicatorID>IN00417206</IndicatorID><ValueType>PG</ValueType><ValueDate>20120629</ValueDate><ValueCalendar>2012</ValueCalendar><ValueFiscal>2012</ValueFiscal><VALUE>50.74</VALUE><SortOrder>PG03</SortOrder><ValueComments/></ChildTransaction><ChildTransaction><ProjectId>P125740</ProjectId><IndicatorID>IN00417206</IndicatorID><ValueType>PG</ValueType><ValueDate>20130630</ValueDate><ValueCalendar>2013</ValueCalendar><ValueFiscal>2013</ValueFiscal><VALUE>51.15</VALUE><SortOrder>PG04</SortOrder><ValueComments/></ChildTransaction><ChildTransaction><ProjectId>P125740</ProjectId><IndicatorID>IN00417206</IndicatorID><ValueType>PG</ValueType><ValueDate>20130630</ValueDate><ValueCalendar>2013</ValueCalendar><ValueFiscal>2013</ValueFiscal><VALUE>51.15</VALUE><SortOrder>PG05</SortOrder><ValueComments/></ChildTransaction><ChildTransaction><ProjectId>P125740</ProjectId><IndicatorID>IN00417206</IndicatorID><ValueType>PG</ValueType><ValueDate>20130630</ValueDate><ValueCalendar>2013</ValueCalendar><ValueFiscal>2013</ValueFiscal><VALUE>51.30</VALUE><SortOrder>PG06</SortOrder><ValueComments/></ChildTransaction><ChildTransaction><ProjectId>P125740</ProjectId><IndicatorID>IN00417206</IndicatorID><ValueType>PG</ValueType><ValueDate>20141231</ValueDate><ValueCalendar>2014</ValueCalendar><ValueFiscal>2015</ValueFiscal><VALUE>51.40</VALUE><SortOrder>PG07</SortOrder><ValueComments/></ChildTransaction><ChildTransaction><ProjectId>P125740</ProjectId><IndicatorID>IN00417206</IndicatorID><ValueType>PG</ValueType><ValueDate>20141231</ValueDate><ValueCalendar>2014</ValueCalendar><ValueFiscal>2015</ValueFiscal><VALUE>51.40</VALUE><SortOrder>PG08</SortOrder><ValueComments/></ChildTransaction><ChildTransaction><ProjectId>P125740</ProjectId><IndicatorID>IN00417206</IndicatorID><ValueType>PG</ValueType><ValueDate>20141231</ValueDate><ValueCalendar>2014</ValueCalendar><ValueFiscal>2015</ValueFiscal><VALUE>51.40</VALUE><SortOrder>PG09</SortOrder><ValueComments/></ChildTransaction><ChildTransaction><ProjectId>P125740</ProjectId><IndicatorID>IN00417206</IndicatorID><ValueType>PG</ValueType><ValueDate>20160915</ValueDate><ValueCalendar>2016</ValueCalendar><ValueFiscal>2017</ValueFiscal><VALUE>51.40</VALUE><SortOrder>PG10</SortOrder><ValueComments/></ChildTransaction><ChildTransaction><ProjectId>P125740</ProjectId><IndicatorID>IN00417206</IndicatorID><ValueType>TG</ValueType><ValueDate/><ValueCalendar>0</ValueCalendar><ValueFiscal/><VALUE>0.00</VALUE><SortOrder>TG01</SortOrder><ValueComments/></ChildTransaction><ChildTransaction><ProjectId>P125740</ProjectId><IndicatorID>IN00417206</IndicatorID><ValueType>TG</ValueType><ValueDate/><ValueCalendar>0</ValueCalendar><ValueFiscal/><VALUE>0.00</VALUE><SortOrder>TG02</SortOrder><ValueComments/></ChildTransaction><ChildTransaction><ProjectId>P125740</ProjectId><IndicatorID>IN00417206</IndicatorID><ValueType>TG</ValueType><ValueDate/><ValueCalendar>0</ValueCalendar><ValueFiscal/><VALUE>0.00</VALUE><SortOrder>TG03</SortOrder><ValueComments/></ChildTransaction><ChildTransaction><ProjectId>P125740</ProjectId><IndicatorID>IN00417206</IndicatorID><ValueType>TG</ValueType><ValueDate/><ValueCalendar>0</ValueCalendar><ValueFiscal/><VALUE>0.00</VALUE><SortOrder>TG04</SortOrder><ValueComments/></ChildTransaction><ChildTransaction><ProjectId>P125740</ProjectId><IndicatorID>IN00417206</IndicatorID><ValueType>TG</ValueType><ValueDate/><ValueCalendar>0</ValueCalendar><ValueFiscal/><VALUE>0.00</VALUE><SortOrder>TG05</SortOrder><ValueComments/></ChildTransaction><ChildTransaction><ProjectId>P125740</ProjectId><IndicatorID>IN00417206</IndicatorID><ValueType>TG</ValueType><ValueDate/><ValueCalendar>0</ValueCalendar><ValueFiscal/><VALUE>0.00</VALUE><SortOrder>TG06</SortOrder><ValueComments/></ChildTransaction><ChildTransaction><ProjectId>P125740</ProjectId><IndicatorID>IN00417206</IndicatorID><ValueType>TG</ValueType><ValueDate/><ValueCalendar>0</ValueCalendar><ValueFiscal/><VALUE>0.00</VALUE><SortOrder>TG07</SortOrder><ValueComments/></ChildTransaction><ChildTransaction><ProjectId>P125740</ProjectId><IndicatorID>IN00417206</IndicatorID><ValueType>TG</ValueType><ValueDate/><ValueCalendar>0</ValueCalendar><ValueFiscal/><VALUE>0.00</VALUE><SortOrder>TG08</SortOrder><ValueComments/></ChildTransaction><ChildTransaction><ProjectId>P125740</ProjectId><IndicatorID>IN00417206</IndicatorID><ValueType>TG</ValueType><ValueDate/><ValueCalendar>0</ValueCalendar><ValueFiscal/><VALUE>0.00</VALUE><SortOrder>TG09</SortOrder><ValueComments/></ChildTransaction><ChildTransaction><ProjectId>P125740</ProjectId><IndicatorID>IN00417206</IndicatorID><ValueType>TG</ValueType><ValueDate>20160430</ValueDate><ValueCalendar>2016</ValueCalendar><ValueFiscal>2016</ValueFiscal><VALUE>50.50</VALUE><SortOrder>TG10</SortOrder><ValueComments/></ChildTransaction></ChildIndicator></ParentIndicator></Indicators><Indicators ProjectId=\"P125740\" FormId=\"FRM0281720\" SequenceNumber=\"13\" FromDate=\"2016-10-28T00:00:00\"/></Results>",
-   "boardapprovaldate": "2011-12-20T00:00:00Z",
-   "closingdate": "10/30/2016 12:00:00 AM",
-   "url": "https://projects.worldbank.org/en/projects-operations/project-detail/P125740",
-   "proj_and_ln_country": [
-    "TZ"
-   ],
-   "proj_and_ln_country_exact": [
-    "TZ"
-   ],
-   "ln_country_id": [
-    "TZ"
-   ],
-   "ln_country_id_exact": [
-    "TZ"
-   ],
-   "ln_country_id_desc": [
-    "Tanzania"
-   ],
-   "ln_country_id_desc_exact": [
-    "Tanzania"
-   ],
-   "countryid": [
-    "TZ"
-   ],
-   "countryid_exact": [
-    "TZ"
-   ],
-   "countryiddesc": [
-    "Tanzania"
-   ],
-   "countryiddesc_exact": [
-    "Tanzania"
-   ],
-   "sector_namecode": [
-    {
-     "name": "Public Administration - Health",
-     "code": "HF"
-    },
-    {
-     "name": "Sub-National Government",
-     "code": "BH"
-    },
-    {
-     "name": "Health",
-     "code": "HG"
-    }
-   ],
-   "mjsector_namecode": [
-    {
-     "name": "Health",
-     "code": "HX"
-    },
-    {
-     "name": "Public Administration",
-     "code": "BX"
-    },
-    {
-     "name": "Health",
-     "code": "HX"
-    }
-   ],
-   "mjtheme_namecode": [
-    {
-     "name": "Public sector governance",
-     "code": "2"
-    },
-    {
-     "name": "Human development",
-     "code": "8"
-    }
-   ],
-   "country_namecode": "2721800000!$!TZ",
-   "envassesmentcategorycode": "B",
-   "prodlinetext": "IBRD/IDA",
-   "idacommamt": "100,000,000",
-   "ibrdcommamt": "0",
-   "lendprojectcost": "2,721,800,000",
-   "status": "Closed",
-   "productlinetype": "L",
-   "project_abstract": {
-    "cdata!": "The objective of the Basic Health Services Project for Tanzania is to improve the geographic accessibility and use of basic health services by financing health service delivery and encouraging effective and efficient management of health services at the local level. There are three components to the project. The first component of the project is support to local government service delivery. This component will finance annual per capita grants to Local Government Authorities (LGAs) of approximately $0.30 per person per year to support service delivery at the district level, as well as funding medical supplies, medicines, vaccines and contraceptive commodities which will be procured centrally and used at the district level. The second component of the project is capacity building in local governments. This component will provides funding through the capacity building grant mechanism to improve the capacity of local governments to manage their health services, and will finance technical assistance, training and systems strengthening interventions, with a focus on improved public financial management (PFM), monitoring and evaluation (M&E), facility management, human resources management, procurement and governance and accountability mechanisms (including social accountability). The third component of the project is central programs to support local service delivery. This component will provides funding for central level interventions including training, central level PFM and M&E initiatives, technical assistance for development of central level initiatives, management guidance through the Prime Minister's Office - Regional Administration and Local Government (PMO-RALG) and the Regional Health Management Teams (RHMTs), initiatives to support the performance management process at the central and regional levels, and strengthening of central level oversight structures."
-   },
-   "listing_relative_url": "/basic-health-services-project",
-   "theme_namecode": [
-    {
-     "name": "Decentralization",
-     "code": "26"
-    },
-    {
-     "name": "Health system performance",
-     "code": "67"
-    }
-   ],
-   "sectordata": "HG$Health$85,HF$Public Administration - Health$3,BH$Sub-National Government$12",
-   "themedata": "000631$Health System Strengthening$70$000060$Human Development and Gender$000063$Health Systems and Policies,000437$Municipal Institution Building$30$000040$Public Sector Management$000043$Public Administration,000063$Health Systems and Policies$70$000060$Human Development and Gender$NA$NA,000043$Public Administration$30$000040$Public Sector Management$NA$NA",
-   "fincr_id": [
-    "BORR",
-    "ZBIL",
-    "IDA"
-   ],
-   "fincr_curr_id": [
-    "USD",
-    "USD",
-    "XDR"
-   ],
-   "themecodev2": "000631,000063,000060,000437,000043,000040",
-   "cmt_usd_amt_mil": "100.00",
-   "fingapcurr": ".00",
-   "principal1": "100000000",
-   "ibrd_ida_commits_mil": "100.00",
-   "access_level": "EXTERNAL",
-   "ida_cmt_usd_amt_mil": "100.00",
-   "ibrd_ida_commits": "100000000.00",
-   "ida_cmt_usd_amt": "100000000.00",
-   "financier_namecode": "!$!IDA50290",
-   "bankqualityofsupervision": [
-    "UNSATISFACTORY"
-   ],
-   "cancellations": [
-    "25953.87"
-   ],
-   "mjthemelist": {
-    "Name": "MJTHEME1",
-    "Percent": 0
-   },
-   "borrowername": "GOVERNMENT OF TANZANIA",
-   "pidrecdbwind": "Y",
-   "sectorlist": {
-    "Name": "SECTOR1",
-    "Percent": 0
-   },
-   "catname": "Overall Risk",
-   "lendinginstrcode": "IPF",
-   "issuecode": "ISS0739145",
-   "overall_prevrating": [
-    "Substantial"
-   ],
-   "projectid": "P125740",
-   "grant_usd_amt_mil": "0.00",
-   "outcome": [
-    "MODERATELY UNSATISFACTORY"
-   ],
-   "overallborrowperf": [
-    "MODERATELY UNSATISFACTORY"
-   ],
-   "fincr_curr_amt": [
-    "1,659,600,000.00",
-    "962,200,000.00",
-    "63,100,000.00"
-   ],
-   "projectcost": [
-    "2721800000.00"
-   ],
-   "finamtcurr": "2,721,800,000.00",
-   "statusdate": "10/28/2016 12:00:00 AM",
-   "evaltype": [
-    "ES"
-   ],
-   "performance_prevrating": [
-    "Moderately Unsatisfactory",
-    "Unsatisfactory"
-   ],
-   "overall_templatename": [
-    "Overall Implementation Risk 1"
-   ],
-   "ibrd_cmt_usd_amt": "0.00",
-   "performance_templatename": {
-    "cdata!": "Overall Implementation Progress (IP),Progress towards achievement of PDO"
-   },
-   "rel_loan_ids": [
-    "IDA50290"
-   ],
-   "categorycode": "CAT0000791",
-   "lendinginstrumenttypename": "Investment",
-   "borrowcompliance": [
-    "MODERATELY SATISFACTORY"
-   ],
-   "mttheme1name": "Health",
-   "undisbursed1": "0",
-   "overall_currentrating": [
-    "Substantial"
-   ],
-   "overallbankperf": [
-    "UNSATISFACTORY"
-   ],
-   "implementingname": "MINISTRY OF HEALTH AND SOCIAL WELFARE",
-   "mainloan": "50290",
-   "proj_last_upd_date": "2016-10-28T00:00:00Z",
-   "projcostcurr": "2,721,800,000.00",
-   "mequality": [
-    "MODEST"
-   ],
-   "productlinetypename": "LENDING PRODUCT",
-   "fincrname": [
-    "Borrower/Recipient",
-    "Bilateral Agencies (Unidentified)",
-    "Ida Credit"
-   ],
-   "evaluation_riskdo": [
-    "MODERATE"
-   ],
-   "completion_riskdo": [
-    "NIL"
-   ],
-   "laststatusdate": "6/30/2016 12:00:00 AM",
+   "projectfinancialtype_exact": "IDA,Other,Other",
+   "proj_last_upd_date": "2023-09-08T00:00:00Z",
+   "curr_project_cost": "2721799940",
+   "last_stage_reached_name": "Board Approved",
+   "curr_total_commitment": "1062200000",
    "countryhomepageurl": "http://www.worldbank.org/en/country/tanzania",
-   "code": [
-    "ISS1105531",
-    "ISS1105530"
-   ],
-   "icrquality": [
-    "SUBSTANTIAL"
-   ],
-   "approval_date1": "12/20/2011 12:00:00 AM",
-   "ibrd_cmt_usd_amt_mil": "0.00",
-   "overall_templatecode": [
-    "ISS0009071"
-   ],
-   "performance_templatecode": [
-    "ISS0008918",
-    "ISS0008916"
-   ],
-   "performance_currrating": [
-    "Moderately Satisfactory",
-    "Moderately Unsatisfactory"
-   ],
-   "bankqualityatentry": [
-    "MODERATELY UNSATISFACTORY"
-   ],
-   "performance_comments": [
-    "NIL",
-    "NIL"
-   ],
-   "grant_usd_amt": "0.00",
-   "lang_code": "FRE,RUS,SPA,ARA,CHI,POR,ENG",
-   "evaldate": [
-    "2017-06-23T00:00:00.000Z"
-   ],
-   "overall_comments": [
-    "Comments:The overall risk rating is substantial.  There are basically two sets of risks.  The first set center around theimplementation of a new funding modality to support the ongoing operating costs of service delivery at the district level.   Thesecond set of risks reflect the realities of dealing with the LGA level in Tanzania, including issues of capacity, governance, andensuring the actual achievement and monitoring of results.  Given the level of engagement that has already taken place with theGovernment and other development partners, the capacity building measures being put in place and the nature of the interventionbeing proposed, there is a high level of confidence that these risks can be effectively managed, as outlined above."
-   ],
-   "fincr_usd_amt": [
-    "1,659,600,000.00",
-    "962,200,000.00",
-    "100,000,000.00"
-   ],
-   "mttheme1": "13",
-   "borrowimplementation": [
-    "MODERATELY UNSATISFACTORY"
-   ],
-   "prodcode": "PE",
-   "themelist": {
-    "Name": "THEME1",
-    "Percent": 0
-   },
-   "cmt_usd_amt": "100000000.00",
-   "pdo": "The PDO for this project is to assist the Government of the United Republic of Tanzania in improving the equity of geographic access and use of basic health services across districts and enhancing the quality of health services being delivered.  This would be achieved by introducing innovative financing mechanisms for health service delivery which encourage both effective and efficient management of health services at the local level and a focus on quality improvement, and would be accomplished within the framework of theHealth Sector Strategic Plan III.",
-   "mttheme2": "11",
-   "disbursed1": "95092688.99",
-   "region_code": "8",
-   "mttheme2name": "Public sector governance",
-   "recent_close_date1": "10/30/2016 12:00:00 AM",
-   "goal": [
-    "Corporate Advocacy Priorities",
-    "Corporate Advocacy Priorities"
-   ],
-   "last_stage_reached_name": "Bank Approved",
-   "projectdocs": [],
-   "locations": [],
+   "curr_ida_commitment": "100000000",
+   "projid_id_display": "P125740",
+   "public_disclosure_date": "2011-03-29",
+   "loan_effective_date": "2012-03-01",
    "theme_list": [
     {
-     "name": "Human Development and Gender",
+     "name": "FY17 - Human Development and Gender",
      "code": "60",
      "seqno": "4",
      "percent": "70",
      "theme2": [
       {
-       "name": "Health Systems and Policies",
+       "name": "FY17 - Health Systems and Policies",
        "code": "63",
        "seqno": "5",
        "percent": "70",
        "theme3": [
         {
-         "name": "Health System Strengthening",
+         "name": "FY17 - Health System Strengthening",
          "code": "631",
          "seqno": "6",
          "percent": "70"
@@ -502,19 +693,19 @@
      ]
     },
     {
-     "name": "Public Sector Management",
+     "name": "FY17 - Public Sector Management",
      "code": "40",
      "seqno": "1",
      "percent": "30",
      "theme2": [
       {
-       "name": "Public Administration",
+       "name": "FY17 - Public Administration",
        "code": "43",
        "seqno": "2",
        "percent": "30",
        "theme3": [
         {
-         "name": "Municipal Institution Building",
+         "name": "FY17 - Municipal Institution Building",
          "code": "437",
          "seqno": "3",
          "percent": "30"

@@ -1,0 +1,188 @@
+{
+ "rows": 1,
+ "os": "0",
+ "page": "1",
+ "total": "1",
+ "projects": {
+  "P508686": {
+   "id": "P508686",
+   "proj_id": "P508686",
+   "countryshortname": "Philippines",
+   "boardapprovaldate": "2028-10-31T00:00:00Z",
+   "curr_ibrd_commitment": "322000000",
+   "grantamt": "0",
+   "totalamt": "322000000",
+   "regionname": "East Asia and Pacific",
+   "lendprojectcost": "325000000",
+   "closingdate": "2032-12-31",
+   "project_abstract": "The proposed project will support the Government’s priorities for digital transformation of the public financial management (PFM) system in-line with Philippines PFM Roadman 2024-2028 and Philippine Development Plan 2023-2028 (PDP). The reform will be transformative for performance of government PFM functions, accountability, evidence-based policy, sustainability and resilience to climate and disaster risk. Advancing digitalization of core government systems beyond initial integrated financial management information system (IFMIS) modules to cover the entire cycle of public asset management could better inform public procurement and investments in terms of climate risks, life cycle cost, and budgeting for operation and maintenance. The modernization and integration of systems will increase efficiency, enhance transparency, reduce the transaction cost (time and price) and environmental footprint (time in commute, saving paper, fuel and CO2 emissions). ",
+   "borrower": "Republic of the Philippines",
+   "impagency": "Commission on Audit,Department of Budget and Management",
+   "sector_name": "Central Government (Central Agencies),Digital Government - Public Administration,Public Administration - Financial Sector,Public Administration - Social Risk Management",
+   "sector_percent": "0,0,0,0",
+   "sectorcode": "BBC,DDG,FFP,NNF",
+   "major_sectors": [
+    {
+     "major_sector": {
+      "major_sector_code": "FFX",
+      "major_sector_name": "Financial Sector",
+      "sectors": [
+       {
+        "sector_name": "Public Administration - Financial Sector",
+        "sector_code": "FFP",
+        "sector_percent": "0"
+       }
+      ]
+     }
+    },
+    {
+     "major_sector": {
+      "major_sector_code": "BBX",
+      "major_sector_name": "Public Administration",
+      "sectors": [
+       {
+        "sector_name": "Central Government (Central Agencies)",
+        "sector_code": "BBC",
+        "sector_percent": "0"
+       }
+      ]
+     }
+    },
+    {
+     "major_sector": {
+      "major_sector_code": "DDX",
+      "major_sector_name": "Digital Development",
+      "sectors": [
+       {
+        "sector_name": "Digital Government - Public Administration",
+        "sector_code": "DDG",
+        "sector_percent": "0"
+       }
+      ]
+     }
+    },
+    {
+     "major_sector": {
+      "major_sector_code": "NNX",
+      "major_sector_name": "Social Sustainability and Inclusion",
+      "sectors": [
+       {
+        "sector_name": "Public Administration - Social Risk Management",
+        "sector_code": "NNF",
+        "sector_percent": "0"
+       }
+      ]
+     }
+    }
+   ],
+   "idacommamt": "0",
+   "boardapprovaldate_exact": "2028-10-31",
+   "countryshortname_exact": "Philippines",
+   "regionname_exact": "East Asia and Pacific",
+   "borrower_exact": "Republic of the Philippines",
+   "impagency_exact": "Commission on Audit,Department of Budget and Management",
+   "sector_exact": "Central Government (Central Agencies),Digital Government - Public Administration,Public Administration - Financial Sector,Public Administration - Social Risk Management",
+   "sectorcode_exact": "BBC,DDG,FFP,NNF",
+   "major_sector_name": "Digital Development,Financial Sector,Public Administration,Social Sustainability and Inclusion",
+   "major_sector_code": "BBX,DDX,FFX,NNX",
+   "countrycode": [
+    "PH"
+   ],
+   "status": "Pipeline",
+   "status_exact": [
+    "Pipeline"
+   ],
+   "mjsector": "Central Government (Central Agencies),Digital Government - Public Administration,Public Administration - Financial Sector,Public Administration - Social Risk Management",
+   "mjsector_exact": [
+    "Central Government (Central Agencies)",
+    "Digital Government - Public Administration",
+    "Public Administration - Financial Sector",
+    "Public Administration - Social Risk Management"
+   ],
+   "theme": " Citizen Engagement and Social Accountability Policy, Programs, and Capacity Building, Innovation, Technology, and Green Competitiveness, Oversight, Accountability, and Supreme Audit Institutions,Budget and Treasury Management,Citizen Engagement,Climate Change Policies and Institutions,Data Infrastructure,Digital Public Infrastructure,Disaster Risk Reduction,Domestic Revenue Administration,Economic Growth,Fiscal Sustainability,GovTech,GovTech Enabling Environment,Human Capital to Advance Gender Equality,Innovation and Technology Policy,Public Expenditure Management,Public Finance Management",
+   "pdo": "To improve the efficiency, accountability and resilience of public resource management.",
+   "regionhomepageurl": "http://www.worldbank.org/eap",
+   "themecode": "110101,110300,120300,120304,140100,140101,140102,140104,140107,140400,140403,140404,150400,180200,230200,240200,250200,250600",
+   "theme_exact": [
+    " Citizen Engagement and Social Accountability Policy, Programs, and Capacity Building",
+    " Innovation, Technology, and Green Competitiveness",
+    " Oversight, Accountability, and Supreme Audit Institutions",
+    "Budget and Treasury Management",
+    "Citizen Engagement",
+    "Climate Change Policies and Institutions",
+    "Data Infrastructure",
+    "Digital Public Infrastructure",
+    "Disaster Risk Reduction",
+    "Domestic Revenue Administration",
+    "Economic Growth",
+    "Fiscal Sustainability",
+    "GovTech",
+    "GovTech Enabling Environment",
+    "Human Capital to Advance Gender Equality",
+    "Innovation and Technology Policy",
+    "Public Expenditure Management",
+    "Public Finance Management"
+   ],
+   "themecode_exact": [
+    "110101",
+    "110300",
+    "120300",
+    "120304",
+    "140100",
+    "140101",
+    "140102",
+    "140104",
+    "140107",
+    "140400",
+    "140403",
+    "140404",
+    "150400",
+    "180200",
+    "230200",
+    "240200",
+    "250200",
+    "250600"
+   ],
+   "prodline_exact": "PE",
+   "project_name": "Philippines Government Modernization Project",
+   "financers": [
+    {
+     "fincrname": "Borrower/Recipient",
+     "fincr_curr_amt": "3000000",
+     "fincr_usd_amt": "3000000",
+     "fincr_id": "BORR",
+     "fincr_curr_id": "USD",
+     "projectfinancialtype": "Local Contributor"
+    },
+    {
+     "fincrname": "International Bank for Reconstruction and Development",
+     "fincr_curr_amt": "322000000",
+     "fincr_usd_amt": "322000000",
+     "fincr_id": "IBRD",
+     "fincr_curr_id": "USD",
+     "projectfinancialtype": "World Bank Group"
+    }
+   ],
+   "fiscalyear": "2029",
+   "cons_serv_reqd_ind": "Yes",
+   "countryname": "Republic of the Philippines",
+   "projectfinancialtype": [
+    "IBRD",
+    "Other"
+   ],
+   "projectfinancialtype_exact": "IBRD,Other",
+   "proj_last_upd_date": "2024-10-29T00:00:00Z",
+   "curr_project_cost": "325000000",
+   "last_stage_reached_name": "Concept Review",
+   "cons_serv_reqd_ind_exact": "Yes",
+   "curr_total_commitment": "322000000",
+   "esrc_ovrl_risk_rate": "M",
+   "esrc_ovrl_risk_rate_exact": "M",
+   "countryhomepageurl": "http://www.worldbank.org/en/country/philippines",
+   "curr_ida_commitment": "0",
+   "projid_id_display": "P508686",
+   "public_disclosure_date": "2025-11-14"
+  }
+ },
+ "facets": {}
+}

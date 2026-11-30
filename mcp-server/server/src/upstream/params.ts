@@ -1,13 +1,14 @@
 import { UpstreamError } from './errors';
 
 // Query building uses the APIs' own parameter names, checked against these allow-lists (design §5). The lists
-// are the documented parameters, each confirmed live in the build prechecks (context/ops/records/MCP-102.md,
-// check 3). Nothing outside them is ever sent, whoever supplied it: a tool, Haiku, the client or document text.
+// are the documented parameters, each confirmed live: WDS in the build prechecks (context/ops/records/MCP-102.md,
+// check 3), Projects API v3 in MCP-160 (context/ops/records/MCP-160.md). Nothing outside them is ever sent, whoever
+// supplied it: a tool, Haiku, the client or document text.
 export type Api = 'wds' | 'projects';
 
 export const API_URLS: Record<Api, string> = {
     wds: 'https://search.worldbank.org/api/v3/wds',
-    projects: 'https://search.worldbank.org/api/v2/projects',
+    projects: 'https://search.worldbank.org/api/v3/projects',
 };
 
 const API_LABELS: Record<Api, string> = { wds: 'Documents & Reports (WDS)', projects: 'Projects' };
@@ -33,6 +34,7 @@ export const WDS_FILTERS = [
     'lndinstr_exact',
 ] as const;
 
+// v3 ignores `lendinginstr_exact` (every project matches it), so it is not on the list.
 export const PROJECTS_FILTERS = [
     'qterm',
     'id',
@@ -46,7 +48,6 @@ export const PROJECTS_FILTERS = [
     'enddate',
     'frmYear',
     'toYear',
-    'lendinginstr_exact',
 ] as const;
 
 export const ALLOWED_PARAMETERS: Record<Api, ReadonlySet<string>> = {
@@ -54,8 +55,8 @@ export const ALLOWED_PARAMETERS: Record<Api, ReadonlySet<string>> = {
     projects: new Set([...CONTROLS, ...PROJECTS_FILTERS]),
 };
 
-// `srt` values that sort (MCP-102 F5). Projects `closingdate` doesn't sort correctly, so tools sort by closing
-// date in code.
+// `srt` values that sort (MCP-102 F5; MCP-160 for v3). Projects `closingdate` doesn't sort correctly, so tools
+// sort by closing date in code.
 export const SORT_FIELDS: Record<Api, ReadonlySet<string>> = {
     wds: new Set(['docdt']),
     projects: new Set(['boardapprovaldate']),
@@ -63,15 +64,8 @@ export const SORT_FIELDS: Record<Api, ReadonlySet<string>> = {
 
 export const FACET_FIELDS: Record<Api, ReadonlySet<string>> = {
     wds: new Set(['count_exact', 'admreg_exact', 'docty_exact', 'majdocty_exact', 'lang_exact', 'lndinstr_exact']),
-    projects: new Set([
-        'countrycode_exact',
-        'countryshortname_exact',
-        'regionname_exact',
-        'status_exact',
-        'sector_exact',
-        'theme_exact',
-        'lendinginstr_exact',
-    ]),
+    // v3 returns no facet for countrycode_exact.
+    projects: new Set(['countryshortname_exact', 'regionname_exact', 'status_exact', 'sector_exact', 'theme_exact']),
 };
 
 // WDS caps `os` (Azure Search's $skip limit); larger values fail upstream.
@@ -80,7 +74,8 @@ export const MAX_OFFSET = 100_000;
 export const MAX_VALUE_LENGTH = 500;
 
 // `strdate` without `enddate` returns a different set (MCP-102 F5), so both are always sent. Dates before the
-// World Bank existed are placeholders (year 1, 1900-01-01) and are left out of an open-ended range.
+// World Bank existed are placeholders (year 1, 1900-01-01) and are left out of an open-ended range. Oldest first
+// lists undated records first in both APIs, so it always sends a range, which leaves them out.
 export const DATE_FLOOR = '1944-01-01';
 export const DATE_CEILING = '2099-12-31';
 
@@ -180,7 +175,7 @@ export const buildQuery = (api: Api, params: QueryParams): BuiltQuery => {
         if (isEmpty(value)) continue;
         sent[name] = checkValue(api, name, value);
     }
-    const oldestFirst = api === 'wds' && sent.srt === 'docdt' && sent.order === 'asc';
+    const oldestFirst = sent.srt !== undefined && sent.order === 'asc';
     if (sent.strdate || sent.enddate || oldestFirst) {
         sent.strdate ??= DATE_FLOOR;
         sent.enddate ??= DATE_CEILING;

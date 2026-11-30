@@ -9,8 +9,9 @@ import { bedrock, toolAnswer } from '../haiku/fake-bedrock';
 import { json, testUpstream, type Reply } from '../upstream/fake-fetch';
 import { sampleVocabulary } from '../vocabulary/sample-vocabulary';
 
-// Recorded from search.worldbank.org on 2026-11-24 and trimmed (fewer records, abstracts cut to about 400
-// characters). projects-latam-urban-transport-closed.json keeps 30 of its 110 records, and its total says 30.
+// Recorded from search.worldbank.org and trimmed (fewer records, abstracts cut to about 400 characters): WDS on
+// 2026-11-24, Projects API v3 on 2026-11-30 (MCP-160). projects-latam-urban-transport-closed.json keeps 30 of its
+// 109 records, and its total says 30.
 export const recorded = (name: string): string => readFileSync(join(__dirname, 'fixtures', `${name}.json`), 'utf8');
 
 // The sample vocabulary plus the values these tests use, as the APIs list them.

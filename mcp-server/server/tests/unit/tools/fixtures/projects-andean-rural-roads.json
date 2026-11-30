@@ -2,76 +2,288 @@
  "rows": 10,
  "os": "0",
  "page": "1",
- "total": "19",
+ "total": "17",
  "projects": {
-  "P044601": {
-   "curr_project_cost": "151000000",
-   "curr_total_commitment": "100",
-   "id": "P044601",
+  "P504400": {
+   "id": "P504400",
+   "proj_id": "P504400",
+   "countryshortname": "Ecuador",
+   "boardapprovaldate": "2024-09-13T00:00:00Z",
+   "curr_ibrd_commitment": "100000000",
+   "totalamt": "100000000",
    "regionname": "Latin America and Caribbean",
-   "lendinginstr": "Sector Investment and Maintenance Loan",
-   "project_name": "SECOND RURAL ROADS PROJECT",
+   "closingdate": "2029-12-31",
+   "project_abstract": "The Project, requested by the Provincial Decentralized Autonomous Government of Guayas (PoG), aims to improve resilient, sustainable and safe road connectivity in rural areas of PoG and, in case of an Eligible Crisis or emergency, respond promptly and effectively to it.The PoG has prioritized road interventions based on the following criteria: (i) works to ensure connectivity between population ce…",
+   "impagency": "Provincial Decentralized Autonomous Government of Guayas",
+   "status": "Active",
+   "project_name": "Ecuador Guayas: Resilient Rural Roads",
+   "financers": [
+    {
+     "fincrname": "Borrower/Recipient",
+     "fincr_curr_amt": "250000",
+     "fincr_usd_amt": "250000",
+     "fincr_id": "BORR",
+     "fincr_curr_id": "USD",
+     "projectfinancialtype": "Local Contributor"
+    },
+    {
+     "fincrname": "International Bank for Reconstruction and Development",
+     "fincr_curr_amt": "100000000",
+     "fincr_usd_amt": "100000000",
+     "fincr_id": "IBRD",
+     "fincr_curr_id": "USD",
+     "projectfinancialtype": "World Bank Group"
+    }
+   ],
+   "curr_ida_commitment": "0"
+  },
+  "P132515": {
+   "id": "P132515",
+   "proj_id": "P132515",
    "countryshortname": "Peru",
-   "totalcommamt": "100,000,000",
+   "boardapprovaldate": "2015-12-11T00:00:00Z",
+   "curr_ibrd_commitment": "50000000",
+   "totalamt": "50000000",
+   "regionname": "Latin America and Caribbean",
+   "closingdate": "2023-12-31",
+   "project_abstract": "The objectives of the Support to the Subnational Transport Program Project for Peru are to: (a) facilitate sustainable road access of Peru’s rural populations to services, (b) reduce transport costs on rural roads linked to priority logistics corridors, and (c) strengthen decentralized road management. There are four components to the project, the first component being infrastructure for integrati…",
+   "impagency": "Provias Decentralizado",
+   "status": "Closed",
+   "project_name": "Support to the Subnational Transport Program Project",
+   "financers": [
+    {
+     "fincrname": "Borrower/Recipient",
+     "fincr_curr_amt": "4790000",
+     "fincr_usd_amt": "4790000",
+     "fincr_id": "BORR",
+     "fincr_curr_id": "USD  ",
+     "projectfinancialtype": "Local Contributor"
+    },
+    {
+     "fincrname": "International Bank for Reconstruction and Development",
+     "fincr_curr_amt": "50000000",
+     "fincr_usd_amt": "50000000",
+     "fincr_id": "IBRD",
+     "fincr_curr_id": "USD  ",
+     "projectfinancialtype": "World Bank Group"
+    }
+   ],
+   "curr_project_cost": "54790000",
+   "curr_ida_commitment": "0"
+  },
+  "P095570": {
+   "id": "P095570",
+   "proj_id": "P095570",
+   "countryshortname": "Peru",
+   "boardapprovaldate": "2006-12-19T00:00:00Z",
+   "curr_ibrd_commitment": "50000000",
+   "totalamt": "50000000",
+   "regionname": "Latin America and Caribbean",
+   "closingdate": "2013-12-31",
+   "project_abstract": "The objective of the Decentralized Rural Transport Project is to contribute to territorial development and to the fight against rural poverty in the Borrower's territory by improving access of rural households and entrepreneurs to goods, social services and income generating opportunities through reduced transport costs and better rural transport infrastructure. The project will include the follow…",
+   "status": "Closed",
+   "project_name": "Peru Decentralized Rural Transport Project",
+   "financers": [
+    {
+     "fincrname": "Borrower/Recipient",
+     "fincr_curr_amt": "0",
+     "fincr_usd_amt": "50000000",
+     "fincr_id": "BORR",
+     "fincr_curr_id": "     ",
+     "projectfinancialtype": "Local Contributor"
+    },
+    {
+     "fincrname": "Inter-American Development Bank",
+     "fincr_curr_amt": "0",
+     "fincr_usd_amt": "50000000",
+     "fincr_id": "IADB",
+     "fincr_curr_id": "     ",
+     "projectfinancialtype": "Multilateral Agency"
+    },
+    {
+     "fincrname": "International Bank for Reconstruction and Development",
+     "fincr_curr_amt": "0",
+     "fincr_usd_amt": "50000000",
+     "fincr_id": "IBRD",
+     "fincr_curr_id": "     ",
+     "projectfinancialtype": "World Bank Group"
+    }
+   ],
+   "curr_project_cost": "150000000",
+   "curr_ida_commitment": "0"
+  },
+  "P044601": {
+   "id": "P044601",
+   "proj_id": "P044601",
+   "countryshortname": "Peru",
    "boardapprovaldate": "2001-06-19T00:00:00Z",
-   "closingdate": "11/30/2006 12:00:00 AM",
-   "url": "https://projects.worldbank.org/en/projects-operations/project-detail/P044601",
-   "status": "Closed"
-  },
-  "P007077": {
-   "curr_project_cost": "58800000",
-   "curr_total_commitment": "40",
-   "id": "P007077",
+   "curr_ibrd_commitment": "50000000",
+   "totalamt": "50000000",
    "regionname": "Latin America and Caribbean",
-   "lendinginstr": "Specific Investment Loan",
-   "project_name": "Rural Roads Project",
-   "countryshortname": "Ecuador",
-   "totalcommamt": "40,000,000",
-   "boardapprovaldate": "2006-07-25T00:00:00Z",
-   "closingdate": "6/30/2011 12:00:00 AM",
-   "url": "https://projects.worldbank.org/en/projects-operations/project-detail/P007077",
-   "status": "Closed"
-  },
-  "P006773": {
-   "curr_total_commitment": "33",
-   "id": "P006773",
-   "regionname": "Latin America and Caribbean",
-   "lendinginstr": "Sector Investment and Maintenance Loan",
-   "project_name": "Rural Roads Project",
-   "countryshortname": "Colombia",
-   "totalcommamt": "33,000,000",
-   "boardapprovaldate": "1981-03-31T00:00:00Z",
-   "closingdate": "6/30/1986 12:00:00 AM",
-   "url": "https://projects.worldbank.org/en/projects-operations/project-detail/P006773",
-   "status": "Closed"
-  },
-  "P007115": {
-   "curr_project_cost": "112700000",
-   "curr_total_commitment": "84",
-   "id": "P007115",
-   "regionname": "Latin America and Caribbean",
-   "lendinginstr": "Specific Investment Loan",
-   "project_name": "Rural Development (PRONADER)",
-   "countryshortname": "Ecuador",
-   "totalcommamt": "84,000,000",
-   "boardapprovaldate": "1991-07-16T00:00:00Z",
-   "closingdate": "12/31/2000 12:00:00 AM",
-   "url": "https://projects.worldbank.org/en/projects-operations/project-detail/P007115",
-   "status": "Closed"
+   "closingdate": "2006-11-30",
+   "project_abstract": "The Second Rural Roads Project in Peru, will increase access to basic social services, and to economic, and income-generating activities, to help alleviate rural poverty. The components will: 1) finance roads rehabilitation, to improve accessibility to rural areas, and restore operating conditions along regional economic corridors. Unpaved primary, and secondary roads will be selected for rehabili…",
+   "status": "Closed",
+   "project_name": "SECOND RURAL ROADS PROJECT",
+   "financers": [
+    {
+     "fincrname": "Borrower/Recipient",
+     "fincr_curr_amt": "51000000",
+     "fincr_usd_amt": "51000000",
+     "fincr_id": "BORR",
+     "fincr_curr_id": "USD  ",
+     "projectfinancialtype": "Local Contributor"
+    },
+    {
+     "fincrname": "Inter-American Development Bank",
+     "fincr_curr_amt": "50000000",
+     "fincr_usd_amt": "50000000",
+     "fincr_id": "IADB",
+     "fincr_curr_id": "USD  ",
+     "projectfinancialtype": "Multilateral Agency"
+    },
+    {
+     "fincrname": "International Bank for Reconstruction and Development",
+     "fincr_curr_amt": "50000000",
+     "fincr_usd_amt": "50000000",
+     "fincr_id": "IBRD",
+     "fincr_curr_id": "USD  ",
+     "projectfinancialtype": "World Bank Group"
+    }
+   ],
+   "curr_project_cost": "151000000",
+   "curr_ida_commitment": "0"
   },
   "P037047": {
-   "curr_project_cost": "267000000",
-   "curr_total_commitment": "180",
    "id": "P037047",
-   "regionname": "Latin America and Caribbean",
-   "lendinginstr": "Sector Investment and Maintenance Loan",
-   "project_name": "Rural Road Rehabilitation and Maintenance Project",
+   "proj_id": "P037047",
    "countryshortname": "Peru",
-   "totalcommamt": "90,000,000",
    "boardapprovaldate": "1995-12-05T00:00:00Z",
-   "closingdate": "12/31/2000 12:00:00 AM",
-   "url": "https://projects.worldbank.org/en/projects-operations/project-detail/P037047",
-   "status": "Closed"
+   "curr_ibrd_commitment": "90000000",
+   "totalamt": "90000000",
+   "regionname": "Latin America and Caribbean",
+   "closingdate": "2000-12-31",
+   "project_abstract": "The overall purpose of the Rural Road Rehabilitation and Maintenance Project is to provide a well-integrated and reliable rural road system through rehabilitation and maintenance of rural roads and key links connecting to the primary road system. This will help alleviate rural poverty and raise living standards of rural communities through increased access to basic social and economic and income-g…",
+   "status": "Closed",
+   "project_name": "RURAL RDS. REHAB & M",
+   "financers": [
+    {
+     "fincrname": "Inter-American Development Bank",
+     "fincr_curr_amt": "0",
+     "fincr_usd_amt": "90000000",
+     "fincr_id": "IADB",
+     "fincr_curr_id": "     ",
+     "projectfinancialtype": "Multilateral Agency"
+    },
+    {
+     "fincrname": "International Bank for Reconstruction and Development",
+     "fincr_curr_amt": "0",
+     "fincr_usd_amt": "90000000",
+     "fincr_id": "IBRD",
+     "fincr_curr_id": "USD  ",
+     "projectfinancialtype": "World Bank Group"
+    }
+   ],
+   "curr_project_cost": "267000000",
+   "curr_ida_commitment": "0"
+  },
+  "P007984": {
+   "id": "P007984",
+   "proj_id": "P007984",
+   "countryshortname": "Peru",
+   "boardapprovaldate": "1984-03-27T00:00:00Z",
+   "regionname": "Latin America and Caribbean",
+   "project_abstract": "The objectives of this project, to be carried out in the central Peruvian jungle highlands east of Lima, are to improve productivity, income and living conditions for about 20,000 families. This includes 2,000 native Indian families in the area. Principal components of the project are: (i) provision of extension, credit and other agricultural support services, including marketing; (ii) improvement…",
+   "status": "Closed",
+   "project_name": "RURAL DEVT III",
+   "curr_project_cost": "0"
+  },
+  "P007979": {
+   "id": "P007979",
+   "proj_id": "P007979",
+   "countryshortname": "Peru",
+   "boardapprovaldate": "1982-12-14T00:00:00Z",
+   "regionname": "Latin America and Caribbean",
+   "project_abstract": "The objectives of this project -- which would be carried out in the Northeastern Peruvian jungle highlands near the Mayo Valley -- are to improve productivity, income and general living conditions for about 12,800 families, including 200 native Indian families. Principal components of the project would be: (i) provision of extension, credit, irrigation and other agricultural support services; (ii)…",
+   "status": "Closed",
+   "project_name": "ALTO MAYO RURAL DEVT",
+   "curr_project_cost": "0"
+  },
+  "P007964": {
+   "id": "P007964",
+   "proj_id": "P007964",
+   "countryshortname": "Peru",
+   "boardapprovaldate": "1980-03-18T00:00:00Z",
+   "regionname": "Latin America and Caribbean",
+   "project_abstract": "The objectives of this project, which would be carried out in the southern Peruvian altiplano near Puno, are to improve living conditions for the approximately 29,500 rural families in the project area now at or below the relative poverty level. Of these, 170,000 families participating directly in the agricultural development components would increase their agricultural and livestock production on…",
+   "status": "Closed",
+   "project_name": "PUNO RURAL DEVELOPME",
+   "curr_project_cost": "0"
+  },
+  "P007115": {
+   "id": "P007115",
+   "proj_id": "P007115",
+   "countryshortname": "Ecuador",
+   "boardapprovaldate": "1991-07-16T00:00:00Z",
+   "curr_ibrd_commitment": "84000000",
+   "totalamt": "84000000",
+   "regionname": "Latin America and Caribbean",
+   "closingdate": "2000-12-31",
+   "project_abstract": "The project was conceived as the first phase of a longer-term effort to reduce poverty and promote socio-economic development in selected rural areas. Its main components are to: (a) complete and rehabilitate six irrigation schemes, two flood control schemes and 43 existing water courses, which will irrigate an incremental area of about 26,000 ha; (b) improve adaptive research and extension servic…",
+   "status": "Closed",
+   "project_name": "Rural Development (PRONADER)",
+   "financers": [
+    {
+     "fincrname": "International Bank for Reconstruction and Development",
+     "fincr_curr_amt": "0",
+     "fincr_usd_amt": "84000000",
+     "fincr_id": "IBRD",
+     "fincr_curr_id": "USD  ",
+     "projectfinancialtype": "World Bank Group"
+    }
+   ],
+   "curr_project_cost": "112700000",
+   "curr_ida_commitment": "0"
+  },
+  "P007100": {
+   "id": "P007100",
+   "proj_id": "P007100",
+   "countryshortname": "Ecuador",
+   "boardapprovaldate": "1990-12-06T00:00:00Z",
+   "curr_ibrd_commitment": "59000000",
+   "totalamt": "118000000",
+   "regionname": "Latin America and Caribbean",
+   "closingdate": "2000-06-30",
+   "project_abstract": "The project aims to: (a) reduce the risk of rural and urban flooding; (b) improve health and living conditions in the area; (c) support agricultural and livestock development; and (d) protect and conserve the natural environment. The project provides flood control and drainage for a priority area of about 170,000 ha.  Principal investments consist of dikes, bypass channels, and secondary drainage …",
+   "status": "Closed",
+   "project_name": "Guayas Flood Control",
+   "financers": [
+    {
+     "fincrname": "IDA Credit",
+     "fincr_curr_amt": "0",
+     "fincr_usd_amt": "59000000",
+     "fincr_id": "IDA",
+     "fincr_curr_id": "     ",
+     "projectfinancialtype": "World Bank Group"
+    },
+    {
+     "fincrname": "International Bank for Reconstruction and Development",
+     "fincr_curr_amt": "0",
+     "fincr_usd_amt": "59000000",
+     "fincr_id": "IBRD",
+     "fincr_curr_id": "USD  ",
+     "projectfinancialtype": "World Bank Group"
+    },
+    {
+     "fincrname": "NETHERLANDS, Govt. of THE  (Except for MOFA/Min of Dev. Coop",
+     "fincr_curr_amt": "0",
+     "fincr_usd_amt": "2500000",
+     "fincr_id": "GNET",
+     "fincr_curr_id": "     ",
+     "projectfinancialtype": "Bilateral Agency"
+    }
+   ],
+   "curr_project_cost": "150000000",
+   "curr_ida_commitment": "59000000"
   }
  },
  "facets": {}
