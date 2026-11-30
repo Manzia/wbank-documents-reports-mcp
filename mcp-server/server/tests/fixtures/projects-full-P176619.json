@@ -1,0 +1,851 @@
+{
+ "rows": 1,
+ "os": "0",
+ "page": "1",
+ "total": "1",
+ "projects": {
+  "P176619": {
+   "id": "P176619",
+   "themev2_level1_exact": [
+    "FY17 - Environment and Natural Resource Management",
+    "FY17 - Environment and Natural Resource Management",
+    "FY17 - Environment and Natural Resource Management",
+    "FY17 - Human Development and Gender",
+    "FY17 - Private Sector Development",
+    "FY17 - Urban and Rural Development",
+    "FY17 - Urban and Rural Development"
+   ],
+   "themev2_level2_exact": [
+    "FY17 - Climate change",
+    "FY17 - Climate change",
+    "FY17 - Disaster Risk Management",
+    "FY17 - Disaster Risk Management",
+    "FY17 - Gender",
+    "FY17 - Public Private Partnerships",
+    "FY17 - Water Resource Management"
+   ],
+   "themev2_level3_exact": [
+    "FY17 - Adaptation",
+    "FY17 - Disaster Risk Reduction",
+    "FY17 - Flood and Drought Risk Management",
+    "FY17 - Mitigation",
+    "FY17 - Water Institutions, Policies and Reform"
+   ],
+   "proj_id": "P176619",
+   "countryshortname": "Jordan",
+   "boardapprovaldate": "2023-06-15T00:00:00Z",
+   "curr_ibrd_commitment": "200000000",
+   "grantamt": "100000000",
+   "totalamt": "200000000",
+   "regionname": "Middle East, North Africa, Afghanistan, and Pakistan",
+   "lendprojectcost": "300000000",
+   "closingdate": "2028-12-31",
+   "project_abstract": "The development objective of the Water Sector Efficiency Project for Jordan is to improve the efficiency of water services in Jordan. The project comprises of five components. The first component, sustainable non-revenue water reduction will focus on improving the efficiency of water supply services, through non-revenue water (NRW) reduction (commercial and technical) to improve water availability and revenues within the project areas. It consists of following sub-components: (i) improved service delivery and NRW reduction; (ii) modernized systems for sustaining NRW reduction; and (iii) community engagement to improve financial sustainability, collections efficiency, and demand control. The second component, increased energy efficiency (EE) and reduced energy supply costs will improve efficiency of the water sector by reducing energy used, costs and greenhouse gas (GHG) emissions by improving EE of existing water systems through pump and water equipment rehabilitation and replacement and installation of renewable energy (RE) systems. It consists of following sub-component: (i) improving energy efficiency in the existing water systems. The third component, water security measures to underpin efficiency improvements will support mechanisms to enable efficient and fair management of water resources, providing tools to adapt to the impacts of climate change. It consists of following sub-components: (i) strengthening drought management and water allocation systems; and (ii) safeguarding existing water storage. The fourth component, project management and implementation support will focus on project management required to implement this project and to strengthen systems for the planned series of projects (SOP). It consists of following sub-components: (i) project management and implementation support; and (ii) performance-based conditions (PBC) verification and audit support. The fifth component, contingency emergency response (CERC) with zero allocation will be created and made implementation-ready to allow the Government of Jordan (GOJ) to respond quickly in case of an eligible emergency.",
+   "borrower": "Hashemite Kingdom of Jordan",
+   "impagency": "Ministry of Planning and International Cooperation, Hashemite Kingdom of Jordan,Ministry of Water and Irrigation, Hashemite Kingdom of Jordan",
+   "sector_name": "FY17 - Irrigation and Drainage,FY17 - Public Administration - Water, Sanitation and Waste Management,FY17 - Water Supply",
+   "sector_percent": "17.0,75.0,8.0",
+   "sectorcode": "AI,WC,WF",
+   "major_sectors": [
+    {
+     "major_sector": {
+      "major_sector_code": "AX",
+      "major_sector_name": "FY17 - Agriculture, Fishing and Forestry",
+      "sectors": [
+       {
+        "sector_name": "FY17 - Irrigation and Drainage",
+        "sector_code": "AI",
+        "sector_percent": "8.0"
+       }
+      ]
+     }
+    },
+    {
+     "major_sector": {
+      "major_sector_code": "WX",
+      "major_sector_name": "FY17 - Water, Sanitation and Waste Management",
+      "sectors": [
+       {
+        "sector_name": "FY17 - Water Supply",
+        "sector_code": "WC",
+        "sector_percent": "75.0"
+       },
+       {
+        "sector_name": "FY17 - Public Administration - Water, Sanitation and Waste Management",
+        "sector_code": "WF",
+        "sector_percent": "17.0"
+       }
+      ]
+     }
+    }
+   ],
+   "idacommamt": "0",
+   "boardapprovaldate_exact": "2023-06-15",
+   "countryshortname_exact": "Jordan",
+   "regionname_exact": "Middle East, North Africa, Afghanistan, and Pakistan",
+   "borrower_exact": "Hashemite Kingdom of Jordan",
+   "impagency_exact": "Ministry of Planning and International Cooperation, Hashemite Kingdom of Jordan,Ministry of Water and Irrigation, Hashemite Kingdom of Jordan",
+   "sector_exact": "FY17 - Irrigation and Drainage,FY17 - Public Administration - Water, Sanitation and Waste Management,FY17 - Water Supply",
+   "sectorcode_exact": "AI,WC,WF",
+   "major_sector_name": "FY17 - Agriculture, Fishing and Forestry,FY17 - Water, Sanitation and Waste Management",
+   "major_sector_code": "AX,WX",
+   "indicators": [
+    {
+     "Name": "1.1 Water supply networks and distribution reservoirs rehabilitated or replaced as foundational work for NRW reduction",
+     "Type": "Intermediate Results Indicator",
+     "Subtype": null,
+     "Baseline": {
+      "Value": "0.00",
+      "Date": "2023-03-01T00:00:00Z",
+      "Comment": null
+     },
+     "Current": {
+      "Value": "0.00",
+      "Date": "2023-07-19T00:00:00Z",
+      "Comment": null
+     },
+     "Target": {
+      "Value": "1800.00",
+      "Date": "2028-05-31T00:00:00Z",
+      "Comment": null
+     }
+    },
+    {
+     "Name": "1.2 Utility performance improvement institutionalized",
+     "Type": "Intermediate Results Indicator",
+     "Subtype": null,
+     "Baseline": {
+      "Value": "No",
+      "Date": "2023-03-01T00:00:00Z",
+      "Comment": null
+     },
+     "Current": {
+      "Value": "No",
+      "Date": "2023-07-19T00:00:00Z",
+      "Comment": null
+     },
+     "Target": {
+      "Value": "Yes",
+      "Date": "2028-05-31T00:00:00Z",
+      "Comment": null
+     }
+    },
+    {
+     "Name": "1.3 Modernized and systematized NRW planning and monitoring",
+     "Type": "Intermediate Results Indicator",
+     "Subtype": null,
+     "Baseline": {
+      "Value": "No",
+      "Date": "2023-03-01T00:00:00Z",
+      "Comment": null
+     },
+     "Current": {
+      "Value": "No",
+      "Date": "2023-07-19T00:00:00Z",
+      "Comment": null
+     },
+     "Target": {
+      "Value": "Yes",
+      "Date": "2028-05-31T00:00:00Z",
+      "Comment": null
+     }
+    },
+    {
+     "Name": "1.4 District Metered Areas where foundations for NRW reduction are established",
+     "Type": "Intermediate Results Indicator",
+     "Subtype": null,
+     "Baseline": {
+      "Value": "0.00",
+      "Date": "2023-03-31T00:00:00Z",
+      "Comment": null
+     },
+     "Current": {
+      "Value": "0.00",
+      "Date": "2023-07-19T00:00:00Z",
+      "Comment": null
+     },
+     "Target": {
+      "Value": "180.00",
+      "Date": "2028-05-31T00:00:00Z",
+      "Comment": null
+     }
+    },
+    {
+     "Name": "1.5 Women certified as plumbers under the project interventions",
+     "Type": "Intermediate Results Indicator",
+     "Subtype": null,
+     "Baseline": {
+      "Value": "0.00",
+      "Date": "2023-03-31T00:00:00Z",
+      "Comment": null
+     },
+     "Current": {
+      "Value": "0.00",
+      "Date": "2023-07-19T00:00:00Z",
+      "Comment": null
+     },
+     "Target": {
+      "Value": "550.00",
+      "Date": "2028-05-31T00:00:00Z",
+      "Comment": null
+     }
+    },
+    {
+     "Name": "1.6 Customer feedback and willingness to pay surveys used to inform implementation of customer relationship management actions",
+     "Type": "Intermediate Results Indicator",
+     "Subtype": null,
+     "Baseline": {
+      "Value": "No",
+      "Date": "2023-03-31T00:00:00Z",
+      "Comment": null
+     },
+     "Current": {
+      "Value": "No",
+      "Date": "2023-07-19T00:00:00Z",
+      "Comment": null
+     },
+     "Target": {
+      "Value": "Yes",
+      "Date": "2028-05-31T00:00:00Z",
+      "Comment": null
+     }
+    },
+    {
+     "Name": "3.1  Drought monitor and water availability briefs (reports/bulletins) shared with relevant decision-makers on a monthly basis (reports per year)",
+     "Type": "Intermediate Results Indicator",
+     "Subtype": null,
+     "Baseline": {
+      "Value": "0.00",
+      "Date": "2023-03-01T00:00:00Z",
+      "Comment": null
+     },
+     "Current": {
+      "Value": "0.00",
+      "Date": "2023-07-19T00:00:00Z",
+      "Comment": null
+     },
+     "Target": {
+      "Value": "12.00",
+      "Date": "2028-05-31T00:00:00Z",
+      "Comment": null
+     }
+    },
+    {
+     "Name": "3.2 Annual water allocation plans (intersectoral) adopted",
+     "Type": "Intermediate Results Indicator",
+     "Subtype": null,
+     "Baseline": {
+      "Value": "0.00",
+      "Date": "2023-03-01T00:00:00Z",
+      "Comment": null
+     },
+     "Current": {
+      "Value": "0.00",
+      "Date": "2023-07-19T00:00:00Z",
+      "Comment": null
+     },
+     "Target": {
+      "Value": "3.00",
+      "Date": "2028-05-31T00:00:00Z",
+      "Comment": null
+     }
+    },
+    {
+     "Name": "3.3 Drought contingency plans developed for key sectors",
+     "Type": "Intermediate Results Indicator",
+     "Subtype": null,
+     "Baseline": {
+      "Value": "0.00",
+      "Date": "2023-03-01T00:00:00Z",
+      "Comment": null
+     },
+     "Current": {
+      "Value": "0.00",
+      "Date": "2023-07-19T00:00:00Z",
+      "Comment": null
+     },
+     "Target": {
+      "Value": "2.00",
+      "Date": "2028-05-31T00:00:00Z",
+      "Comment": null
+     }
+    },
+    {
+     "Name": "3.4 Dam rehabilitation assessments completed",
+     "Type": "Intermediate Results Indicator",
+     "Subtype": null,
+     "Baseline": {
+      "Value": "0.00",
+      "Date": "2023-03-01T00:00:00Z",
+      "Comment": null
+     },
+     "Current": {
+      "Value": "0.00",
+      "Date": "2023-07-19T00:00:00Z",
+      "Comment": null
+     },
+     "Target": {
+      "Value": "3.00",
+      "Date": "2028-05-31T00:00:00Z",
+      "Comment": null
+     }
+    },
+    {
+     "Name": "Beneficiaries with access to improved water services",
+     "Type": "PDO Indicator",
+     "Subtype": null,
+     "Baseline": {
+      "Value": "0.00",
+      "Date": "2023-03-01T00:00:00Z",
+      "Comment": null
+     },
+     "Current": {
+      "Value": "0.00",
+      "Date": "2023-07-19T00:00:00Z",
+      "Comment": null
+     },
+     "Target": {
+      "Value": "1600000.00",
+      "Date": "2028-05-31T00:00:00Z",
+      "Comment": null
+     }
+    },
+    {
+     "Name": "Direct project host community beneficiaries",
+     "Type": "PDO Indicator",
+     "Subtype": "Breakdown",
+     "Baseline": {
+      "Value": "0.00",
+      "Date": "2023-03-01T00:00:00Z",
+      "Comment": null
+     },
+     "Current": {
+      "Value": "0.00",
+      "Date": "2023-07-19T00:00:00Z",
+      "Comment": null
+     },
+     "Target": {
+      "Value": "480000.00",
+      "Date": "2028-05-31T00:00:00Z",
+      "Comment": null
+     }
+    },
+    {
+     "Name": "Direct project refugee beneficiaries",
+     "Type": "PDO Indicator",
+     "Subtype": "Breakdown",
+     "Baseline": {
+      "Value": "0.00",
+      "Date": "2023-03-01T00:00:00Z",
+      "Comment": null
+     },
+     "Current": {
+      "Value": "0.00",
+      "Date": "2023-07-19T00:00:00Z",
+      "Comment": null
+     },
+     "Target": {
+      "Value": "80000.00",
+      "Date": "2028-05-31T00:00:00Z",
+      "Comment": null
+     }
+    },
+    {
+     "Name": "Drought management system operationalized (# system component operationalized)",
+     "Type": "PDO Indicator",
+     "Subtype": null,
+     "Baseline": {
+      "Value": "0.00",
+      "Date": "2023-03-01T00:00:00Z",
+      "Comment": null
+     },
+     "Current": {
+      "Value": "0.00",
+      "Date": "2023-07-19T00:00:00Z",
+      "Comment": null
+     },
+     "Target": {
+      "Value": "4.00",
+      "Date": "2028-05-31T00:00:00Z",
+      "Comment": null
+     }
+    },
+    {
+     "Name": "Electricity use reduced (GWh/y)",
+     "Type": "PDO Indicator",
+     "Subtype": null,
+     "Baseline": {
+      "Value": "0.00",
+      "Date": "2023-03-01T00:00:00Z",
+      "Comment": null
+     },
+     "Current": {
+      "Value": "0.00",
+      "Date": "2023-07-19T00:00:00Z",
+      "Comment": null
+     },
+     "Target": {
+      "Value": "81.00",
+      "Date": "2028-05-31T00:00:00Z",
+      "Comment": null
+     }
+    },
+    {
+     "Name": "Net greenhouse gas (GHG) emissions",
+     "Type": "Intermediate Results Indicator",
+     "Subtype": null,
+     "Baseline": {
+      "Value": "0.00",
+      "Date": "2023-05-31T00:00:00Z",
+      "Comment": null
+     },
+     "Current": {
+      "Value": "0.00",
+      "Date": "2023-07-19T00:00:00Z",
+      "Comment": null
+     },
+     "Target": {
+      "Value": "41796.00",
+      "Date": "2028-11-30T00:00:00Z",
+      "Comment": null
+     }
+    },
+    {
+     "Name": "Volume of NRW reduction achieved through network replacement and rehabilitation works",
+     "Type": "PDO Indicator",
+     "Subtype": null,
+     "Baseline": {
+      "Value": "0.00",
+      "Date": "2023-03-01T00:00:00Z",
+      "Comment": null
+     },
+     "Current": {
+      "Value": "0.00",
+      "Date": "2023-07-19T00:00:00Z",
+      "Comment": null
+     },
+     "Target": {
+      "Value": "10000000.00",
+      "Date": "2028-11-30T00:00:00Z",
+      "Comment": null
+     }
+    },
+    {
+     "Name": "of which DMAs with high refugee populations / host communities",
+     "Type": "Intermediate Results Indicator",
+     "Subtype": "Breakdown",
+     "Baseline": {
+      "Value": "0.00",
+      "Date": "2023-03-01T00:00:00Z",
+      "Comment": null
+     },
+     "Current": {
+      "Value": "0.00",
+      "Date": "2023-07-19T00:00:00Z",
+      "Comment": null
+     },
+     "Target": {
+      "Value": "75.00",
+      "Date": "2028-05-31T00:00:00Z",
+      "Comment": null
+     }
+    },
+    {
+     "Name": "of which disabled",
+     "Type": "Intermediate Results Indicator",
+     "Subtype": "Breakdown",
+     "Baseline": {
+      "Value": "0.00",
+      "Date": "2023-03-31T00:00:00Z",
+      "Comment": null
+     },
+     "Current": {
+      "Value": "0.00",
+      "Date": "2023-07-19T00:00:00Z",
+      "Comment": null
+     },
+     "Target": {
+      "Value": "30.00",
+      "Date": "2028-05-31T00:00:00Z",
+      "Comment": null
+     }
+    },
+    {
+     "Name": "of which female",
+     "Type": "PDO Indicator",
+     "Subtype": "Breakdown",
+     "Baseline": {
+      "Value": "0.00",
+      "Date": "2023-03-01T00:00:00Z",
+      "Comment": null
+     },
+     "Current": {
+      "Value": "0.00",
+      "Date": "2023-07-19T00:00:00Z",
+      "Comment": null
+     },
+     "Target": {
+      "Value": "752000.00",
+      "Date": "2028-05-31T00:00:00Z",
+      "Comment": null
+     }
+    },
+    {
+     "Name": "of which female in host communities",
+     "Type": "PDO Indicator",
+     "Subtype": "Breakdown",
+     "Baseline": {
+      "Value": "0.00",
+      "Date": "2023-03-01T00:00:00Z",
+      "Comment": null
+     },
+     "Current": {
+      "Value": "0.00",
+      "Date": "2023-07-19T00:00:00Z",
+      "Comment": null
+     },
+     "Target": {
+      "Value": "225000.00",
+      "Date": "2028-05-31T00:00:00Z",
+      "Comment": null
+     }
+    },
+    {
+     "Name": "of which female refugee beneficiaries",
+     "Type": "PDO Indicator",
+     "Subtype": "Breakdown",
+     "Baseline": {
+      "Value": "0.00",
+      "Date": "2023-03-01T00:00:00Z",
+      "Comment": null
+     },
+     "Current": {
+      "Value": "0.00",
+      "Date": "2023-07-19T00:00:00Z",
+      "Comment": null
+     },
+     "Target": {
+      "Value": "40000.00",
+      "Date": "2028-05-31T00:00:00Z",
+      "Comment": null
+     }
+    },
+    {
+     "Name": "of which refugee",
+     "Type": "Intermediate Results Indicator",
+     "Subtype": "Breakdown",
+     "Baseline": {
+      "Value": "0.00",
+      "Date": "2023-03-31T00:00:00Z",
+      "Comment": null
+     },
+     "Current": {
+      "Value": "0.00",
+      "Date": "2023-07-19T00:00:00Z",
+      "Comment": null
+     },
+     "Target": {
+      "Value": "100.00",
+      "Date": "2028-05-31T00:00:00Z",
+      "Comment": null
+     }
+    },
+    {
+     "Name": "of which reported income generation as a result of plumber certification",
+     "Type": "Intermediate Results Indicator",
+     "Subtype": "Breakdown",
+     "Baseline": {
+      "Value": "0.00",
+      "Date": "2023-03-31T00:00:00Z",
+      "Comment": null
+     },
+     "Current": {
+      "Value": "0.00",
+      "Date": "2023-07-19T00:00:00Z",
+      "Comment": null
+     },
+     "Target": {
+      "Value": "60.00",
+      "Date": "2028-05-31T00:00:00Z",
+      "Comment": null
+     }
+    }
+   ],
+   "countrycode": [
+    "JO"
+   ],
+   "status": "Active",
+   "status_exact": [
+    "Active"
+   ],
+   "mjsector": "FY17 - Irrigation and Drainage,FY17 - Public Administration - Water, Sanitation and Waste Management,FY17 - Water Supply",
+   "mjsector_exact": [
+    "FY17 - Irrigation and Drainage",
+    "FY17 - Public Administration - Water, Sanitation and Waste Management",
+    "FY17 - Water Supply"
+   ],
+   "theme": "FY17 - Adaptation,FY17 - Climate change,FY17 - Disaster Risk Management,FY17 - Disaster Risk Reduction,FY17 - Environment and Natural Resource Management,FY17 - Flood and Drought Risk Management,FY17 - Gender,FY17 - Human Development and Gender,FY17 - Mitigation,FY17 - Private Sector Development,FY17 - Public Private Partnerships,FY17 - Urban and Rural Development,FY17 - Water Institutions, Policies and Reform,FY17 - Water Resource Management",
+   "pdo": "The project development objective (PDO) is to improve the efficiency of water services in Jordan",
+   "regionhomepageurl": "http://www.worldbank.org/menaap",
+   "themecode": "20,23,60,61,70,75,752,754,80,81,811,812,85,851",
+   "theme_exact": [
+    "FY17 - Adaptation",
+    "FY17 - Climate change",
+    "FY17 - Disaster Risk Management",
+    "FY17 - Disaster Risk Reduction",
+    "FY17 - Environment and Natural Resource Management",
+    "FY17 - Flood and Drought Risk Management",
+    "FY17 - Gender",
+    "FY17 - Human Development and Gender",
+    "FY17 - Mitigation",
+    "FY17 - Private Sector Development",
+    "FY17 - Public Private Partnerships",
+    "FY17 - Urban and Rural Development",
+    "FY17 - Water Institutions, Policies and Reform",
+    "FY17 - Water Resource Management"
+   ],
+   "themecode_exact": [
+    "20",
+    "23",
+    "60",
+    "61",
+    "70",
+    "75",
+    "752",
+    "754",
+    "80",
+    "81",
+    "811",
+    "812",
+    "85",
+    "851"
+   ],
+   "p2a_updated_date": "2023-06-16",
+   "p2a_flag": "Y",
+   "prodline_exact": "PE",
+   "project_name": "Jordan Water Sector Efficiency Project",
+   "isr_ratings": [
+    {
+     "name": "Financial Management",
+     "code": "18",
+     "isr_date": "2026-06-15",
+     "value": "Satisfactory"
+    },
+    {
+     "name": "Financial Management",
+     "code": "18",
+     "isr_date": "2026-06-15",
+     "value": "Satisfactory"
+    },
+    {
+     "name": "Monitoring and Evaluation",
+     "code": "125",
+     "isr_date": "2026-06-15",
+     "value": "Moderately Satisfactory"
+    },
+    {
+     "name": "Monitoring and Evaluation",
+     "code": "125",
+     "isr_date": "2026-06-15",
+     "value": "Moderately Satisfactory"
+    },
+    {
+     "name": "Overall Implementation Progress (IP)",
+     "code": "10",
+     "isr_date": "2026-06-15",
+     "value": "Moderately Satisfactory"
+    },
+    {
+     "name": "Overall Implementation Progress (IP)",
+     "code": "10",
+     "isr_date": "2026-06-15",
+     "value": "Moderately Unsatisfactory"
+    },
+    {
+     "name": "Procurement",
+     "code": "27",
+     "isr_date": "2026-06-15",
+     "value": "Moderately Satisfactory"
+    },
+    {
+     "name": "Procurement",
+     "code": "27",
+     "isr_date": "2026-06-15",
+     "value": "Moderately Satisfactory"
+    },
+    {
+     "name": "Progress towards achievement of PDO",
+     "code": "5",
+     "isr_date": "2026-06-15",
+     "value": "Moderately Satisfactory"
+    },
+    {
+     "name": "Progress towards achievement of PDO",
+     "code": "5",
+     "isr_date": "2026-06-15",
+     "value": "Moderately Satisfactory"
+    },
+    {
+     "name": "Project Management",
+     "code": "20",
+     "isr_date": "2026-06-15",
+     "value": "Moderately Satisfactory"
+    },
+    {
+     "name": "Project Management",
+     "code": "20",
+     "isr_date": "2026-06-15",
+     "value": "Moderately Satisfactory"
+    }
+   ],
+   "financers": [
+    {
+     "fincrname": "Concessional Financing Facility",
+     "fincr_curr_amt": "50000000",
+     "fincr_usd_amt": "50000000",
+     "fincr_id": "CFF",
+     "fincr_curr_id": "USD  ",
+     "projectfinancialtype": "Trust Funds"
+    },
+    {
+     "fincrname": "FRANCE: French Agency for Development",
+     "fincr_curr_amt": "50000000",
+     "fincr_usd_amt": "50000000",
+     "fincr_id": "FRDE",
+     "fincr_curr_id": "USD  ",
+     "projectfinancialtype": "Bilateral Agency"
+    },
+    {
+     "fincrname": "International Bank for Reconstruction and Development",
+     "fincr_curr_amt": "200000000",
+     "fincr_usd_amt": "200000000",
+     "fincr_id": "IBRD",
+     "fincr_curr_id": "USD  ",
+     "projectfinancialtype": "World Bank Group"
+    }
+   ],
+   "fiscalyear": "2023",
+   "cons_serv_reqd_ind": "TBD",
+   "countryname": "Hashemite Kingdom of Jordan",
+   "projectfinancialtype": [
+    "Grants",
+    "IBRD",
+    "Other"
+   ],
+   "projectfinancialtype_exact": "Grants,IBRD,Other",
+   "proj_last_upd_date": "2024-02-09T00:00:00Z",
+   "curr_project_cost": "300000000",
+   "last_stage_reached_name": "Board Approved",
+   "cons_serv_reqd_ind_exact": "TBD",
+   "curr_total_commitment": "300000000",
+   "esrc_ovrl_risk_rate": "S",
+   "esrc_ovrl_risk_rate_exact": "S",
+   "countryhomepageurl": "http://www.worldbank.org/en/country/jordan",
+   "curr_ida_commitment": "0",
+   "projid_id_display": "P176619",
+   "public_disclosure_date": "2022-07-28",
+   "loan_effective_date": "2023-11-07",
+   "theme_list": [
+    {
+     "name": "FY17 - Environment and Natural Resource Management",
+     "code": "80",
+     "seqno": "1",
+     "percent": "42",
+     "theme2": [
+      {
+       "name": "FY17 - Climate change",
+       "code": "81",
+       "seqno": "2",
+       "percent": "42",
+       "theme3": [
+        {
+         "name": "FY17 - Adaptation",
+         "code": "812",
+         "seqno": "3",
+         "percent": "19"
+        },
+        {
+         "name": "FY17 - Mitigation",
+         "code": "811",
+         "seqno": "3",
+         "percent": "23"
+        }
+       ]
+      },
+      {
+       "name": "FY17 - Water Resource Management",
+       "code": "85",
+       "seqno": "2",
+       "percent": "17",
+       "theme3": [
+        {
+         "name": "FY17 - Water Institutions, Policies and Reform",
+         "code": "851",
+         "seqno": "3",
+         "percent": "17"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "FY17 - Human Development and Gender",
+     "code": "60",
+     "seqno": "1",
+     "percent": "5",
+     "theme2": [
+      {
+       "name": "FY17 - Gender",
+       "code": "61",
+       "seqno": "2",
+       "percent": "5"
+      }
+     ]
+    },
+    {
+     "name": "FY17 - Private Sector Development",
+     "code": "20",
+     "seqno": "1",
+     "percent": "55",
+     "theme2": [
+      {
+       "name": "FY17 - Public Private Partnerships",
+       "code": "23",
+       "seqno": "2",
+       "percent": "55"
+      }
+     ]
+    },
+    {
+     "name": "FY17 - Urban and Rural Development",
+     "code": "70",
+     "seqno": "1",
+     "percent": "10",
+     "theme2": [
+      {
+       "name": "FY17 - Disaster Risk Management",
+       "code": "75",
+       "seqno": "2",
+       "percent": "10",
+       "theme3": [
+        {
+         "name": "FY17 - Disaster Risk Reduction",
+         "code": "752",
+         "seqno": "3",
+         "percent": "10"
+        },
+        {
+         "name": "FY17 - Flood and Drought Risk Management",
+         "code": "754",
+         "seqno": "3",
+         "percent": "10"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "facets": {}
+}

@@ -1,12 +1,15 @@
 import { describe, expect, it } from '@jest/globals';
 import { UpstreamError } from '../../../src/upstream/errors';
 import {
+    amount,
     normaliseDate,
     normaliseDocument,
     normaliseFacets,
     normaliseProject,
     parseProjectsResponse,
     parseWdsResponse,
+    projectFinancing,
+    projectPage,
 } from '../../../src/upstream/normalise';
 import { fixture } from './fake-fetch';
 
@@ -76,9 +79,78 @@ describe('Projects records', () => {
             fileUrl: null,
             approvalDate: '2013-06-18',
             closingDate: '2025-05-31',
-            fields: expect.objectContaining({ totalcommamt: '174,940,000', curr_project_cost: '146060000' }),
+            fields: expect.objectContaining({ totalamt: '111320000', curr_ida_commitment: '111320000' }),
         });
-        expect(normaliseProject({ projectid: 'P1' }).title).toBe('Project P1');
+        expect(normaliseProject({ proj_id: 'P1' }).title).toBe('Project P1');
+    });
+
+    it('get a project page built only from a valid project ID', () => {
+        expect(projectPage('P504400')).toBe(
+            'https://projects.worldbank.org/en/projects-operations/project-detail/P504400',
+        );
+        for (const id of [null, 'P1', 'P504400/../x', 'https://example.com']) expect(projectPage(id)).toBeNull();
+        expect(normaliseProject({ id: 'X1', url: 'https://example.com' }).recordUrl).toBeNull();
+    });
+});
+
+describe('project amounts (MCP-160)', () => {
+    const full = (id: string) => (load(`projects-full-${id}.json`) as { projects: Record<string, never> }).projects[id];
+
+    it('keep the World Bank commitment apart from co-financing, trust funds and cost (P176619, Q3-02)', () => {
+        const plan = projectFinancing(full('P176619'));
+        expect(plan).toMatchObject({ bank: 200e6, ibrd: 200e6, ida: 0, cofinancing: 100e6, cost: 300e6 });
+        expect(plan.financiers).toEqual([
+            { name: 'Concessional Financing Facility', type: 'Trust Funds', kind: 'cofinancing', amount: 50e6 },
+            {
+                name: 'FRANCE: French Agency for Development',
+                type: 'Bilateral Agency',
+                kind: 'cofinancing',
+                amount: 50e6,
+            },
+            {
+                name: 'International Bank for Reconstruction and Development',
+                type: 'World Bank Group',
+                kind: 'bank',
+                amount: 200e6,
+            },
+        ]);
+    });
+
+    it('never count grantamt or curr_total_commitment as World Bank money (P176374, Q4-09)', () => {
+        const record = full('P176374') as Record<string, string>;
+        expect(record).toMatchObject({ grantamt: '43000000', curr_total_commitment: '543000000' });
+        const plan = projectFinancing(record);
+        expect(plan).toMatchObject({ bank: 500e6, ida: 500e6, cofinancing: 43e6, proposed: false });
+        expect(plan.financiers.map((f) => [f.name, f.kind])).toEqual([
+            ['Borrower/Recipient', 'borrower'],
+            ['IDA Credit', 'bank'],
+            ['International Fund for Agriculture Development', 'cofinancing'],
+        ]);
+    });
+
+    it('mark a pipeline project as proposed, and fall back to totalamt', () => {
+        expect(projectFinancing(full('P508686'))).toMatchObject({ bank: 322e6, proposed: true });
+        expect(projectFinancing({ totalamt: '1,500,000', status: 'Active' })).toMatchObject({
+            bank: 1.5e6,
+            ibrd: null,
+            cofinancing: null,
+            cost: null,
+        });
+        const group = projectFinancing({
+            financers: [
+                { fincrname: 'International Finance Corporation (IFC)', projectfinancialtype: 'World Bank Group' },
+                { fincrname: 'IDA Grant', projectfinancialtype: 'World Bank Group', fincr_usd_amt: '5' },
+                { fincrname: '', projectfinancialtype: 'Trust Funds' },
+                'junk',
+            ],
+        });
+        expect(group.financiers).toEqual([
+            { name: 'International Finance Corporation (IFC)', type: 'World Bank Group', kind: 'group', amount: null },
+            { name: 'IDA Grant', type: 'World Bank Group', kind: 'bank', amount: 5 },
+        ]);
+        expect(group).toMatchObject({ bank: null, cofinancing: null });
+        expect(amount('-3')).toBeNull();
+        expect(amount(['7'])).toBe(7);
     });
 });
 
@@ -92,10 +164,10 @@ describe('facets', () => {
         const projects = parseProjectsResponse(load('projects-facet-status.json'));
         expect(projects.records).toEqual([]);
         expect(projects.facets.status_exact).toEqual([
-            { name: 'Closed', count: 14602 },
-            { name: 'Active', count: 2666 },
-            { name: 'Dropped', count: 1909 },
-            { name: 'Pipeline', count: 700 },
+            { name: 'Closed', count: 18333 },
+            { name: 'Dropped', count: 6911 },
+            { name: 'Active', count: 2658 },
+            { name: 'Pipeline', count: 373 },
         ]);
         expect(parseProjectsResponse(load('projects-facet-regionname.json')).facets.regionname_exact).toHaveLength(9);
     });

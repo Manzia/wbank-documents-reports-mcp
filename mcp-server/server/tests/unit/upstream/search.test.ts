@@ -72,7 +72,7 @@ describe('searchProjects', () => {
         const result = await searchProjects(upstream, { id: 'P117635', fl: '*' });
         expect(result.records[0]).toMatchObject({ projectId: 'P117635', closingDate: '2025-05-31' });
         expect(result.query.urls[0]).toBe(
-            'https://search.worldbank.org/api/v2/projects?format=json&id=P117635&fl=*&rows=10&os=0',
+            'https://search.worldbank.org/api/v3/projects?format=json&id=P117635&fl=*&rows=10&os=0',
         );
     });
 

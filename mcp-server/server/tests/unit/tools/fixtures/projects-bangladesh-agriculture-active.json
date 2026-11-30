@@ -2,185 +2,197 @@
  "rows": 100,
  "os": "0",
  "page": "1",
- "total": "12",
+ "total": "6",
  "projects": {
-  "P161534": {
-   "curr_project_cost": "155310000",
-   "curr_total_commitment": "120",
-   "id": "P161534",
-   "regionname": "South Asia",
-   "lendinginstr": "Investment Project Financing",
-   "project_name": "Climate-Smart Agriculture and Water Management Project",
-   "impagency": "Department of Fisheries, Department of Agricultural Extension, Bangladesh Water Development Board",
+  "P517487": {
+   "id": "P517487",
+   "proj_id": "P517487",
    "countryshortname": "Bangladesh",
-   "totalcommamt": "120,000,000",
-   "boardapprovaldate": "2021-03-09T00:00:00Z",
-   "closingdate": "6/30/2026 12:00:00 AM",
-   "url": "https://projects.worldbank.org/en/projects-operations/project-detail/P161534",
-   "status": "Active"
+   "boardapprovaldate": "2026-06-26T00:00:00Z",
+   "curr_ibrd_commitment": "0",
+   "totalamt": "300000000",
+   "regionname": "South Asia",
+   "closingdate": "2027-06-30",
+   "impagency": "Finance Division within the Ministry of Finance",
+   "status": "Active",
+   "project_name": "Emergency Support for Food Security",
+   "financers": [
+    {
+     "fincrname": "IDA Credit",
+     "fincr_curr_amt": "300000000",
+     "fincr_usd_amt": "300000000",
+     "fincr_id": "IDA",
+     "fincr_curr_id": "USD",
+     "projectfinancialtype": "World Bank Group"
+    }
+   ],
+   "curr_project_cost": "300000000",
+   "curr_ida_commitment": "300000000"
   },
-  "P161246": {
-   "curr_project_cost": "578660000",
-   "curr_total_commitment": "500",
-   "id": "P161246",
-   "regionname": "South Asia",
-   "lendinginstr": "Investment Project Financing",
-   "project_name": "Livestock and Dairy Development Project",
-   "impagency": "Department of Livestock Services",
+  "P508058": {
+   "id": "P508058",
+   "proj_id": "P508058",
    "countryshortname": "Bangladesh",
-   "totalcommamt": "500,000,000",
-   "boardapprovaldate": "2018-12-06T00:00:00Z",
-   "closingdate": "7/31/2025 12:00:00 AM",
-   "url": "https://projects.worldbank.org/en/projects-operations/project-detail/P161246",
-   "status": "Active"
+   "boardapprovaldate": "2025-05-14T00:00:00Z",
+   "curr_ibrd_commitment": "0",
+   "totalamt": "270000000",
+   "regionname": "South Asia",
+   "closingdate": "2030-12-31",
+   "project_abstract": "The proposed Bangladesh Sustainable Recovery, Emergency Preparedness and Response Project (B-STRONG) aims to address recovery and reconstruction needs as well as strengthen disaster resilience of the country, following a Building Back Better approach. Component 1 on People Centric Resilient Infrastructure will support affected and vulnerable communities through the resilient reconstruction of basi…",
+   "impagency": "Bangladesh Water Development Board (Ministry of Water Resources),Department of Agricultural Extension (Ministry of Agriculture),Department of Disaster Management (Ministry of Disaster Management and Relief),Local Government Engineering Department (Local Government Division, Ministry of Local Government, Rural Development and Co-operatives),Social Development Foundation (Financial Institutions Division, Ministry of Finance)",
+   "status": "Active",
+   "project_name": "Bangladesh Sustainable Recovery, Emergency Preparedness and Response Project",
+   "financers": [
+    {
+     "fincrname": "Borrower/Recipient",
+     "fincr_curr_amt": "5000000",
+     "fincr_usd_amt": "5000000",
+     "fincr_id": "BORR",
+     "fincr_curr_id": "USD",
+     "projectfinancialtype": "Local Contributor"
+    },
+    {
+     "fincrname": "IDA Credit",
+     "fincr_curr_amt": "270000000",
+     "fincr_usd_amt": "270000000",
+     "fincr_id": "IDA",
+     "fincr_curr_id": "USD",
+     "projectfinancialtype": "World Bank Group"
+    }
+   ],
+   "curr_ida_commitment": "270000000"
   },
-  "P161568": {
-   "curr_project_cost": "281600000",
-   "curr_total_commitment": "240",
-   "id": "P161568",
-   "regionname": "South Asia",
-   "lendinginstr": "Investment Project Financing",
-   "project_name": "Bangladesh Sustainable Coastal and Marine Fisheries",
-   "impagency": "Social Development Foundation, Bangladesh Fisheries Research Institute, Department of Fisheries",
+  "P506770": {
+   "id": "P506770",
+   "proj_id": "P506770",
    "countryshortname": "Bangladesh",
-   "totalcommamt": "240,000,000",
-   "boardapprovaldate": "2018-10-05T00:00:00Z",
-   "closingdate": "6/30/2025 12:00:00 AM",
-   "url": "https://projects.worldbank.org/en/projects-operations/project-detail/P161568",
-   "status": "Active"
-  },
-  "P120583": {
-   "curr_project_cost": "210500000",
-   "curr_total_commitment": "210",
-   "id": "P120583",
+   "boardapprovaldate": "2026-02-10T00:00:00Z",
+   "curr_ibrd_commitment": "0",
+   "totalamt": "370000000",
    "regionname": "South Asia",
-   "lendinginstr": "Investment Project Financing",
-   "project_name": "Bangladesh Modern Food Storage Facilities Project",
-   "impagency": "Directorate General of Food, Ministry of Food",
-   "countryshortname": "Bangladesh",
-   "totalcommamt": "210,000,000",
-   "boardapprovaldate": "2013-12-30T00:00:00Z",
-   "closingdate": "12/31/2024 12:00:00 AM",
-   "url": "https://projects.worldbank.org/en/projects-operations/project-detail/P120583",
-   "status": "Active"
-  },
-  "P161996": {
-   "curr_project_cost": "178900000",
-   "curr_total_commitment": "175",
-   "id": "P161996",
-   "regionname": "South Asia",
-   "lendinginstr": "Investment Project Financing",
-   "project_name": "Sustainable Forests & Livelihoods (SUFAL) Project",
-   "impagency": "Bangladesh Forest Department (BFD), Public Works Department, Ministry of Housing and Public Works, Bangladesh National Herbarium, Bangladesh Forest Research Institute",
-   "countryshortname": "Bangladesh",
-   "totalcommamt": "175,000,000",
-   "boardapprovaldate": "2018-10-05T00:00:00Z",
-   "closingdate": "6/30/2025 12:00:00 AM",
-   "url": "https://projects.worldbank.org/en/projects-operations/project-detail/P161996",
-   "status": "Active"
-  },
-  "P175820": {
-   "curr_project_cost": "341000000",
-   "curr_total_commitment": "300",
-   "id": "P175820",
-   "regionname": "South Asia",
-   "lendinginstr": "Investment Project Financing",
-   "project_name": "Resilience, Entrepreneurship and Livelihood Improvement Project",
-   "impagency": "Social Development Foundation",
-   "countryshortname": "Bangladesh",
-   "totalcommamt": "300,000,000",
-   "boardapprovaldate": "2021-05-20T00:00:00Z",
-   "closingdate": "5/28/2026 12:00:00 AM",
-   "url": "https://projects.worldbank.org/en/projects-operations/project-detail/P175820",
-   "status": "Active"
-  },
-  "P168484": {
-   "curr_project_cost": "209650000",
-   "curr_total_commitment": "202",
-   "id": "P168484",
-   "regionname": "South Asia",
-   "lendinginstr": "Investment Project Financing",
-   "project_name": "Additional Financing For Modern Food Storage Facilities Project",
-   "impagency": "Directorate General of Food, Ministry of Food",
-   "countryshortname": "Bangladesh",
-   "totalcommamt": "202,000,000",
-   "boardapprovaldate": "2020-07-31T00:00:00Z",
-   "url": "https://projects.worldbank.org/en/projects-operations/project-detail/P168484",
-   "status": "Active"
-  },
-  "P176374": {
-   "curr_project_cost": "4573000000",
-   "curr_total_commitment": "543",
-   "id": "P176374",
-   "regionname": "South Asia",
-   "lendinginstr": "Program-for-Results Financing",
-   "project_name": "Program on Agricultural and Rural Transformation for Nutrition, Entrepreneurship, and Resilience in Bangladesh(PARTNER)",
-   "impagency": "Barind Multipurpose Development Authority, Bangladesh Agricultural Research Council, Bangladesh Rice Research Institute, Bangladesh Agricultural Development Corporation, Department of Agricultural Extension, Department of Agricultural Marketing, Bangladesh Agricultural Research Institute, Ministry of Agriculture",
-   "countryshortname": "Bangladesh",
-   "totalcommamt": "543,000,000",
-   "boardapprovaldate": "2023-04-27T00:00:00Z",
-   "closingdate": "12/31/2028 12:00:00 AM",
-   "url": "https://projects.worldbank.org/en/projects-operations/project-detail/P176374",
-   "status": "Active"
+   "closingdate": "2032-06-30",
+   "project_abstract": "The Program includes two results areas: Results Area 1: Strengthen institutions, planning, and financing. This RA will strengthen the institutional framework, capacities and systems at local level (CCs, Municipalities) for addressing key urban sources of water pollution. Results Area 2: Reduce urban pollution. This RA will support city corporations (CCs) and DWASA in improving the coverage and qua…",
+   "impagency": " Dhaka South City Corporation,Bangladesh Water Development Board,Department of Environment,Dhaka North City Corporation,Dhaka Water Supply And Sewerage Authority,Local Government Division,Ministry of Environment, Forest and Climate Change,Ministry of Local Government, Rural Development and Cooperatives,Ministry of Water Resources,Narayanganj City Corporation,Water Resources Planning Organisation",
+   "status": "Active",
+   "project_name": "Metro Dhaka Water Security and Resilience Program",
+   "financers": [
+    {
+     "fincrname": "Borrower/Recipient",
+     "fincr_curr_amt": "26000000",
+     "fincr_usd_amt": "26000000",
+     "fincr_id": "BORR",
+     "fincr_curr_id": "USD",
+     "projectfinancialtype": "Local Contributor"
+    },
+    {
+     "fincrname": "IDA Credit",
+     "fincr_curr_amt": "370000000",
+     "fincr_usd_amt": "370000000",
+     "fincr_id": "IDA",
+     "fincr_curr_id": "USD",
+     "projectfinancialtype": "World Bank Group"
+    }
+   ],
+   "curr_project_cost": "406000000",
+   "curr_ida_commitment": "370000000"
   },
   "P181563": {
-   "curr_project_cost": "14500000",
-   "curr_total_commitment": "0",
    "id": "P181563",
+   "proj_id": "P181563",
+   "countryshortname": "Bangladesh",
+   "boardapprovaldate": "2024-06-28T00:00:00Z",
    "regionname": "South Asia",
-   "lendinginstr": "Investment Project Financing",
+   "closingdate": "2027-09-30",
+   "project_abstract": "The project will contribute to informing future policy repurposing of agricultural public expenditure and support towards a more sustainable and efficient agricultural production system. It will do so in two main ways: (i) under Component 1, the project will provide additional resources for the implementation of the e-voucher pilot planned under DLI 5 of PARTNER to enrich its design, content, and …",
+   "impagency": "Department of Agricultural Extension,Ministry of Agriculture",
+   "status": "Active",
    "project_name": "Technical Assistance for Repurposing of Agricultural Public Support Towards a Sustainable Food System Transformation in Bangladesh",
-   "impagency": "Department of Agricultural Extension, Ministry of Agriculture",
-   "countryshortname": "Bangladesh",
-   "totalcommamt": "0",
-   "closingdate": "9/30/2027 12:00:00 AM",
-   "url": "https://projects.worldbank.org/en/projects-operations/project-detail/P181563",
-   "status": "Active"
+   "financers": [
+    {
+     "fincrname": "FoodSystems2030 Umbrella Program",
+     "fincr_curr_amt": "14500000",
+     "fincr_usd_amt": "14500000",
+     "fincr_id": "FSUL",
+     "fincr_curr_id": "USD",
+     "projectfinancialtype": "Trust Funds"
+    }
+   ],
+   "curr_project_cost": "14500000"
   },
-  "P178985": {
-   "curr_project_cost": "600000000",
-   "curr_total_commitment": "400",
-   "id": "P178985",
-   "regionname": "South Asia",
-   "lendinginstr": "Investment Project Financing",
-   "project_name": "Bangladesh Resilient Urban and Territorial Development Project",
-   "impagency": "Local Government Engineering Department, Ministry of Local Government, Rural Development and Coopera",
+  "P176374": {
+   "id": "P176374",
+   "proj_id": "P176374",
    "countryshortname": "Bangladesh",
-   "totalcommamt": "400,000,000",
-   "boardapprovaldate": "2024-06-21T00:00:00Z",
-   "closingdate": "10/31/2030 12:00:00 AM",
-   "url": "https://projects.worldbank.org/en/projects-operations/project-detail/P178985",
-   "status": "Active"
+   "boardapprovaldate": "2023-04-27T00:00:00Z",
+   "curr_ibrd_commitment": "0",
+   "totalamt": "500000000",
+   "regionname": "South Asia",
+   "closingdate": "2028-12-31",
+   "impagency": "Bangladesh Agricultural Development Corporation,Bangladesh Agricultural Research Council,Bangladesh Agricultural Research Institute,Bangladesh Rice Research Institute,Barind Multipurpose Development Authority,Department of Agricultural Extension,Department of Agricultural Marketing,Ministry of Agriculture",
+   "status": "Active",
+   "project_name": "Program on Agricultural and Rural Transformation for Nutrition, Entrepreneurship, and Resilience in Bangladesh(PARTNER)",
+   "financers": [
+    {
+     "fincrname": "Borrower/Recipient",
+     "fincr_curr_amt": "800000000",
+     "fincr_usd_amt": "800000000",
+     "fincr_id": "BORR",
+     "fincr_curr_id": "USD  ",
+     "projectfinancialtype": "Local Contributor"
+    },
+    {
+     "fincrname": "IDA Credit",
+     "fincr_curr_amt": "500000000",
+     "fincr_usd_amt": "500000000",
+     "fincr_id": "IDA",
+     "fincr_curr_id": "USD  ",
+     "projectfinancialtype": "World Bank Group"
+    },
+    {
+     "fincrname": "International Fund for Agriculture Development",
+     "fincr_curr_amt": "43000000",
+     "fincr_usd_amt": "43000000",
+     "fincr_id": "IFAD",
+     "fincr_curr_id": "USD  ",
+     "projectfinancialtype": "Multilateral Agency"
+    }
+   ],
+   "curr_project_cost": "1343000060",
+   "curr_ida_commitment": "500000000"
   },
-  "P161928": {
-   "curr_project_cost": "480400000",
-   "curr_total_commitment": "340.4",
-   "id": "P161928",
-   "regionname": "South Asia",
-   "lendinginstr": "Program-for-Results Financing",
-   "project_name": "Operation for Supporting Rural Bridges (SupRB)",
-   "impagency": "Local Government Engineering Department",
+  "P161534": {
+   "id": "P161534",
+   "proj_id": "P161534",
    "countryshortname": "Bangladesh",
-   "totalcommamt": "425,000,000",
-   "boardapprovaldate": "2018-10-25T00:00:00Z",
-   "closingdate": "6/30/2025 12:00:00 AM",
-   "url": "https://projects.worldbank.org/en/projects-operations/project-detail/P161928",
-   "status": "Active"
-  },
-  "P172499": {
-   "curr_project_cost": "138200000",
-   "curr_total_commitment": "108",
-   "id": "P172499",
+   "boardapprovaldate": "2021-03-09T00:00:00Z",
+   "curr_ibrd_commitment": "0",
+   "totalamt": "75670000",
    "regionname": "South Asia",
-   "lendinginstr": "Investment Project Financing",
-   "project_name": "Jamuna River Sustainable Management Project 1",
-   "impagency": "Bangladesh Inland Water Transport Authority (BIWTA), Ministry of Shipping (MoS), Insurance Development and Regulatory Authority (IDRA), Ministry of Finance (MoF), Bangladesh Water Development Board (BWDB), Ministry of Water Resources (MoWR)",
-   "countryshortname": "Bangladesh",
-   "totalcommamt": "108,000,000",
-   "boardapprovaldate": "2023-09-19T00:00:00Z",
-   "closingdate": "12/31/2028 12:00:00 AM",
-   "url": "https://projects.worldbank.org/en/projects-operations/project-detail/P172499",
-   "status": "Active"
+   "closingdate": "2027-06-30",
+   "project_abstract": "The development objective of the Climate-Smart Agriculture and Water Management Project for Bangladesh is to enhance climate resilience and productivity of irrigated agriculture and fisheries in targeted schemes. The project comprises of four components. The first component is improved climate resilience of flood control, drainage and irrigation infrastructure systems. It consists of following sub…",
+   "impagency": "Bangladesh Water Development Board,Department of Agricultural Extension,Department of Fisheries",
+   "status": "Active",
+   "project_name": "Climate-Smart Agriculture and Water Management Project",
+   "financers": [
+    {
+     "fincrname": "Borrower/Recipient",
+     "fincr_curr_amt": "35310000",
+     "fincr_usd_amt": "35310000",
+     "fincr_id": "BORR",
+     "fincr_curr_id": "USD",
+     "projectfinancialtype": "Local Contributor"
+    },
+    {
+     "fincrname": "IDA Credit",
+     "fincr_curr_amt": "75670000",
+     "fincr_usd_amt": "75670000",
+     "fincr_id": "IDA",
+     "fincr_curr_id": "USD",
+     "projectfinancialtype": "World Bank Group"
+    }
+   ],
+   "curr_project_cost": "155310000",
+   "curr_ida_commitment": "75670000"
   }
  },
  "facets": {}

@@ -1,424 +1,925 @@
 {
- "rows": 30,
+ "rows": 100,
  "os": "0",
  "page": "1",
  "total": "30",
  "projects": {
-  "P107159": {
-   "curr_project_cost": "2694000000",
-   "curr_total_commitment": "350",
-   "id": "P107159",
+  "P181306": {
+   "id": "P181306",
+   "proj_id": "P181306",
+   "countryshortname": "Panama",
+   "boardapprovaldate": "2024-03-22T00:00:00Z",
+   "curr_ibrd_commitment": "350000000",
+   "totalamt": "350000000",
    "regionname": "Latin America and Caribbean",
-   "lendinginstr": "Investment Project Financing",
-   "project_name": "MX Urban Transport Transformation Progr",
-   "impagency": "BANOBRAS",
+   "closingdate": "2025-12-31",
+   "impagency": "Ministry of Economy and Finance (MEF)",
+   "status": "Closed",
+   "project_name": "Panama Second Climate Resilience and Green Growth DPL",
+   "financers": [
+    {
+     "fincrname": "International Bank for Reconstruction and Development",
+     "fincr_curr_amt": "350000000",
+     "fincr_usd_amt": "350000000",
+     "fincr_id": "IBRD",
+     "fincr_curr_id": "USD",
+     "projectfinancialtype": "World Bank Group"
+    }
+   ],
+   "curr_project_cost": "0",
+   "curr_ida_commitment": "0"
+  },
+  "P181080": {
+   "id": "P181080",
+   "proj_id": "P181080",
+   "countryshortname": "Colombia",
+   "boardapprovaldate": "2024-03-28T00:00:00Z",
+   "curr_ibrd_commitment": "750000000",
+   "totalamt": "750000000",
+   "regionname": "Latin America and Caribbean",
+   "closingdate": "2025-04-30",
+   "impagency": "Ministry of Finance and Public Credit,National Planning Department",
+   "status": "Closed",
+   "project_name": "Colombia Green and Resilient DPO 2",
+   "financers": [
+    {
+     "fincrname": "International Bank for Reconstruction and Development",
+     "fincr_curr_amt": "750000000",
+     "fincr_usd_amt": "750000000",
+     "fincr_id": "IBRD",
+     "fincr_curr_id": "USD  ",
+     "projectfinancialtype": "World Bank Group"
+    }
+   ],
+   "curr_project_cost": "0",
+   "curr_ida_commitment": "0"
+  },
+  "P180496": {
+   "id": "P180496",
+   "proj_id": "P180496",
    "countryshortname": "Mexico",
-   "totalcommamt": "350,000,000",
-   "boardapprovaldate": "2010-03-25T00:00:00Z",
-   "closingdate": "4/30/2019 12:00:00 AM",
-   "url": "https://projects.worldbank.org/en/projects-operations/project-detail/P107159",
-   "status": "Closed"
-  },
-  "P082412": {
-   "curr_project_cost": "30160000",
-   "curr_total_commitment": "30.16",
-   "id": "P082412",
+   "boardapprovaldate": "2023-06-23T00:00:00Z",
+   "curr_ibrd_commitment": "700000000",
+   "totalamt": "700000000",
    "regionname": "Latin America and Caribbean",
-   "lendinginstr": "Development Policy Lending",
-   "project_name": "CL -Santiago Urban Transport Adj",
-   "countryshortname": "Chile",
-   "totalcommamt": "30,160,000",
-   "boardapprovaldate": "2005-07-05T00:00:00Z",
-   "closingdate": "12/31/2006 12:00:00 AM",
-   "url": "https://projects.worldbank.org/en/projects-operations/project-detail/P082412",
-   "status": "Closed"
+   "closingdate": "2024-12-31",
+   "project_abstract": "The development objective of the Promoting Women’s Economic Opportunities and Sustainable Productivity Growth Development Policy Loan for Mexico is to supports components of the authorities’ policy measures promoting: (a) women’s economic opportunities; and (b) sustainable productivity growth. The operation supports policy reforms that seek to increase women’s ownership of assets and their ability…",
+   "impagency": "Direccion de Asuntos Internacionales - Secretaria de Hacienda y Credito Publico",
+   "status": "Closed",
+   "project_name": "Mexico Promoting Women’s Economic Opportunities and Sustainable Productivity Growth DPL",
+   "financers": [
+    {
+     "fincrname": "International Bank for Reconstruction and Development",
+     "fincr_curr_amt": "700000000",
+     "fincr_usd_amt": "700000000",
+     "fincr_id": "IBRD",
+     "fincr_curr_id": "USD",
+     "projectfinancialtype": "World Bank Group"
+    }
+   ],
+   "curr_project_cost": "0",
+   "curr_ida_commitment": "0"
   },
-  "P117947": {
-   "curr_project_cost": "410000000",
-   "curr_total_commitment": "292",
-   "id": "P117947",
+  "P179182": {
+   "id": "P179182",
+   "proj_id": "P179182",
+   "countryshortname": "Brazil",
+   "boardapprovaldate": "2023-11-16T00:00:00Z",
+   "curr_ibrd_commitment": "135238240",
+   "totalamt": "135238240",
    "regionname": "Latin America and Caribbean",
-   "lendinginstr": "Investment Project Financing",
-   "project_name": "Support to the National Urban Transit Program Project",
-   "impagency": "Metrol�nea, Ministerio de Transporte, Metroplus, Metro Sabanas S.A.S, Sistema Integrado de Transporte de Valledupar, Transfederal",
-   "countryshortname": "Colombia",
-   "totalcommamt": "350,000,000",
-   "boardapprovaldate": "2011-07-21T00:00:00Z",
-   "closingdate": "9/30/2020 12:00:00 AM",
-   "url": "https://projects.worldbank.org/en/projects-operations/project-detail/P117947",
-   "status": "Closed"
+   "closingdate": "2024-12-31",
+   "project_abstract": "The development objective of the Rio De Janeiro Fiscal Management and Sustainable Development Policy Loan for Brazil is to support the Municipality of Rio de Janeiro in: (i) strengthening fiscal management to improve medium-term fiscal sustainability; and (ii) accelerating the transition towards a low-carbon, resilient and inclusive urban development. Pillar 1 is related to the PE and PPA area of …",
+   "impagency": "Secretaria Municipal de Fazenda e Planejamento,Secretaria Municipal de Transportes",
+   "status": "Closed",
+   "project_name": "Rio de Janeiro Fiscal Management and Sustainable Development Policy Loan",
+   "financers": [
+    {
+     "fincrname": "International Bank for Reconstruction and Development",
+     "fincr_curr_amt": "135238240",
+     "fincr_usd_amt": "135238240",
+     "fincr_id": "IBRD",
+     "fincr_curr_id": "USD  ",
+     "projectfinancialtype": "World Bank Group"
+    }
+   ],
+   "curr_project_cost": "0",
+   "curr_ida_commitment": "0"
   },
-  "P095485": {
-   "curr_project_cost": "187600000",
-   "curr_total_commitment": "150",
-   "id": "P095485",
+  "P178729": {
+   "id": "P178729",
+   "proj_id": "P178729",
+   "countryshortname": "Brazil",
+   "boardapprovaldate": "2022-06-16T00:00:00Z",
+   "curr_ibrd_commitment": "135238240",
+   "totalamt": "135238240",
    "regionname": "Latin America and Caribbean",
-   "lendinginstr": "Investment Project Financing",
-   "project_name": "Urban Transport  in Metropolitan Areas",
-   "impagency": "Ministry of Transport",
+   "closingdate": "2024-12-31",
+   "project_abstract": "The development objectives of the Rio de Janeiro Adjustment and Sustainable Development Policy Loan in Brazil are to support the Municipality of Rio de Janeiro (MRJ) in: (i) strengthening fiscal management to improve medium-term fiscal sustainability; and (ii) accelerating the transition towards a low-carbon, resilient and inclusive urban development. This first pillar strengthens the fiscal susta…",
+   "impagency": "Secretaria Municipal de Fazenda e Planejamento,Secretaria de Transporte",
+   "status": "Closed",
+   "project_name": "Rio de Janeiro Adjustment and Sustainable Development Policy Loan",
+   "financers": [
+    {
+     "fincrname": "International Bank for Reconstruction and Development",
+     "fincr_curr_amt": "135238240",
+     "fincr_usd_amt": "135238240",
+     "fincr_id": "IBRD",
+     "fincr_curr_id": "USD  ",
+     "projectfinancialtype": "World Bank Group"
+    }
+   ],
+   "curr_project_cost": "0",
+   "curr_ida_commitment": "0"
+  },
+  "P178067": {
+   "id": "P178067",
+   "proj_id": "P178067",
    "countryshortname": "Argentina",
-   "totalcommamt": "150,000,000",
-   "boardapprovaldate": "2009-10-20T00:00:00Z",
-   "closingdate": "12/31/2019 12:00:00 AM",
-   "url": "https://projects.worldbank.org/en/projects-operations/project-detail/P095485",
-   "status": "Closed"
-  },
-  "P086689": {
-   "curr_project_cost": "6000000",
-   "curr_total_commitment": "3.359561",
-   "id": "P086689",
+   "boardapprovaldate": "2022-05-31T00:00:00Z",
+   "curr_ibrd_commitment": "600000000",
+   "totalamt": "600000000",
    "regionname": "Latin America and Caribbean",
-   "lendinginstr": "Investment Project Financing",
-   "project_name": "CL Santiago Urban Transport Technical Assistance Project",
-   "countryshortname": "Chile",
-   "totalcommamt": "4,800,000",
-   "boardapprovaldate": "2005-07-05T00:00:00Z",
-   "closingdate": "12/31/2011 12:00:00 AM",
-   "url": "https://projects.worldbank.org/en/projects-operations/project-detail/P086689",
-   "status": "Closed"
+   "closingdate": "2025-01-31",
+   "impagency": "Secretariat of Transport of Argentina",
+   "status": "Closed",
+   "project_name": "Buenos Aires – Belgrano Sur Passenger Railway Line Modernization Project",
+   "financers": [
+    {
+     "fincrname": "FRANCE: French Agency for Development",
+     "fincr_curr_amt": "75000000",
+     "fincr_usd_amt": "75000000",
+     "fincr_id": "FRDE",
+     "fincr_curr_id": "USD  ",
+     "projectfinancialtype": "Bilateral Agency"
+    },
+    {
+     "fincrname": "International Bank for Reconstruction and Development",
+     "fincr_curr_amt": "600000000",
+     "fincr_usd_amt": "600000000",
+     "fincr_id": "IBRD",
+     "fincr_curr_id": "USD  ",
+     "projectfinancialtype": "World Bank Group"
+    }
+   ],
+   "curr_project_cost": "675000000",
+   "curr_ida_commitment": "0"
   },
-  "P104984": {
-   "curr_project_cost": "132800000",
-   "curr_total_commitment": "100",
-   "id": "P104984",
-   "regionname": "Latin America and Caribbean",
-   "lendinginstr": "Specific Investment Loan",
-   "project_name": "Buenos Aires Urban Transport -PTUBA - Additional Financing",
-   "countryshortname": "Argentina",
-   "totalcommamt": "100,000,000",
-   "boardapprovaldate": "2007-03-27T00:00:00Z",
-   "url": "https://projects.worldbank.org/en/projects-operations/project-detail/P104984",
-   "status": "Closed"
-  },
-  "P111996": {
-   "curr_project_cost": "220990000",
-   "curr_total_commitment": "211.7",
-   "id": "P111996",
-   "regionname": "Latin America and Caribbean",
-   "lendinginstr": "Investment Project Financing",
-   "project_name": "Upgrading and Greening the Rio de Janeiro Urban Rail System",
-   "impagency": "CENTRAL - Companhia Estadual de Engenharia de Transportes e Logistica",
-   "countryshortname": "Brazil",
-   "totalcommamt": "211,700,000",
-   "boardapprovaldate": "2009-07-09T00:00:00Z",
-   "closingdate": "12/30/2022 12:00:00 AM",
-   "url": "https://projects.worldbank.org/en/projects-operations/project-detail/P111996",
-   "status": "Closed"
-  },
-  "P106427": {
-   "curr_project_cost": "44000000",
-   "curr_total_commitment": "44",
-   "id": "P106427",
-   "regionname": "Latin America and Caribbean",
-   "lendinginstr": "Specific Investment Loan",
-   "project_name": "Rio de Janeiro Mass Transit - Additional Financing",
-   "countryshortname": "Brazil",
-   "totalcommamt": "44,000,000",
-   "boardapprovaldate": "2008-02-12T00:00:00Z",
-   "url": "https://projects.worldbank.org/en/projects-operations/project-detail/P106427",
-   "status": "Closed"
-  },
-  "P114325": {
-   "curr_project_cost": "450000000",
-   "curr_total_commitment": "300",
-   "id": "P114325",
-   "regionname": "Latin America and Caribbean",
-   "lendinginstr": "Specific Investment Loan",
-   "project_name": "Integrated Mass Transit Systems Second Additional Financing",
-   "countryshortname": "Colombia",
-   "totalcommamt": "300,000,000",
-   "boardapprovaldate": "2009-08-04T00:00:00Z",
-   "url": "https://projects.worldbank.org/en/projects-operations/project-detail/P114325",
-   "status": "Closed"
-  },
-  "P114008": {
-   "curr_project_cost": "11869000",
-   "curr_total_commitment": "3.987",
-   "id": "P114008",
-   "regionname": "Latin America and Caribbean",
-   "lendinginstr": "Investment Project Financing",
-   "project_name": "AR-GEF Sustainable and Transport and Air Quality Project",
-   "impagency": "PTUMA - Ministry of Interior and Transport",
-   "countryshortname": "Argentina",
-   "totalcommamt": "0",
-   "closingdate": "10/31/2014 12:00:00 AM",
-   "url": "https://projects.worldbank.org/en/projects-operations/project-detail/P114008",
-   "status": "Closed"
-  },
-  "P006366": {
-   "curr_total_commitment": "200",
-   "id": "P006366",
-   "regionname": "Latin America and Caribbean",
-   "lendinginstr": "Sector Investment and Maintenance Loan",
-   "project_name": "Urban Transport Project (04)",
-   "countryshortname": "Brazil",
-   "totalcommamt": "200,000,000",
-   "boardapprovaldate": "1987-05-26T00:00:00Z",
-   "closingdate": "12/31/1992 12:00:00 AM",
-   "url": "https://projects.worldbank.org/en/projects-operations/project-detail/P006366",
-   "status": "Closed"
-  },
-  "P117122": {
-   "curr_project_cost": "161460000",
-   "curr_total_commitment": "112.91",
-   "id": "P117122",
-   "regionname": "Latin America and Caribbean",
-   "lendinginstr": "Specific Investment Loan",
-   "project_name": "Sao Paulo Trains and Signaling Additional Financing",
-   "countryshortname": "Brazil",
-   "totalcommamt": "112,910,000",
-   "boardapprovaldate": "2010-09-21T00:00:00Z",
-   "url": "https://projects.worldbank.org/en/projects-operations/project-detail/P117122",
-   "status": "Closed"
-  },
-  "P007438": {
-   "curr_total_commitment": "16",
-   "id": "P007438",
-   "regionname": "Latin America and Caribbean",
-   "lendinginstr": "Specific Investment Loan",
-   "project_name": "Kingston Metropolitan Urban Transport Project",
-   "countryshortname": "Jamaica",
-   "totalcommamt": "16,000,000",
-   "boardapprovaldate": "1984-03-13T00:00:00Z",
-   "closingdate": "9/30/1993 12:00:00 AM",
-   "url": "https://projects.worldbank.org/en/projects-operations/project-detail/P007438",
-   "status": "Closed"
-  },
-  "P006292": {
-   "curr_total_commitment": "88",
-   "id": "P006292",
-   "regionname": "Latin America and Caribbean",
-   "lendinginstr": "Specific Investment Loan",
-   "project_name": "Urban Transport Project",
-   "countryshortname": "Brazil",
-   "totalcommamt": "88,000,000",
-   "boardapprovaldate": "1978-05-09T00:00:00Z",
-   "closingdate": "3/30/1984 12:00:00 AM",
-   "url": "https://projects.worldbank.org/en/projects-operations/project-detail/P006292",
-   "status": "Closed"
-  },
-  "P039584": {
-   "curr_project_cost": "400000000",
-   "curr_total_commitment": "200",
-   "id": "P039584",
-   "regionname": "Latin America and Caribbean",
-   "lendinginstr": "Investment Project Financing",
-   "project_name": "Buenos Aires Urban Transport Project",
-   "countryshortname": "Argentina",
-   "totalcommamt": "200,000,000",
-   "boardapprovaldate": "1997-05-15T00:00:00Z",
-   "closingdate": "6/30/2011 12:00:00 AM",
-   "url": "https://projects.worldbank.org/en/projects-operations/project-detail/P039584",
-   "status": "Closed"
-  },
-  "P006316": {
-   "curr_total_commitment": "90",
-   "id": "P006316",
-   "regionname": "Latin America and Caribbean",
-   "lendinginstr": "Specific Investment Loan",
-   "project_name": "Urban Transport Project (03)",
-   "countryshortname": "Brazil",
-   "totalcommamt": "90,000,000",
-   "boardapprovaldate": "1981-03-31T00:00:00Z",
-   "closingdate": "12/31/1986 12:00:00 AM",
-   "url": "https://projects.worldbank.org/en/projects-operations/project-detail/P006316",
-   "status": "Closed"
-  },
-  "P006917": {
-   "curr_total_commitment": "16.5",
-   "id": "P006917",
-   "regionname": "Latin America and Caribbean",
-   "lendinginstr": "Specific Investment Loan",
-   "project_name": "San Jose Urban Transport Project",
-   "countryshortname": "Costa Rica",
-   "totalcommamt": "16,500,000",
-   "boardapprovaldate": "1977-10-18T00:00:00Z",
-   "closingdate": "12/31/1983 12:00:00 AM",
-   "url": "https://projects.worldbank.org/en/projects-operations/project-detail/P006917",
-   "status": "Closed"
-  },
-  "P035740": {
-   "curr_project_cost": "142300000",
-   "curr_total_commitment": "105.83",
-   "id": "P035740",
-   "regionname": "Latin America and Caribbean",
-   "lendinginstr": "Investment Project Financing",
-   "project_name": "Lima Urban Transport Project",
+  "P177765": {
+   "id": "P177765",
+   "proj_id": "P177765",
    "countryshortname": "Peru",
-   "totalcommamt": "105,830,000",
-   "boardapprovaldate": "2003-12-09T00:00:00Z",
-   "closingdate": "4/30/2011 12:00:00 AM",
-   "url": "https://projects.worldbank.org/en/projects-operations/project-detail/P035740",
-   "status": "Closed"
-  },
-  "P101356": {
-   "curr_project_cost": "267000000",
-   "curr_total_commitment": "207",
-   "id": "P101356",
+   "boardapprovaldate": "2022-03-31T00:00:00Z",
+   "curr_ibrd_commitment": "500000000",
+   "totalamt": "500000000",
    "regionname": "Latin America and Caribbean",
-   "lendinginstr": "Specific Investment Loan",
-   "project_name": "Integrated Mass Transit System - Additional Financing",
+   "closingdate": "2023-06-30",
+   "project_abstract": "The development objectives of the Enabling a Green and Resilient Development Policy Financing in Peru support Government policies to: (i) strengthen the foundations for a green economic recovery; (ii) build resilience and enhance climate change adaptation; and (iii) support the transition towards a greener economy in selected sectors. The first pillar supports reforms for a greener economic recove…",
+   "impagency": "Ministry of Economy and Finance",
+   "status": "Closed",
+   "project_name": "Peru: Enabling a Green and Resilient Development DPF",
+   "financers": [
+    {
+     "fincrname": "International Bank for Reconstruction and Development",
+     "fincr_curr_amt": "500000000",
+     "fincr_usd_amt": "500000000",
+     "fincr_id": "IBRD",
+     "fincr_curr_id": "USD  ",
+     "projectfinancialtype": "World Bank Group"
+    }
+   ],
+   "curr_project_cost": "0",
+   "curr_ida_commitment": "0"
+  },
+  "P175126": {
+   "id": "P175126",
+   "proj_id": "P175126",
    "countryshortname": "Colombia",
-   "totalcommamt": "207,000,000",
-   "boardapprovaldate": "2007-06-12T00:00:00Z",
-   "url": "https://projects.worldbank.org/en/projects-operations/project-detail/P101356",
-   "status": "Closed"
-  },
-  "P161393": {
-   "curr_project_cost": "63100000",
-   "curr_total_commitment": "45",
-   "id": "P161393",
+   "boardapprovaldate": "2021-05-17T00:00:00Z",
+   "curr_ibrd_commitment": "750000000",
+   "totalamt": "750000000",
    "regionname": "Latin America and Caribbean",
-   "lendinginstr": "Investment Project Financing",
-   "project_name": "Metropolitan Areas Urban Transport Project",
-   "countryshortname": "Argentina",
-   "totalcommamt": "45,000,000",
-   "boardapprovaldate": "2017-01-27T00:00:00Z",
-   "url": "https://projects.worldbank.org/en/projects-operations/project-detail/P161393",
-   "status": "Closed"
+   "closingdate": "2022-06-30",
+   "project_abstract": "The development objective of the Second Resilient and Sustainable Infrastructure for Recovery Development Policy Financing in Colombia is to support the Government of Colombia's multiyear efforts to sustain access to critical infrastructure services for firms and households following the COVID-19 crisis, while establishing the policy foundations for recovery through sustainable and resilient infra…",
+   "impagency": "Ministry of Information Technologies and Communications,Ministry of Mines and Energy,Ministry of Transport",
+   "status": "Closed",
+   "project_name": "RESILIENT AND SUSTAINABLE INFRASTRUCTURE FOR RECOVERY DPF 2",
+   "financers": [
+    {
+     "fincrname": "International Bank for Reconstruction and Development",
+     "fincr_curr_amt": "750000000",
+     "fincr_usd_amt": "750000000",
+     "fincr_id": "IBRD",
+     "fincr_curr_id": "USD  ",
+     "projectfinancialtype": "World Bank Group"
+    }
+   ],
+   "curr_project_cost": "0",
+   "curr_ida_commitment": "0"
   },
-  "P006872": {
-   "curr_project_cost": "183400000",
-   "curr_total_commitment": "65",
-   "id": "P006872",
-   "regionname": "Latin America and Caribbean",
-   "lendinginstr": "Specific Investment Loan",
-   "project_name": "Bogota Urban Transport Project",
+  "P173424": {
+   "id": "P173424",
+   "proj_id": "P173424",
    "countryshortname": "Colombia",
-   "totalcommamt": "65,000,000",
-   "boardapprovaldate": "1996-05-23T00:00:00Z",
-   "closingdate": "12/31/2001 12:00:00 AM",
-   "url": "https://projects.worldbank.org/en/projects-operations/project-detail/P006872",
-   "status": "Closed"
-  },
-  "P048869": {
-   "curr_project_cost": "308000000",
-   "curr_total_commitment": "150",
-   "id": "P048869",
+   "boardapprovaldate": "2020-09-30T00:00:00Z",
+   "curr_ibrd_commitment": "500000000",
+   "totalamt": "500000000",
    "regionname": "Latin America and Caribbean",
-   "lendinginstr": "Specific Investment Loan",
-   "project_name": "Salvador Urban Transport Project",
-   "countryshortname": "Brazil",
-   "totalcommamt": "150,000,000",
-   "boardapprovaldate": "1999-06-17T00:00:00Z",
-   "closingdate": "12/31/2007 12:00:00 AM",
-   "url": "https://projects.worldbank.org/en/projects-operations/project-detail/P048869",
-   "status": "Closed"
+   "closingdate": "2022-03-31",
+   "project_abstract": "The Resilient and Sustainable Infrastructure for Recovery Development Policy Financing (DPF) in the amount of USD500 million for the Republic of Colombia is the first of a series of two programmatic DPFs. The series aims to support the Government of Colombia (GoC) in its efforts to sustain access to critical infrastructure services for firms and households following the COVID-19 crisis, while esta…",
+   "impagency": "Ministry of Housing, City and Territory,Ministry of Mines and Energy,Ministry of Transport",
+   "status": "Closed",
+   "project_name": "Resilient and Sustainable Infrastructure for Recovery DPF",
+   "financers": [
+    {
+     "fincrname": "International Bank for Reconstruction and Development",
+     "fincr_curr_amt": "500000000",
+     "fincr_usd_amt": "500000000",
+     "fincr_id": "IBRD",
+     "fincr_curr_id": "USD  ",
+     "projectfinancialtype": "World Bank Group"
+    }
+   ],
+   "curr_project_cost": "0",
+   "curr_ida_commitment": "0"
+  },
+  "P170595": {
+   "id": "P170595",
+   "proj_id": "P170595",
+   "countryshortname": "Peru",
+   "boardapprovaldate": "2020-01-30T00:00:00Z",
+   "curr_ibrd_commitment": "93000000",
+   "totalamt": "93000000",
+   "regionname": "Latin America and Caribbean",
+   "closingdate": "2024-04-30",
+   "project_abstract": "The proposed Project is the continuation of Lima Transport Project (P035740) financed by the Bank and implemented from 2003 to 2010. The area of influence of the Project is comprised by four districts in the North Lima: Independencia, Comas, Los Olivos and Carabayllo. This project will benefit: (a) 1,460,000 residents of four districts in North Lima; and (b) result in 150,653 trips per day in Nort…",
+   "impagency": "Metropolitan Municipality of Lima with the assistance of EMAPE",
+   "status": "Closed",
+   "project_name": "Lima Metropolitano BRT North Extension",
+   "financers": [
+    {
+     "fincrname": "Borrower/Recipient",
+     "fincr_curr_amt": "30000000",
+     "fincr_usd_amt": "30000000",
+     "fincr_id": "BORR",
+     "fincr_curr_id": "USD  ",
+     "projectfinancialtype": "Local Contributor"
+    },
+    {
+     "fincrname": "International Bank for Reconstruction and Development",
+     "fincr_curr_amt": "93000000",
+     "fincr_usd_amt": "93000000",
+     "fincr_id": "IBRD",
+     "fincr_curr_id": "USD  ",
+     "projectfinancialtype": "World Bank Group"
+    }
+   ],
+   "curr_project_cost": "123000000",
+   "curr_ida_commitment": "0"
   },
   "P169272": {
-   "curr_project_cost": "940000",
-   "curr_total_commitment": "0.94",
    "id": "P169272",
-   "regionname": "Latin America and Caribbean",
-   "lendinginstr": "Investment Project Financing",
-   "project_name": "Transition to Electromobility in Brazilian Cities",
-   "impagency": "IABS",
+   "proj_id": "P169272",
    "countryshortname": "Brazil",
-   "totalcommamt": "940,000",
-   "closingdate": "8/24/2022 12:00:00 AM",
-   "url": "https://projects.worldbank.org/en/projects-operations/project-detail/P169272",
-   "status": "Closed"
+   "boardapprovaldate": "2020-04-10T00:00:00Z",
+   "regionname": "Latin America and Caribbean",
+   "closingdate": "2022-08-24",
+   "project_abstract": "Brazil is the largest economy in Latin America with a 2.05 trillion GDP and 209 million population, both about a third of the total in Latin America and Caribbean (LAC).  Given its very large size, Brazil’s CO2 emissions per capita is constantly lower than the LAC average and many larger peer economies in LAC . This is resulting from a very high share of renewable energy (43.8%) in final energy co…",
+   "impagency": "IABS",
+   "status": "Closed",
+   "project_name": "Transition to Electromobility in Brazilian Cities",
+   "financers": [
+    {
+     "fincrname": "Clean Technology Fund",
+     "fincr_curr_amt": "940000",
+     "fincr_usd_amt": "940000",
+     "fincr_id": "CCTF",
+     "fincr_curr_id": "USD  ",
+     "projectfinancialtype": "Trust Funds"
+    }
+   ],
+   "curr_project_cost": "940000"
+  },
+  "P165300": {
+   "id": "P165300",
+   "proj_id": "P165300",
+   "countryshortname": "Colombia",
+   "boardapprovaldate": "2018-08-02T00:00:00Z",
+   "curr_ibrd_commitment": "70000000",
+   "totalamt": "70000000",
+   "regionname": "Latin America and Caribbean",
+   "closingdate": "2025-12-12",
+   "project_abstract": "The development objective of Support to the First Bogota Metro Line Section One Project for Colombia is to improve access to jobs and quality transit for public transport users in the area of influence of the Bogota Metro Line 1, Section 1 (PLMB). This project has two components. 1) The first component, Detailed Designs, initial construction works, including inter alia, civil works related to grou…",
+   "impagency": "Empresa Metro de Bogota, SA",
+   "status": "Closed",
+   "project_name": "Support to the Bogota Metro Line 1 Section 1 Project - (Series 1)",
+   "financers": [
+    {
+     "fincrname": "EC: European Investment Bank",
+     "fincr_curr_amt": "53000000",
+     "fincr_usd_amt": "53000000",
+     "fincr_id": "EUIB",
+     "fincr_curr_id": "USD  ",
+     "projectfinancialtype": "Multilateral Agency"
+    },
+    {
+     "fincrname": "Inter-American Development Bank",
+     "fincr_curr_amt": "73000000",
+     "fincr_usd_amt": "73000000",
+     "fincr_id": "IADB",
+     "fincr_curr_id": "USD  ",
+     "projectfinancialtype": "Multilateral Agency"
+    },
+    {
+     "fincrname": "International Bank for Reconstruction and Development",
+     "fincr_curr_amt": "70000000",
+     "fincr_usd_amt": "70000000",
+     "fincr_id": "IBRD",
+     "fincr_curr_id": "USD  ",
+     "projectfinancialtype": "World Bank Group"
+    }
+   ],
+   "curr_project_cost": "4400000000",
+   "curr_ida_commitment": "0"
+  },
+  "P161393": {
+   "id": "P161393",
+   "proj_id": "P161393",
+   "countryshortname": "Argentina",
+   "boardapprovaldate": "2017-01-27T00:00:00Z",
+   "curr_ibrd_commitment": "45000000",
+   "totalamt": "45000000",
+   "regionname": "Latin America and Caribbean",
+   "closingdate": "2019-12-31",
+   "status": "Closed",
+   "project_name": "Metropolitan Areas Urban Transport Project",
+   "financers": [
+    {
+     "fincrname": "Borrower/Recipient",
+     "fincr_curr_amt": "18100000",
+     "fincr_usd_amt": "18100000",
+     "fincr_id": "BORR",
+     "fincr_curr_id": "USD  ",
+     "projectfinancialtype": "Local Contributor"
+    },
+    {
+     "fincrname": "International Bank for Reconstruction and Development",
+     "fincr_curr_amt": "45000000",
+     "fincr_usd_amt": "45000000",
+     "fincr_id": "IBRD",
+     "fincr_curr_id": "USD  ",
+     "projectfinancialtype": "World Bank Group"
+    }
+   ],
+   "curr_project_cost": "63100000",
+   "curr_ida_commitment": "0"
+  },
+  "P160359": {
+   "id": "P160359",
+   "proj_id": "P160359",
+   "countryshortname": "Nicaragua",
+   "boardapprovaldate": "2017-03-06T00:00:00Z",
+   "curr_ibrd_commitment": "0",
+   "totalamt": "96800000",
+   "regionname": "Latin America and Caribbean",
+   "closingdate": "2023-06-30",
+   "project_abstract": "The development objectives of Rural and Urban Access Improvement Project for Nicaragua to: (a) improve safe and sustainable access to markets and services in targeted rural and urban areas of the Recipient; and (b) in the event of an Eligible Emergency, provide immediate and effective response to said Eligible Emergency. This project has four components. 1) The first component, Road Infrastructure…",
+   "impagency": "Ministerio de Transporte e Infraestructura (Ministry of Transport and Infrastructure),Road Maintenance Fund (FOMAV)",
+   "status": "Closed",
+   "project_name": "Rural and Urban Access Improvement Project",
+   "financers": [
+    {
+     "fincrname": "IDA Credit",
+     "fincr_curr_amt": "96800000",
+     "fincr_usd_amt": "96800000",
+     "fincr_id": "IDA",
+     "fincr_curr_id": "USD  ",
+     "projectfinancialtype": "World Bank Group"
+    }
+   ],
+   "curr_project_cost": "96800000",
+   "curr_ida_commitment": "96800000"
+  },
+  "P153203": {
+   "id": "P153203",
+   "proj_id": "P153203",
+   "countryshortname": "Brazil",
+   "boardapprovaldate": "2015-12-03T00:00:00Z",
+   "curr_ibrd_commitment": "150000000",
+   "totalamt": "150000000",
+   "regionname": "Latin America and Caribbean",
+   "closingdate": "2017-07-31",
+   "project_abstract": "The development objective of the Manaus Service Delivery and Fiscal Management Development Policy Loan (DPL) Project for Brazil is to assist the Municipality of Manaus (MM) in improving the management of its finances as well as its education and transport sectors, trough upgraded revenue and expenditure processes, meritocratic and results oriented management of schools, and improved control of bus…",
+   "impagency": "Secretary of Finance",
+   "status": "Closed",
+   "project_name": "BR Manaus Service Delivery and Fiscal Management DPL",
+   "financers": [
+    {
+     "fincrname": "International Bank for Reconstruction and Development",
+     "fincr_curr_amt": "0",
+     "fincr_usd_amt": "150000000",
+     "fincr_id": "IBRD",
+     "fincr_curr_id": "     ",
+     "projectfinancialtype": "World Bank Group"
+    }
+   ],
+   "curr_project_cost": "150000000",
+   "curr_ida_commitment": "0"
+  },
+  "P150475": {
+   "id": "P150475",
+   "proj_id": "P150475",
+   "countryshortname": "Colombia",
+   "boardapprovaldate": "2015-09-30T00:00:00Z",
+   "curr_ibrd_commitment": "700000000",
+   "totalamt": "700000000",
+   "regionname": "Latin America and Caribbean",
+   "closingdate": "2016-10-31",
+   "project_abstract": "The First Sustainable Development and Green Growth Development Policy Loan (DPL) Program Project for Colombia will support the overarching green growth strategy through following two pillars: (i) establishing a set of policy and institutional measures for green growth in transport, energy, environmental health, and disaster risk management; and (ii) improving environmental quality by reducing part…",
+   "impagency": "National Planning Department",
+   "status": "Closed",
+   "project_name": "Programmatic Development Policy Loan for Sustainable Development",
+   "financers": [
+    {
+     "fincrname": "International Bank for Reconstruction and Development",
+     "fincr_curr_amt": "700000000",
+     "fincr_usd_amt": "700000000",
+     "fincr_id": "IBRD",
+     "fincr_curr_id": "USD  ",
+     "projectfinancialtype": "World Bank Group"
+    }
+   ],
+   "curr_project_cost": "700000000",
+   "curr_ida_commitment": "0"
+  },
+  "P149259": {
+   "id": "P149259",
+   "proj_id": "P149259",
+   "countryshortname": "OECS Countries",
+   "boardapprovaldate": "2015-06-08T00:00:00Z",
+   "curr_ibrd_commitment": "0",
+   "totalamt": "0",
+   "regionname": "Latin America and Caribbean",
+   "closingdate": "2022-01-31",
+   "status": "Closed",
+   "project_name": "Regional Disaster Vulnerability Reduction Project (Additional Finance)",
+   "financers": [
+    {
+     "fincrname": "Strategic Climate Fund Credit",
+     "fincr_curr_amt": "3800000",
+     "fincr_usd_amt": "3800000",
+     "fincr_id": "CSCC",
+     "fincr_curr_id": "USD  ",
+     "projectfinancialtype": "Trust Funds"
+    },
+    {
+     "fincrname": "Strategic Climate Fund Grant",
+     "fincr_curr_amt": "5000000",
+     "fincr_usd_amt": "5000000",
+     "fincr_id": "CSCF",
+     "fincr_curr_id": "USD  ",
+     "projectfinancialtype": "Trust Funds"
+    }
+   ],
+   "curr_project_cost": "8800000",
+   "curr_ida_commitment": "0"
+  },
+  "P149116": {
+   "id": "P149116",
+   "proj_id": "P149116",
+   "countryshortname": "Haiti",
+   "boardapprovaldate": "2014-06-20T00:00:00Z",
+   "curr_ibrd_commitment": "0",
+   "totalamt": "7500000",
+   "regionname": "Latin America and Caribbean",
+   "closingdate": "2016-12-31",
+   "status": "Closed",
+   "project_name": "Haiti - Urban Community Driven Development Project - AF",
+   "financers": [
+    {
+     "fincrname": "IDA Grant",
+     "fincr_curr_amt": "4411517",
+     "fincr_usd_amt": "7500000",
+     "fincr_id": "IDAT",
+     "fincr_curr_id": "XDR  ",
+     "projectfinancialtype": "World Bank Group"
+    }
+   ],
+   "curr_project_cost": "7500000",
+   "curr_ida_commitment": "7500000"
+  },
+  "P147695": {
+   "id": "P147695",
+   "proj_id": "P147695",
+   "countryshortname": "Brazil",
+   "boardapprovaldate": "2013-11-21T00:00:00Z",
+   "curr_ibrd_commitment": "500000000",
+   "totalamt": "500000000",
+   "regionname": "Latin America and Caribbean",
+   "closingdate": "2016-01-31",
+   "project_abstract": "The objective of the Enhancing Public Management for Service Delivery in Rio de Janeiro Development Policy Operation for Brazil is to assist the Government of Rio de Janeiro (GORJ) in its efforts to enhance public management for the delivery of key public services for vulnerable populations by instituting new policies and regulations to improve: the medium term planning and monitoring of public ex…",
+   "impagency": "Casa Civil (Office of the Chief of Staff),Secretariat of Finance (SEFAZ),State Secretariat of Social Welfare and Human Rights (SEASDH),State Secretariat of Transportation (SETRANS)",
+   "status": "Closed",
+   "project_name": "Enhancing Public Management for Service Delivery in Rio de Janeiro",
+   "financers": [
+    {
+     "fincrname": "International Bank for Reconstruction and Development",
+     "fincr_curr_amt": "0",
+     "fincr_usd_amt": "500000000",
+     "fincr_id": "IBRD",
+     "fincr_curr_id": "     ",
+     "projectfinancialtype": "World Bank Group"
+    }
+   ],
+   "curr_project_cost": "500000000",
+   "curr_ida_commitment": "0"
+  },
+  "P147280": {
+   "id": "P147280",
+   "proj_id": "P147280",
+   "countryshortname": "Ecuador",
+   "boardapprovaldate": "2016-01-27T00:00:00Z",
+   "curr_ibrd_commitment": "52500000",
+   "totalamt": "52500000",
+   "regionname": "Latin America and Caribbean",
+   "closingdate": "2024-06-30",
+   "project_abstract": "The development objective of the Ibarra Transport Infrastructure Improvement Project for Ecuador is to improve mobility in Ibarra and the use of recreational spaces in the Yahuarcocha Lagoon area. The project comprises of four components. The first component, improve mobility in the city will improve traffic flows by providing better access to the city center and mobility for through traffic and r…",
+   "impagency": "Municipality of Ibarra UGP",
+   "status": "Closed",
+   "project_name": "EC Ibarra Transport Infrastructure Improvement Project",
+   "financers": [
+    {
+     "fincrname": "Borrower/Recipient",
+     "fincr_curr_amt": "20091636",
+     "fincr_usd_amt": "20091636",
+     "fincr_id": "BORR",
+     "fincr_curr_id": "USD  ",
+     "projectfinancialtype": "Local Contributor"
+    },
+    {
+     "fincrname": "International Bank for Reconstruction and Development",
+     "fincr_curr_amt": "52500000",
+     "fincr_usd_amt": "52500000",
+     "fincr_id": "IBRD",
+     "fincr_curr_id": "USD  ",
+     "projectfinancialtype": "World Bank Group"
+    }
+   ],
+   "curr_project_cost": "91030000",
+   "curr_ida_commitment": "0"
+  },
+  "P146870": {
+   "id": "P146870",
+   "proj_id": "P146870",
+   "countryshortname": "Brazil",
+   "boardapprovaldate": "2016-02-24T00:00:00Z",
+   "curr_ibrd_commitment": "88000000",
+   "totalamt": "88000000",
+   "regionname": "Latin America and Caribbean",
+   "closingdate": "2022-04-15",
+   "status": "Closed",
+   "project_name": "BR AF Teresina Enhancing Municipal Governance and Quality of Life Proj",
+   "financers": [
+    {
+     "fincrname": "Borrower/Recipient",
+     "fincr_curr_amt": "88000000",
+     "fincr_usd_amt": "88000000",
+     "fincr_id": "BORR",
+     "fincr_curr_id": "USD  ",
+     "projectfinancialtype": "Local Contributor"
+    },
+    {
+     "fincrname": "International Bank for Reconstruction and Development",
+     "fincr_curr_amt": "88000000",
+     "fincr_usd_amt": "88000000",
+     "fincr_id": "IBRD",
+     "fincr_curr_id": "USD  ",
+     "projectfinancialtype": "World Bank Group"
+    }
+   ],
+   "curr_project_cost": "176000000",
+   "curr_ida_commitment": "0"
+  },
+  "P146768": {
+   "id": "P146768",
+   "proj_id": "P146768",
+   "countryshortname": "OECS Countries",
+   "boardapprovaldate": "2014-05-09T00:00:00Z",
+   "curr_ibrd_commitment": "0",
+   "totalamt": "35600000",
+   "regionname": "Latin America and Caribbean",
+   "closingdate": "2022-01-31",
+   "status": "Closed",
+   "project_name": "Regional Disaster Vulnerability Reduction Project (Additional Finance)",
+   "financers": [
+    {
+     "fincrname": "IDA Credit",
+     "fincr_curr_amt": "23114032",
+     "fincr_usd_amt": "35600000",
+     "fincr_id": "IDA",
+     "fincr_curr_id": "XDR  ",
+     "projectfinancialtype": "World Bank Group"
+    },
+    {
+     "fincrname": "Strategic Climate Fund Grant",
+     "fincr_curr_amt": "0",
+     "fincr_usd_amt": "5000000",
+     "fincr_id": "CSCF",
+     "fincr_curr_id": "     ",
+     "projectfinancialtype": "Trust Funds"
+    }
+   ],
+   "curr_project_cost": "40600000",
+   "curr_ida_commitment": "35600000"
+  },
+  "P145766": {
+   "id": "P145766",
+   "proj_id": "P145766",
+   "countryshortname": "Colombia",
+   "boardapprovaldate": "2014-12-12T00:00:00Z",
+   "curr_ibrd_commitment": "700000000",
+   "totalamt": "700000000",
+   "regionname": "Latin America and Caribbean",
+   "closingdate": "2015-12-31",
+   "project_abstract": "This Program Document presents a proposed Development Policy Loan (DPL) in the amount of US$ 700 million for the Republic of Colombia. This is the second of a series of two single-tranche programmatic DPLs. The objective of the program is to strengthen the Government of Colombias (GoC) policy framework on productive, sustainable and inclusive cities. Specifically, the program will support policy …",
+   "impagency": "National Planning Department",
+   "status": "Closed",
+   "project_name": "Second Programmatic Productive & Sustainable Cities Development Policy Loan",
+   "financers": [
+    {
+     "fincrname": "International Bank for Reconstruction and Development",
+     "fincr_curr_amt": "0",
+     "fincr_usd_amt": "700000000",
+     "fincr_id": "IBRD",
+     "fincr_curr_id": "     ",
+     "projectfinancialtype": "World Bank Group"
+    }
+   ],
+   "curr_project_cost": "700000000",
+   "curr_ida_commitment": "0"
   },
   "P145610": {
-   "curr_project_cost": "5836000000",
-   "curr_total_commitment": "1900",
    "id": "P145610",
-   "regionname": "Latin America and Caribbean",
-   "lendinginstr": "Investment Project Financing",
-   "project_name": "Peru Lima Metro Line 2 Project",
-   "impagency": "Autoridad de Transporte Urbano, Ministry of Transport and Communications, AATE",
+   "proj_id": "P145610",
    "countryshortname": "Peru",
-   "totalcommamt": "1,900,000,000",
    "boardapprovaldate": "2015-09-15T00:00:00Z",
-   "closingdate": "6/5/2020 12:00:00 AM",
-   "url": "https://projects.worldbank.org/en/projects-operations/project-detail/P145610",
-   "status": "Closed"
-  },
-  "P006307": {
-   "curr_total_commitment": "159",
-   "id": "P006307",
+   "curr_ibrd_commitment": "300000000",
+   "totalamt": "300000000",
    "regionname": "Latin America and Caribbean",
-   "lendinginstr": "Specific Investment Loan",
-   "project_name": "Urban Transport Project (02) Porto Alegre",
-   "countryshortname": "Brazil",
-   "totalcommamt": "159,000,000",
-   "boardapprovaldate": "1980-05-06T00:00:00Z",
-   "closingdate": "12/31/1986 12:00:00 AM",
-   "url": "https://projects.worldbank.org/en/projects-operations/project-detail/P006307",
-   "status": "Closed"
+   "closingdate": "2020-06-05",
+   "project_abstract": "The objective of the Lima Metro Line Two Project for Peru is to provide a major east-west axis (Ate-Lima-Callao) of the Lima-Callao Metropolitan Region with a modern and integrated mass transit system that will improve accessibility to jobs and services in the area of influence of the Lima Metro Line Two and the Gambetta Branch of Line Four. The project consists of a single Component: ‘support for…",
+   "impagency": "AATE,Autoridad de Transporte Urbano,Ministry of Transport and Communications",
+   "status": "Closed",
+   "project_name": "Peru Lima Metro Line 2 Project",
+   "financers": [
+    {
+     "fincrname": "Andean Development Corporation",
+     "fincr_curr_amt": "150000000",
+     "fincr_usd_amt": "150000000",
+     "fincr_id": "ANDC",
+     "fincr_curr_id": "USD  ",
+     "projectfinancialtype": "Multilateral Agency"
+    },
+    {
+     "fincrname": "Borrower/Recipient",
+     "fincr_curr_amt": "2284999940",
+     "fincr_usd_amt": "2284999940",
+     "fincr_id": "BORR",
+     "fincr_curr_id": "USD  ",
+     "projectfinancialtype": "Local Contributor"
+    },
+    {
+     "fincrname": "Foreign Multilateral Institutions (unidentified)",
+     "fincr_curr_amt": "1150000000",
+     "fincr_usd_amt": "1150000000",
+     "fincr_id": "ZMUL",
+     "fincr_curr_id": "USD  ",
+     "projectfinancialtype": "Multilateral Agency"
+    },
+    {
+     "fincrname": "Inter-American Development Bank",
+     "fincr_curr_amt": "300000000",
+     "fincr_usd_amt": "300000000",
+     "fincr_id": "IADB",
+     "fincr_curr_id": "USD  ",
+     "projectfinancialtype": "Multilateral Agency"
+    },
+    {
+     "fincrname": "International Bank for Reconstruction and Development",
+     "fincr_curr_amt": "300000000",
+     "fincr_usd_amt": "300000000",
+     "fincr_id": "IBRD",
+     "fincr_curr_id": "USD  ",
+     "projectfinancialtype": "World Bank Group"
+    },
+    {
+     "fincrname": "Private Commercial Sources (identified)",
+     "fincr_curr_amt": "1651000060",
+     "fincr_usd_amt": "1651000060",
+     "fincr_id": "ZPCI",
+     "fincr_curr_id": "USD  ",
+     "projectfinancialtype": "Private Organization"
+    }
+   ],
+   "curr_project_cost": "5836000300",
+   "curr_ida_commitment": "0"
   },
-  "P116929": {
-   "curr_project_cost": "540000000",
-   "curr_total_commitment": "150",
-   "id": "P116929",
+  "P144489": {
+   "id": "P144489",
+   "proj_id": "P144489",
+   "countryshortname": "Ecuador",
+   "boardapprovaldate": "2013-07-25T00:00:00Z",
+   "curr_ibrd_commitment": "205000000",
+   "totalamt": "205000000",
    "regionname": "Latin America and Caribbean",
-   "lendinginstr": "Investment Project Financing",
-   "project_name": "Peru Safe and Sustainable Transport Project",
-   "countryshortname": "Peru",
-   "totalcommamt": "150,000,000",
-   "boardapprovaldate": "2010-01-14T00:00:00Z",
-   "closingdate": "7/1/2014 12:00:00 AM",
-   "url": "https://projects.worldbank.org/en/projects-operations/project-detail/P116929",
-   "status": "Closed"
+   "closingdate": "2023-12-31",
+   "project_abstract": "The objective of the Quito Metro Line One Project for Ecuador is to improve urban mobility in the city of Quito serving the growing demand for public transport. The Project will reduce travel time, decrease operational costs of the transport service, improve connectivity, security and comfort of the current system and reduce emissions of pollutants and greenhouse gases. This Project Development Ob…",
+   "impagency": "Empresa Publica Metropolitana de Metro de Quito",
+   "status": "Closed",
+   "project_name": "Quito Metro Line One",
+   "financers": [
+    {
+     "fincrname": "Andean Development Corporation",
+     "fincr_curr_amt": "0",
+     "fincr_usd_amt": "250000000",
+     "fincr_id": "ANDC",
+     "fincr_curr_id": "     ",
+     "projectfinancialtype": "Multilateral Agency"
+    },
+    {
+     "fincrname": "Borrower/Recipient",
+     "fincr_curr_amt": "0",
+     "fincr_usd_amt": "769884030",
+     "fincr_id": "BORR",
+     "fincr_curr_id": "     ",
+     "projectfinancialtype": "Local Contributor"
+    },
+    {
+     "fincrname": "EC: European Investment Bank",
+     "fincr_curr_amt": "199961440",
+     "fincr_usd_amt": "259280000",
+     "fincr_id": "EUIB",
+     "fincr_curr_id": "EUR  ",
+     "projectfinancialtype": "Multilateral Agency"
+    },
+    {
+     "fincrname": "Inter-American Development Bank",
+     "fincr_curr_amt": "0",
+     "fincr_usd_amt": "200000000",
+     "fincr_id": "IADB",
+     "fincr_curr_id": "     ",
+     "projectfinancialtype": "Multilateral Agency"
+    },
+    {
+     "fincrname": "International Bank for Reconstruction and Development",
+     "fincr_curr_amt": "0",
+     "fincr_usd_amt": "205000000",
+     "fincr_id": "IBRD",
+     "fincr_curr_id": "     ",
+     "projectfinancialtype": "World Bank Group"
+    }
+   ],
+   "curr_project_cost": "1684163970",
+   "curr_ida_commitment": "0"
   },
-  "P129561": {
-   "curr_project_cost": "2500000",
-   "curr_total_commitment": "2.5",
-   "id": "P129561",
+  "P143996": {
+   "id": "P143996",
+   "proj_id": "P143996",
+   "countryshortname": "Ecuador",
+   "boardapprovaldate": "2013-08-08T00:00:00Z",
+   "curr_ibrd_commitment": "100000000",
+   "totalamt": "100000000",
    "regionname": "Latin America and Caribbean",
-   "lendinginstr": "Investment Project Financing",
-   "project_name": "PE Mainstreaming inclusive design and universal mobility in Lima",
-   "countryshortname": "Peru",
-   "totalcommamt": "0",
-   "boardapprovaldate": "2011-11-29T00:00:00Z",
-   "closingdate": "12/31/2017 12:00:00 AM",
-   "url": "https://projects.worldbank.org/en/projects-operations/project-detail/P129561",
-   "status": "Closed"
-  },
-  "P083979": {
-   "curr_project_cost": "30000000",
-   "curr_total_commitment": "30",
-   "id": "P083979",
-   "regionname": "Latin America and Caribbean",
-   "lendinginstr": "Investment Project Financing",
-   "project_name": "Bolivia Urban Infrastructure Project",
-   "impagency": "SAGUAPAC, Autonomus Municipality of El Alto (GAMEA), Autonomous Municipality of La Paz (GAMLP)",
-   "countryshortname": "Bolivia",
-   "totalcommamt": "30,000,000",
-   "boardapprovaldate": "2006-11-21T00:00:00Z",
-   "closingdate": "9/30/2017 12:00:00 AM",
-   "url": "https://projects.worldbank.org/en/projects-operations/project-detail/P083979",
-   "status": "Closed"
-  },
-  "P106038": {
-   "curr_project_cost": "1550000000",
-   "curr_total_commitment": "1085",
-   "id": "P106038",
-   "regionname": "Latin America and Caribbean",
-   "lendinginstr": "Investment Project Financing",
-   "project_name": "BR  Sao Paulo Trains and Signalling",
-   "impagency": "Companhia Paulista de Trens Metropolitanos (CPTM), Metro Company of Sao Paulo",
-   "countryshortname": "Brazil",
-   "totalcommamt": "550,000,000",
-   "boardapprovaldate": "2008-05-01T00:00:00Z",
-   "closingdate": "4/30/2015 12:00:00 AM",
-   "url": "https://projects.worldbank.org/en/projects-operations/project-detail/P106038",
-   "status": "Closed"
+   "closingdate": "2020-12-31",
+   "project_abstract": "The objective of the Manta Public Services Improvement Project for Ecuador is to support the Municipality of Manta in increasing the quality and sustainability of public services for water, sanitation, and urban mobility. The project has four components. The first component is investments in water supply and sewerage. This component will support: (i) the increase of water storage capacity and reha…",
+   "impagency": "Municipality of Manta",
+   "status": "Closed",
+   "project_name": "EC Manta Public Services Improvement Project",
+   "financers": [
+    {
+     "fincrname": "Borrower/Recipient",
+     "fincr_curr_amt": "15000000",
+     "fincr_usd_amt": "15600000",
+     "fincr_id": "BORR",
+     "fincr_curr_id": "USD  ",
+     "projectfinancialtype": "Local Contributor"
+    },
+    {
+     "fincrname": "International Bank for Reconstruction and Development",
+     "fincr_curr_amt": "100000000",
+     "fincr_usd_amt": "100000000",
+     "fincr_id": "IBRD",
+     "fincr_curr_id": "USD  ",
+     "projectfinancialtype": "World Bank Group"
+    }
+   ],
+   "curr_project_cost": "115600000",
+   "curr_ida_commitment": "0"
   },
   "P132505": {
-   "curr_project_cost": "152600000",
-   "curr_total_commitment": "120",
    "id": "P132505",
-   "regionname": "Latin America and Caribbean",
-   "lendinginstr": "Investment Project Financing",
-   "project_name": "Cusco Transport Improvement Project",
-   "impagency": "COPESCO",
+   "proj_id": "P132505",
    "countryshortname": "Peru",
-   "totalcommamt": "120,000,000",
    "boardapprovaldate": "2014-02-28T00:00:00Z",
-   "closingdate": "8/31/2024 12:00:00 AM",
-   "url": "https://projects.worldbank.org/en/projects-operations/project-detail/P132505",
-   "status": "Closed"
+   "curr_ibrd_commitment": "120000000",
+   "totalamt": "120000000",
+   "regionname": "Latin America and Caribbean",
+   "closingdate": "2024-08-31",
+   "impagency": "COPESCO",
+   "status": "Closed",
+   "project_name": "Cusco Transport Improvement Project",
+   "financers": [
+    {
+     "fincrname": "Borrower/Recipient",
+     "fincr_curr_amt": "32600000",
+     "fincr_usd_amt": "32600000",
+     "fincr_id": "BORR",
+     "fincr_curr_id": "USD  ",
+     "projectfinancialtype": "Local Contributor"
+    },
+    {
+     "fincrname": "International Bank for Reconstruction and Development",
+     "fincr_curr_amt": "120000000",
+     "fincr_usd_amt": "120000000",
+     "fincr_id": "IBRD",
+     "fincr_curr_id": "USD  ",
+     "projectfinancialtype": "World Bank Group"
+    }
+   ],
+   "curr_project_cost": "152600000",
+   "curr_ida_commitment": "0"
+  },
+  "P130972": {
+   "id": "P130972",
+   "proj_id": "P130972",
+   "countryshortname": "Colombia",
+   "boardapprovaldate": "2012-12-13T00:00:00Z",
+   "curr_ibrd_commitment": "150000000",
+   "totalamt": "150000000",
+   "regionname": "Latin America and Caribbean",
+   "closingdate": "2013-06-30",
+   "project_abstract": "The First Programmatic Productive and Sustainable Cities Development Policy Loan (DPL) Program will support a comprehensive set of policy and regulatory reforms that aim to: (i) improve access to basic water and sanitation and urban transport services, and mitigate vulnerability to natural disasters for the urban poor; (ii) promote the provision of affordable and safe low-income housing solutions;…",
+   "impagency": "National Planning Department",
+   "status": "Closed",
+   "project_name": "Productive and Sustainable Cities Development Policy Loan",
+   "financers": [
+    {
+     "fincrname": "International Bank for Reconstruction and Development",
+     "fincr_curr_amt": "0",
+     "fincr_usd_amt": "150000000",
+     "fincr_id": "IBRD",
+     "fincr_curr_id": "     ",
+     "projectfinancialtype": "World Bank Group"
+    }
+   ],
+   "curr_project_cost": "150000000",
+   "curr_ida_commitment": "0"
+  },
+  "P130528": {
+   "id": "P130528",
+   "proj_id": "P130528",
+   "countryshortname": "Bolivia",
+   "boardapprovaldate": "2012-10-23T00:00:00Z",
+   "curr_ibrd_commitment": "0",
+   "totalamt": "24000000",
+   "regionname": "Latin America and Caribbean",
+   "closingdate": "2017-09-30",
+   "status": "Closed",
+   "project_name": "BO Urban Infrastructure Project (II) Additional Finance",
+   "financers": [
+    {
+     "fincrname": "IDA Credit",
+     "fincr_curr_amt": "16000000",
+     "fincr_usd_amt": "24000000",
+     "fincr_id": "IDA",
+     "fincr_curr_id": "XDR  ",
+     "projectfinancialtype": "World Bank Group"
+    }
+   ],
+   "curr_project_cost": "24000000",
+   "curr_ida_commitment": "24000000"
+  },
+  "P129561": {
+   "id": "P129561",
+   "proj_id": "P129561",
+   "countryshortname": "Peru",
+   "boardapprovaldate": "2011-11-29T00:00:00Z",
+   "regionname": "Latin America and Caribbean",
+   "closingdate": "2017-12-31",
+   "impagency": "Protransporte",
+   "status": "Closed",
+   "project_name": "PE Mainstreaming inclusive design and universal mobility in Lima",
+   "financers": [
+    {
+     "fincrname": "Japan Policy and Human Resources Development Fund",
+     "fincr_curr_amt": "0",
+     "fincr_usd_amt": "2500000",
+     "fincr_id": "PHRD",
+     "fincr_curr_id": "     ",
+     "projectfinancialtype": "Trust Funds"
+    }
+   ],
+   "curr_project_cost": "2500000"
   }
  },
  "facets": {}
