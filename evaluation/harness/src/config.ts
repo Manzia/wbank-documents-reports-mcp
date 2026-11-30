@@ -26,6 +26,8 @@ export const MODEL_ATTEMPTS = 6;
 export const TOOL_CALL_LIMIT = 200;
 export const TOOL_CALL_WINDOW_MS = 5 * 60_000;
 export const CASES_IN_FLIGHT = 2;
+// --rejudge calls only the judge, so more cases can be judged at once.
+export const REJUDGE_CASES_IN_FLIGHT = 4;
 // A tool call is abandoned after this long without a progress notification, and after MAX_TOTAL in any case.
 export const TOOL_CALL_TIMEOUT_MS = 120_000;
 export const TOOL_CALL_MAX_TOTAL_MS = 10 * 60_000;

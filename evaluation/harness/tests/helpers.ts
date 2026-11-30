@@ -166,11 +166,11 @@ export const claudeRefusal = (category: string | null): Message =>
     }) as unknown as Message;
 
 export const passingVerdict = {
-    right_sources: { pass: true, reason: 'Used the expected search.' },
-    grounded: { pass: true, reason: 'All claims cited.' },
-    complete: { pass: true, reason: 'Answered.' },
-    scoped: { pass: true, reason: 'Limits stated.' },
-    summary: 'Good answer.',
+    right_sources: { pass: true, cause: 'none', reason: 'The expected search is in the outputs.' },
+    grounded: { pass: true, cause: 'none', reason: 'Nothing wrong or misleading.' },
+    complete: { pass: true, cause: 'none', reason: 'Every item is covered.' },
+    scoped: { pass: true, cause: 'none', reason: 'Counts and pages shown.' },
+    summary: 'Good outputs.',
 };
 
 export const verdictReply = (verdict: unknown): Message => claudeReply(JSON.stringify(verdict));

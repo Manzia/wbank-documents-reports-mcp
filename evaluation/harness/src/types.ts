@@ -46,15 +46,25 @@ export interface TurnRecord {
     usage: { inputTokens: number; outputTokens: number };
 }
 
+// Why a part failed (design §10.3): `server`, an output for a call the agent made was wrong, misleading or short of
+// what that call should return; `calls`, the agent never made a call that would have returned what is missing.
+export const CAUSES = ['server', 'calls'] as const;
+export type Cause = (typeof CAUSES)[number];
+
 export interface PartVerdict {
     pass: boolean;
     reason: string;
+    // Set on a failed part. Verdicts from before OPS-006 have none; they count as `server`.
+    cause?: Cause;
 }
 
 export interface Verdict {
     parts: Record<RubricPart, PartVerdict>;
     summary: string;
+    // The run passes when no part failed for a `server` cause; a `calls` gap does not count against the server.
     pass: boolean;
+    // Every part passed outright.
+    allPartsPass?: boolean;
 }
 
 export interface RunRecord {
@@ -80,4 +90,6 @@ export interface CaseResult {
     runs: RunRecord[];
     passes: number;
     pass: boolean;
+    // Set by --rejudge: the results directory whose conversations were judged again.
+    rejudgeOf?: string;
 }

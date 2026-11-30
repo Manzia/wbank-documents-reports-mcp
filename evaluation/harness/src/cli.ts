@@ -14,6 +14,15 @@ process.exitCode = await main(process.argv.slice(2), {
     out: (line) => console.log(line),
     err: (line) => console.error(line),
     today: () => new Date().toISOString().slice(0, 10),
+    createJudge: async () => {
+        const claudeKey = new ApiKey(new SecretsManagerClient({ region: REGION }), CLAUDE_KEY);
+        await claudeKey.get();
+        return keyed(
+            claudeKey,
+            (apiKey) => new Anthropic({ apiKey, timeout: MODEL_TIMEOUT_MS, maxRetries: MODEL_ATTEMPTS - 1 }),
+            claudeKeyRejected,
+        );
+    },
     createModels: async () => {
         const secrets = new SecretsManagerClient({ region: REGION });
         const geminiKey = new ApiKey(secrets, GEMINI_KEY);
