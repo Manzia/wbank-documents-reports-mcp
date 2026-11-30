@@ -186,7 +186,7 @@ Also out-of-band, not in any stack: the Secrets Manager secret
 `wbank-documents-reports-mcp/gemini/access` (field `gemini-api-key`), the
 Gemini API key for the evaluation's agent under test, Gemini 3.8 Flash (design
 §10.3, OPS-004). Only the harness reads it, on your Mac. Sessions can't, so
-evaluation runs (MCP-150, MCP-171, fix-task re-runs) are yours.
+evaluation runs (MCP-150, fix-task re-runs, MCP-172's launch sample) are yours.
 
 Also out-of-band (console), not in any stack: the public Route 53 hosted zone
 `worldbank-mcp.manzia.com` (`Z0958616XII8519LOW0Q`), delegated by 4 NS records

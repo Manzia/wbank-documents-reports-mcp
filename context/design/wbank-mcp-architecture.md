@@ -439,7 +439,7 @@ A case passes only if **all** of the following hold:
 - **Judge:** a judge model, **Claude Haiku 5.5** (`claude-haiku-5-5`) through the **Claude API**, scores each answer against the rubric and the reference answer. It uses the same key as the server's Haiku calls (§7): secret `wbank-documents-reports-mcp/claude/access`, field `claude-api-key`. **A person reviews every failure and at least 25% of passes** before sign-off.
 - *Changed 2026-11-29 (OPS-004):* the agent was Claude Sonnet 5.5 and the judge Claude Opus 5.5, both on Bedrock, which still refuses Claude 5.5 for this account (MCP-102 F1).
 - **Stability:** each case runs **3 times**, and passes if at least 2 of 3 runs pass.
-- **Launch gate:** **at least 37 of 41 cases (≥ 90%)** pass on the production stack. In addition, a manual acceptance test covers requirement 1: someone adds the URL as a custom connector in the **Claude, ChatGPT and Gemini web apps**, confirms the tools appear, and completes one query from each tier with citations.
+- **Launch gate:** **at least 37 of 41 cases (≥ 90%)** pass on the production stack. It is measured by one full run before hardening, updated by re-runs of the cases each fix touched, and, after hardening, by a re-run of a random 25% of the cases (drawn within each tier) whose results replace the earlier ones. *Changed 2026-11-29 (OPS-005): was a second full run after hardening.* In addition, a manual acceptance test covers requirement 1: someone adds the URL as a custom connector in the **Claude, ChatGPT and Gemini web apps**, confirms the tools appear, and completes one query from each tier with citations.
 - **Where it runs:** on demand, before launch and before releases, on the operator's Mac with the `wb-mcp` profile, which can read both secrets. It is not part of the production stack. Dispatcher sessions can't run it: their policy denies Secrets Manager and their sandbox can't reach either API. They can read and analyse the results files.
 
 ---
@@ -520,4 +520,4 @@ A case passes only if **all** of the following hold:
    - Add the pipeline step that re-syncs the gateway target after deploy.
    - One-time manual step: add the NS delegation in the `manzia.com` zone.
 5. **Evaluate and iterate** until at least 37 of 41 cases pass.
-6. **Harden and accept:** move WAF rules to Block, set the final rate limits, publish the README guide, and run the manual acceptance test in the three web apps.
+6. **Harden and accept:** move WAF rules to Block, set the final rate limits, publish the README guide, re-run a 25% sample of the evaluation (§10.3), and run the manual acceptance test in the three web apps.

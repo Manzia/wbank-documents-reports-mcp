@@ -2,9 +2,9 @@
 
 Runs the evaluation set (`evaluation/cases/`, MCP-120) against the public endpoint and scores each answer
 (design §10.3). It runs **on demand only**: never in CI or on a schedule (design §13, A7). It runs on the operator's
-Mac with the `wb-mcp` profile, which can read the two API keys: the full runs MCP-150 and MCP-171, and the `--case`
-re-runs that end each fix task. Dispatcher sessions can't run it (their policy denies Secrets Manager and their
-sandbox can't reach either API); they can run `--dry-run` and analyse committed results.
+Mac with the `wb-mcp` profile, which can read the two API keys: the full run MCP-150, the `--case` re-runs that end
+each fix task, and MCP-172's launch sample. Dispatcher sessions can't run it (their policy denies Secrets Manager and
+their sandbox can't reach either API); they can run `--dry-run` and analyse committed results.
 
 ```sh
 cd evaluation

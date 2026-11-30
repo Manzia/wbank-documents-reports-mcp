@@ -111,8 +111,8 @@ You implement exactly one task from the plan, in the public repo `Manzia/wbank-d
 ## Evaluation runs
 - **You can't run evaluations.** The harness calls the Gemini API (agent) and the Claude API (judge)
   with keys in Secrets Manager, which your policy denies and your sandbox can't reach. Roy runs them
-  locally: the full runs MCP-150 and MCP-171, and the `--case` re-runs that end each fix task. You
-  may run `npm run eval -- --dry-run` and read and analyse committed results.
+  locally: the full run MCP-150, the `--case` re-runs that end each fix task, and the launch sample
+  in MCP-172. You may run `npm run eval -- --dry-run` and read and analyse committed results.
 - Pace runs as the harness does; never raise its rate limits to finish faster.
 
 ## Pull request behaviour
