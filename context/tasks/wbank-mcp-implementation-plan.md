@@ -782,7 +782,8 @@ It runs after MCP-160 because both change `search-projects.ts`, and sector filte
    variants, it is dropped (`reformulate.ts`). In Q3-04 this missed P504400.
 2. The same inputs give the same search, so a call with only `offset` changed returns the next page of
    the same results (Q1-09). Either the variants are the same for the same input on any instance, or the
-   result names the variants it ran so the next call can repeat them. No new storage (design §5).
+   result names the variants it ran so the next call can repeat them. No new storage: that would be
+   a design addition, which needs your approval.
 3. The count line can't be read as a total when it isn't one. It gives each variant's upstream total and
    how many records were fetched and merged. Today "24 matching records" under "up to 24 per keyword
    variant" stands for a search with 3,744 matches (Q1-09).
