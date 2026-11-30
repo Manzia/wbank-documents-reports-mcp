@@ -144,7 +144,7 @@ What remains outside the guard:
 | G14 | **Background sessions get the background service's environment, not the caller's** | Reference project, 2026-10-30: sessions ran with another task's credentials | Credentials and token go in a per-session settings file (`~/.wbank-mcp-dispatch/sessions/<ID>.json`, mode 600, unreadable by sessions); `claude` itself runs with no `AWS_*` or `GH_TOKEN`. |
 | G15 | **Sessions act as your GitHub user**, so GitHub doesn't notify you of their PRs | The token is yours | macOS notifications for blocked and stale sessions; bookmark the "ready to review" search (runbook §5). |
 | G16 | **Evaluation runs hit the public endpoint from your Mac's IP** | Design §8.1: 300 requests per 5 minutes per IP | The harness paces tool calls to stay under 200 per 5 minutes (MCP-121). Until hardening (MCP-170) the per-IP rules only count. |
-| G17 | **Evaluation runs cost API spend** (Gemini 3.8 Flash as the agent on the Gemini API, Haiku 5.5 as the judge on the Claude API; one full run of 41 cases × 3, and a launch sample of 11 × 3) and **need the two API keys** | Design §10.3 | You run them on your Mac (MCP-150, the fix-task re-runs and MCP-172's sample); sessions can't read the keys or reach the APIs. Never scheduled or in CI (A7 rejected). |
+| G17 | **Evaluation runs cost API spend** (Gemini 3.8 Flash as the agent on the Gemini API, Haiku 5.5 as the judge on the Claude API; one full run of 41 cases × 3, and a launch sample of 11 × 3) and **need the two API keys** | Design §10.3 | You run them on your Mac (MCP-150, the fix-task re-runs and MCP-172's sample); sessions can't read the keys or reach the APIs. A re-judge (`--rejudge`) calls only the judge. Never scheduled or in CI (A7 rejected). |
 | G18 | **`documents1.worldbank.org` access could change** | Design §12, top risk | MCP-102 checks it first; any failure there is reported to you before the tool code depends on it. |
 | G19 | **Upstream content is untrusted** (World Bank document text, API fields) | Design §7 | Sessions treat it as data. Unit tests use recorded fixtures, never the network. |
 | G20 | **A stalled session looks taken forever** (crashed, or waiting on a question) | — | Stale check: no commit and no PR activity for `stale_hours` → notification. Blocked sessions also notify. The dispatcher never restarts a task from scratch. |
@@ -709,10 +709,12 @@ onwards) and in `wbank-mcp-tasks.yaml`, and their place before MCP-170 in `depen
 
 **Acceptance:**
 1. One full run (41 cases × 3) against the production endpoint, at the deployed commit named in the
-   record.
+   record, scored by the judge of design §10.3 (the server's tool outputs, OPS-006). Run 1's recorded
+   conversations re-judged with `--rejudge` count as this run.
 2. The record: the pass count against the gate (37 of 41), and for each failing case the rubric part
-   that failed, the likely cause (tool, guidance, term resolution, upstream, judge) and a proposed fix with the
-   task it would belong to. **No code fixes in this task.**
+   that failed, the likely cause (tool, term resolution, upstream, judge) and a proposed fix with the
+   task it would belong to. Call gaps (cause `calls`) are listed but don't fail a case. **No code fixes
+   in this task.**
 3. You have reviewed every failure and 25% of the passing cases, chosen at random (design §10.3).
    The record lists the sample and notes any verdict you overturned.
 4. Each fix you want is a task with Owns and acceptance checks, added to the plan and the task file

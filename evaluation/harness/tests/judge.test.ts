@@ -59,7 +59,9 @@ describe('buildJudgePrompt', () => {
         expect(prompt).toContain('result text');
         expect(prompt).toContain('<turn n="2">\n<user>refine</user>');
         expect(prompt).toContain('error="true"');
-        expect(prompt).toContain('<answer>\nThree documents.\n</answer>');
+        // The agent's answers are never shown to the judge (OPS-006).
+        expect(prompt).not.toContain('<answer>');
+        expect(prompt).not.toContain('Three documents.');
         expect(prompt).not.toContain('omitted by the harness');
         expect(JSON.parse(buildJudgePrompt(makeCase(), []).match(/<case>\n([\s\S]*)\n<\/case>/)?.[1] ?? '').notes).toBe(
             undefined,
@@ -83,19 +85,38 @@ describe('buildJudgePrompt', () => {
 });
 
 describe('parseVerdict', () => {
-    it('derives the overall result from the four parts', () => {
+    it('derives the overall result from the four parts and their causes', () => {
         expect(parseVerdict(passingVerdict)).toEqual({
             parts: {
-                right_sources: passingVerdict.right_sources,
-                grounded: passingVerdict.grounded,
-                complete: passingVerdict.complete,
-                scoped: passingVerdict.scoped,
+                right_sources: { pass: true, reason: passingVerdict.right_sources.reason },
+                grounded: { pass: true, reason: passingVerdict.grounded.reason },
+                complete: { pass: true, reason: passingVerdict.complete.reason },
+                scoped: { pass: true, reason: passingVerdict.scoped.reason },
             },
-            summary: 'Good answer.',
+            summary: 'Good outputs.',
             pass: true,
+            allPartsPass: true,
         });
-        const failing = parseVerdict({ ...passingVerdict, scoped: { pass: false, reason: 'No coverage note.' } });
-        expect(typeof failing !== 'string' && failing.pass).toBe(false);
+        const server = parseVerdict({
+            ...passingVerdict,
+            scoped: { pass: false, cause: 'server', reason: 'No count.' },
+        });
+        expect(server).toMatchObject({
+            pass: false,
+            allPartsPass: false,
+            parts: { scoped: { pass: false, cause: 'server', reason: 'No count.' } },
+        });
+        // A call gap is reported but does not fail the run.
+        const gap = parseVerdict({
+            ...passingVerdict,
+            complete: { pass: false, cause: 'calls', reason: 'Never read.' },
+        });
+        expect(gap).toMatchObject({ pass: true, allPartsPass: false, parts: { complete: { cause: 'calls' } } });
+        // A failed part with no usable cause counts as a server failure.
+        for (const cause of ['none', undefined, 'other']) {
+            const v = parseVerdict({ ...passingVerdict, grounded: { pass: false, cause, reason: 'x' } });
+            expect(v).toMatchObject({ pass: false, parts: { grounded: { cause: 'server' } } });
+        }
         // A `pass` field from the judge is ignored.
         const claimed = parseVerdict({ ...passingVerdict, grounded: { pass: false, reason: 'x' }, pass: true });
         expect(typeof claimed !== 'string' && claimed.pass).toBe(false);
@@ -129,6 +150,12 @@ describe('judgeRun', () => {
             output_config: { effort: 'high', format: { type: 'json_schema', schema: VERDICT_SCHEMA } },
         });
         expect(VERDICT_SCHEMA.required).toEqual(['right_sources', 'grounded', 'complete', 'scoped', 'summary']);
+        expect((VERDICT_SCHEMA.properties as Record<string, unknown>).grounded).toMatchObject({
+            required: ['pass', 'cause', 'reason'],
+            properties: { cause: { enum: ['none', 'server', 'calls'] } },
+        });
+        expect(JUDGE_SYSTEM).toContain("You do not see the agent's answer.");
+        expect(JUDGE_SYSTEM).toContain('"calls": the outputs lack it only because the agent never made a call');
         for (const field of ['temperature', 'top_p', 'top_k', 'thinking', 'tools', 'tool_choice']) {
             expect(request).not.toHaveProperty(field);
         }
