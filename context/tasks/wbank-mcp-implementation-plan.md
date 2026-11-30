@@ -764,7 +764,12 @@ set (41 × 3) to a 25% sample.*
 3. You have reviewed every failure in the sample and at least 25% of its passes (design §10.3).
 4. In each of the Claude, ChatGPT and Gemini web apps, the connector is added from the README guide,
    the five tools appear, and one query from each tier (design §9) is answered with citations.
-5. The Bedrock Haiku 5.5 quota from MCP-102 is above the `read_document` peak (design §8.3 note).
+5. The Claude API rate limits for `claude-haiku-5-5` on the server's key
+   (`wbank-documents-reports-mcp/claude/access`): requests, input tokens and output tokens per minute,
+   from the Claude Console's Limits page, are above the `read_document` peak of 120 calls per minute
+   (design §8.3 note). The record gives the values. The evaluation judge uses the same key, so
+   evaluation runs share these limits. If Haiku has moved back to Bedrock (`HAIKU_BACKEND` removed),
+   check the Bedrock quota from MCP-102 instead.
 6. The record ends with `Launch: approved` and the date.
 
 #### MCP-180 — Least-privilege deploy role (👤)
