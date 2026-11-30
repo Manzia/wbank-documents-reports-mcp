@@ -12,7 +12,7 @@
 
 ## 1. Summary
 
-- **24 tasks** (`MCP-100` … `MCP-180`) in waves 0–6: **17 local, 7 human. No cloud tasks.** This
+- **25 tasks** (`MCP-100` … `MCP-180`) in waves 0–6: **18 local, 7 human. No cloud tasks.** This
   project runs Claude Code sessions **on Roy's Mac only**: no cloud sessions, scheduled tasks, routines
   or remote agents (§2.1).
 - **One dispatcher, no manual assignment.** `scripts/dispatch/dispatch-local.sh` is run every 15
@@ -35,7 +35,7 @@
   the three web apps, reviewing evaluation results, sign-off, the least-privilege switch).
 - **Peak parallelism:** waves 1–3 overlap. The evaluation set (MCP-120) runs alongside the skeleton,
   and the search and reading tools (MCP-132, MCP-133) run in parallel. `local_capacity` is 2.
-- **Critical path:** 100 → 101 → 102 → 112 → 113 → 114 → 135 → 140 → 150 → 160 → 170 → 172.
+- **Critical path:** 100 → 101 → 102 → 112 → 113 → 114 → 135 → 140 → 150 → 160 → 161 → 170 → 172.
   The NS delegation (MCP-111) and the tool code (MCP-130…134) must be ready by the time their
   dependants reach the front.
 
@@ -729,6 +729,7 @@ full set, unless you ask.
 | ID | Title | Runs | Depends on | Infra |
 |---|---|---|---|---|
 | MCP-160 | Projects API v3 | 💻 | 150 | no |
+| MCP-161 | Search and term handling | 💻 | 150, 160 | no |
 
 #### MCP-160 — Projects API v3 (💻)
 
@@ -767,11 +768,39 @@ to this. MCP-102 checked the Projects API's behaviour on v2 only.
 7. After the deploy, you re-run `--case Q3-02,Q3-04,Q3-09,Q4-01,Q4-02,Q4-03,Q4-05,Q4-07,Q4-09` and attach
    the result to the PR.
 
+#### MCP-161 — Search and term handling (💻)
+
+Found in MCP-150: two failing cases (Q1-09, Q3-04) and server failures in four passing ones (Q1-07, Q3-06,
+Q4-10, Q4-11) come from how the search tools turn a request into upstream queries and merge the results.
+It runs after MCP-160 because both change `search-projects.ts`, and sector filters behave differently in v3.
+
+**Owns:** `mcp-server/server/src/haiku/reformulate.ts`, `mcp-server/server/src/tools/{search-documents,search-projects}.ts`,
+`mcp-server/server/src/vocabulary/resolve.ts`, their tests; record.
+
+**Acceptance:**
+1. The query as typed is always one of the variants that runs. Today, when Haiku returns 2 or more
+   variants, it is dropped (`reformulate.ts`). In Q3-04 this missed P504400.
+2. The same inputs give the same search, so a call with only `offset` changed returns the next page of
+   the same results (Q1-09). Either the variants are the same for the same input on any instance, or the
+   result names the variants it ran so the next call can repeat them. No new storage (design §5).
+3. The count line can't be read as a total when it isn't one. It gives each variant's upstream total and
+   how many records were fetched and merged. Today "24 matching records" under "up to 24 per keyword
+   variant" stands for a search with 3,744 matches (Q1-09).
+4. The merged list is sorted as the result says. One variant that hits its fetch cap doesn't crowd out
+   the others' records (Q4-10: "newest first" whose newest record is from 2021; Q3-06: "29, 1, 40").
+5. A broad sector (e.g. "Energy", "Agriculture") resolves to its major sector instead of being refused
+   for passing 500 characters (Q3-06, Q3-16, Q4-09).
+6. A hyphenated author name (e.g. "Al-Samarrai") matches that author, not its parts (Q1-07).
+7. When a quoted variant returns no records, a broader unquoted one runs too, and the result says so
+   (Q4-11).
+8. After the deploy, you re-run `--case Q1-07,Q1-09,Q3-04,Q3-06,Q4-10,Q4-11` and attach the result to
+   the PR.
+
 ### 5.9 Wave 6 — Harden, accept, launch (design §14 step 6)
 
 | ID | Title | Runs | Depends on | Infra |
 |---|---|---|---|---|
-| MCP-170 | Hardening | 💻 | 150, 160 (and the other fix tasks) | yes |
+| MCP-170 | Hardening | 💻 | 150, 160, 161 (and any other fix tasks) | yes |
 | MCP-172 | Launch sample, acceptance and sign-off | 👤 (after deploy) | 170 | no |
 | MCP-180 | Least-privilege deploy role | 👤 | 172 | no |
 
