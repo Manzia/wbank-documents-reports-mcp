@@ -901,10 +901,11 @@ Resources:
         - 2a03:ace0::/32
         - 2c0f:fb50::/32
 
-  # Design §8.1, rules in evaluation order. Rules 2 and 3 start in COUNT for
-  # one week from the MCP-114 deploy, then move to Block (MCP-170). Rule 4
-  # needs the 64 KB body inspection limit: WAF can't see past the limit, so
-  # a larger body counts as oversize and matches.
+  # Design §8.1, rules in evaluation order. Rules 2 and 3 ran in COUNT from
+  # the MCP-114 deploy to the end of the first full evaluation run (MCP-150)
+  # and counted no request, so they block at the design's thresholds
+  # (MCP-170). Rule 4 needs the 64 KB body inspection limit: WAF can't see
+  # past the limit, so a larger body counts as oversize and matches.
   CloudFrontWebAcl:
     Type: AWS::WAFv2::WebACL
     Properties:
@@ -936,7 +937,7 @@ Resources:
         - Name: ai-platform-rate
           Priority: 1
           Action:
-            Count: {}
+            Block: {}
           Statement:
             RateBasedStatement:
               Limit: 3000
@@ -956,7 +957,7 @@ Resources:
         - Name: per-ip-rate
           Priority: 2
           Action:
-            Count: {}
+            Block: {}
           Statement:
             RateBasedStatement:
               Limit: 300
@@ -1049,9 +1050,9 @@ Resources:
         DNSName: !GetAtt Distribution.DomainName
         HostedZoneId: Z2FDTNDATAQYW2
 
-  # Design §8.3. Gateway-wide budgets, changeable without interruption; they
-  # fail open, and the WAF per-IP rules still apply. A tool without an entry
-  # (diagnostic) is held only by the target budget. No connection limit (D8).
+  # Design §8.3, final values (MCP-170). Gateway-wide budgets, changeable
+  # without interruption; they fail open, and the WAF per-IP rules still
+  # apply. Every tool has an entry. No connection limit (D8).
   ToolRateLimit:
     Type: AWS::BedrockAgentCore::GatewayRateLimit
     Properties:
@@ -1167,7 +1168,7 @@ Resources:
       TreatMissingData: notBreaching
 
   # p95 of each tool's end-to-end duration at the gateway; the alarm takes the
-  # slowest tool. The diagnostic tool is left out: it runs long on purpose.
+  # slowest tool.
   ToolDurationAlarm:
     Type: AWS::CloudWatch::Alarm
     Properties:
@@ -1480,7 +1481,7 @@ Resources:
       TreatMissingData: notBreaching
 
   # Design §11: one dashboard for the alarmed metrics, plus the CloudFront web
-  # ACL's per-rule counts for the COUNT-mode week (MCP-170).
+  # ACL's blocks by rate rule.
   Dashboard:
     Type: AWS::CloudWatch::Dashboard
     Properties:
@@ -1566,8 +1567,8 @@ Resources:
                   "metrics": [
                     ["AWS/WAFV2", "AllowedRequests", "WebACL", "${CloudFrontWebAclName}", "Rule", "ALL"],
                     ["AWS/WAFV2", "BlockedRequests", "WebACL", "${CloudFrontWebAclName}", "Rule", "ALL"],
-                    ["AWS/WAFV2", "CountedRequests", "WebACL", "${CloudFrontWebAclName}", "Rule", "ai-platform-rate"],
-                    ["AWS/WAFV2", "CountedRequests", "WebACL", "${CloudFrontWebAclName}", "Rule", "per-ip-rate"]
+                    ["AWS/WAFV2", "BlockedRequests", "WebACL", "${CloudFrontWebAclName}", "Rule", "ai-platform-rate"],
+                    ["AWS/WAFV2", "BlockedRequests", "WebACL", "${CloudFrontWebAclName}", "Rule", "per-ip-rate"]
                   ]
                 }
               },
