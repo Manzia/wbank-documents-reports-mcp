@@ -353,7 +353,7 @@ Rules are listed in evaluation order. **[Assumption]:** all thresholds are start
 | 3 | **Per-IP rate rule, everyone else** | Block above **300 requests per 5 minutes per IP** (about 1 per second sustained) | Volumetric abuse from individual sources |
 | 4 | **Request body size:** body over 64 KB | Block | MCP tool calls are small, so this drops oversized payloads |
 
-Rules 2 and 3 start in **COUNT** mode for the first week, then move to Block (AWS best practice), using sampled requests. The AI-platform IP set is refreshed by hand; automating that refresh is A6, on hold.
+Rules 2 and 3 start in **COUNT** mode, then move to Block (AWS best practice) at hardening, once the counts cover the first full evaluation run. That run is the heaviest traffic before launch, since the endpoint isn't advertised until then. *Changed 2026-11-29 (OPS-005): was a fixed first week.* The AI-platform IP set is refreshed by hand; automating that refresh is A6, on hold.
 
 ### 8.2 WAF web ACL on the gateway (regional)
 

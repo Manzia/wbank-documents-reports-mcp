@@ -143,7 +143,7 @@ What remains outside the guard:
 | G13 | **`claude agents` lists every project's background sessions** on the Mac | `claude agents --json` shows other repos' sessions | The dispatcher keeps only sessions whose `cwd` is under `<repo>/.claude/worktrees/`, so other projects' sessions never use this project's capacity. It doesn't pass `--cwd`: that flag matches a session's project (the repo root), so `--cwd <repo>/.claude/worktrees` listed nothing and running sessions looked stopped (2026-11-23). |
 | G14 | **Background sessions get the background service's environment, not the caller's** | Reference project, 2026-10-30: sessions ran with another task's credentials | Credentials and token go in a per-session settings file (`~/.wbank-mcp-dispatch/sessions/<ID>.json`, mode 600, unreadable by sessions); `claude` itself runs with no `AWS_*` or `GH_TOKEN`. |
 | G15 | **Sessions act as your GitHub user**, so GitHub doesn't notify you of their PRs | The token is yours | macOS notifications for blocked and stale sessions; bookmark the "ready to review" search (runbook §5). |
-| G16 | **Evaluation runs hit the public endpoint from your Mac's IP** | Design §8.1: 300 requests per 5 minutes per IP | The harness paces tool calls to stay under 200 per 5 minutes (MCP-121). In the first week the per-IP rules only count. |
+| G16 | **Evaluation runs hit the public endpoint from your Mac's IP** | Design §8.1: 300 requests per 5 minutes per IP | The harness paces tool calls to stay under 200 per 5 minutes (MCP-121). Until hardening (MCP-170) the per-IP rules only count. |
 | G17 | **Evaluation runs cost API spend** (Gemini 3.8 Flash as the agent on the Gemini API, Haiku 5.5 as the judge on the Claude API; one full run of 41 cases × 3, and a launch sample of 11 × 3) and **need the two API keys** | Design §10.3 | You run them on your Mac (MCP-150, the fix-task re-runs and MCP-172's sample); sessions can't read the keys or reach the APIs. Never scheduled or in CI (A7 rejected). |
 | G18 | **`documents1.worldbank.org` access could change** | Design §12, top risk | MCP-102 checks it first; any failure there is reported to you before the tool code depends on it. |
 | G19 | **Upstream content is untrusted** (World Bank document text, API fields) | Design §7 | Sessions treat it as data. Unit tests use recorded fixtures, never the network. |
@@ -414,7 +414,8 @@ the alias record.
 3. The web ACL has the four rules of design §8.1 in order: IP reputation (Block); per-IP tier for the
    AI-platform IP sets built from `mcp-server/waf/ai-platform-ranges.json`, 3,000 per 5 minutes; per-IP
    tier for everyone else, 300 per 5 minutes; body over 64 KB (Block). **Rules 2 and 3 are in COUNT.**
-   The PR records the deploy date, which starts the one-week COUNT period (MCP-170).
+   The PR records the deploy date, which starts the COUNT period. It ends when MCP-150's full run
+   has finished (MCP-170).
 4. An alias record in that zone points `worldbank-mcp.manzia.com` at the distribution. Output: `McpEndpoint` =
    `https://worldbank-mcp.manzia.com/mcp`.
 
@@ -737,9 +738,12 @@ full set, unless you ask.
 `README.md` (the "Add to Claude / ChatGPT / Gemini" guide).
 
 **Acceptance:**
-1. At least 7 days after MCP-114's deploy, CloudWatch WAF metrics for rules 2–3 are summarised in the
-   PR (peak counted requests per 5 minutes per rule). Both rules move to **Block**, with thresholds
-   adjusted only if those numbers show a need, and the reason stated.
+1. CloudWatch WAF metrics for rules 2–3, from MCP-114's deploy to the end of MCP-150's full run, are
+   summarised in the PR: peak counted requests per 5 minutes per rule, and whether any of that run's
+   requests were counted. Both rules move to **Block**, with thresholds adjusted only if those numbers
+   show a need, and the reason stated. The template's comments about the COUNT week change with them.
+   *Changed 2026-11-29 (OPS-005): was at least 7 days after
+   MCP-114's deploy.*
 2. Gateway rate limits are set to their final values, with the evidence from the gateway metrics.
 3. The `diagnostic` tool is removed; `tools/list` returns the five tools.
 4. `README.md` has the one-page guide from design §4.1 and the "unofficial, not affiliated" notice.
