@@ -765,7 +765,7 @@ to this. MCP-102 checked the Projects API's behaviour on v2 only.
 6. The record shows a live check of `get_project` and `search_projects` for P170132, P169342, P161534,
    P504400 and P508323, with their v3 closing dates and commitments (compare the table in the MCP-150
    record).
-7. After the deploy, you re-run `--case Q3-02,Q3-04,Q3-09,Q4-01,Q4-02,Q4-03,Q4-05,Q4-07,Q4-09` and attach
+7. After the deploy, you re-run `--case Q3-02,Q3-04,Q3-09,Q4-01,Q4-02,Q4-03,Q4-05,Q4-07,Q4-09,Q4-10` and attach
    the result to the PR.
 
 #### MCP-161 — Search and term handling (💻)
