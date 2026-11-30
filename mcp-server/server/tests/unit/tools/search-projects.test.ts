@@ -80,7 +80,7 @@ describe('search_projects: the Q3 and Q4 query shapes', () => {
         expect(output).toContain("'active' matched the status Active.");
         // The query as typed is also the first variant, so two searches run.
         expect(output).toContain(
-            "Matching projects, per keyword search before the closing-date filter (separate searches that overlap, so their totals can't be added): 6 for agriculture (the query as typed); 6 for \"agricultural development\".\nMerged: the first 300 of each search, newest approval first; 12 fetched, 6 after removing duplicates. 6 of them are in the closing-date window.\nShowing 1–6, soonest closing date first (projects without one last).",
+            'Matching projects, per keyword search before the closing-date filter (separate searches that overlap, so their totals can\'t be added): 6 for agriculture (the query as typed); 6 for "agricultural development".\nMerged: the first 300 of each search, newest approval first; 12 fetched, 6 after removing duplicates. In the closing-date window: 6.\nShowing 1–6, soonest closing date first (projects without one last).',
         );
         expect(output).toContain('never add them up or call one the other');
         expect(output).toContain('call get_project with its project ID');
@@ -92,7 +92,11 @@ describe('search_projects: the Q3 and Q4 query shapes', () => {
         const { output, requests } = await run({ query: 'rural water', region: 'south asia', status: 'Active' }, [
             [(p) => p.regionname_exact === 'South Asia', 'projects-south-asia-rural-water'],
         ]);
-        expect(requests.map((p) => p.qterm)).toEqual(['rural water', '"rural water"', '"rural water supply" sanitation']);
+        expect(requests.map((p) => p.qterm)).toEqual([
+            'rural water',
+            '"rural water"',
+            '"rural water supply" sanitation',
+        ]);
         for (const params of requests) {
             expect(params).toMatchObject({
                 regionname_exact: 'South Asia',
@@ -196,6 +200,103 @@ describe('search_projects: the Q3 and Q4 query shapes', () => {
         ]);
         const approvals = [...output.matchAll(/Approved: (\S+)/g)].map((m) => m[1]);
         expect(approvals.slice(0, 3)).toEqual(['2024-09-13', '2024-05-28', '2023-06-26']);
+    });
+});
+
+const projectsReply = (total: number, list: { id: string; closing?: string; approved?: string }[]) => () =>
+    json({
+        total,
+        projects: Object.fromEntries(
+            list.map(({ id, closing, approved }) => [
+                id,
+                { id, project_name: `Project ${id}`, closingdate: closing, boardapprovaldate: approved },
+            ]),
+        ),
+    });
+
+describe('search_projects: search and term handling (MCP-161)', () => {
+    it('Q3-04: the query as typed runs even when Haiku adds words that match nothing', async () => {
+        scriptHaiku({ variants: ['"rural roads" World Bank project', '"rural roads" evaluation'] });
+        const { output, requests } = await run(
+            { query: 'rural roads', countries: ['Peru', 'Bolivia', 'Ecuador', 'Colombia'] },
+            [
+                [(p) => p.qterm === 'rural roads', 'projects-andean-rural-roads'],
+                [() => true, projectsReply(0, [])],
+            ],
+        );
+        expect(requests.map((p) => p.qterm)).toEqual([
+            'rural roads',
+            '"rural roads" World Bank project',
+            '"rural roads" evaluation',
+            // Each quoted variant that matched nothing, without quotes.
+            'rural roads World Bank project',
+            'rural roads evaluation',
+        ]);
+        expect(ids(output)[0]).toBe('P504400');
+        expect(output).toContain('17 for rural roads (the query as typed)');
+    });
+
+    it('Q3-06: closing-date searches give each total, what was scanned and what is in the window', async () => {
+        scriptHaiku({ variants: ['"electricity access" off-grid'] });
+        const { output } = await run(
+            { query: 'electrification', status: 'Closed', closing_from: '2019', sort: 'closing_latest' },
+            [
+                [
+                    (p) => p.qterm === 'electrification',
+                    projectsReply(5000, [
+                        { id: 'P1', closing: '2024-06-30' },
+                        { id: 'P2', closing: '2018-12-31' },
+                        { id: 'P3', closing: '2021-03-31' },
+                    ]),
+                ],
+                [
+                    (p) => p.qterm === '"electricity access" off-grid',
+                    projectsReply(2, [
+                        { id: 'P4', closing: '2025-12-31' },
+                        { id: 'P1', closing: '2024-06-30' },
+                    ]),
+                ],
+            ],
+        );
+        // A search that reached the scan limit doesn't crowd out the other's records: P4 closes latest.
+        expect(ids(output)).toEqual(['P4', 'P1', 'P3']);
+        expect(output).toContain(
+            'Matching projects, per keyword search before the closing-date filter (separate searches that overlap, so their totals can\'t be added): 5,000 for electrification (the query as typed); 2 for "electricity access" off-grid.\nMerged: the first 300 of each search, newest approval first; 5 fetched, 4 after removing duplicates. In the closing-date window: 3.\nShowing 1–3, latest closing date first (projects without one last).',
+        );
+        expect(output).toContain(`over the first ${MAX_CLOSING_SCAN} matches of each search only`);
+    });
+
+    it('Q4-11: broadens a quoted search that matched nothing in a closing-date search too', async () => {
+        scriptHaiku({});
+        const { output, requests } = await run({ query: '"solar mini-grid"', closing_to: '2030' }, [
+            [(p) => p.qterm === '"solar mini-grid"', projectsReply(0, [])],
+            [(p) => p.qterm === 'solar mini-grid', projectsReply(1, [{ id: 'P149239', closing: '2026-12-31' }])],
+        ]);
+        // The first page of the closing-date scan; each answer holds every match.
+        expect(requests.map((p) => [p.qterm, p.os])).toEqual([
+            ['"solar mini-grid"', '0'],
+            ['solar mini-grid', '0'],
+        ]);
+        expect(ids(output)).toEqual(['P149239']);
+        expect(output).toContain(
+            '0 for "solar mini-grid" (the query as typed); 1 for solar mini-grid ("solar mini-grid" without quotes, because it matched nothing).\nMerged: the first 300 of each search, by relevance; 1 fetched, 1 after removing duplicates. In the closing-date window: 1.',
+        );
+    });
+
+    it('Q1-09: repeats the keyword_variants given instead of making new ones', async () => {
+        scriptHaiku({ variants: ['other', 'words'] });
+        const { output, requests } = await run(
+            { query: 'rural water', keyword_variants: ['rural water', '"rural water"'], offset: 10 },
+            [[() => true, 'projects-south-asia-rural-water']],
+        );
+        expect(requests.map((p) => [p.qterm, p.rows, p.os])).toEqual([
+            ['rural water', '20', '0'],
+            ['"rural water"', '20', '0'],
+        ]);
+        expect(output).toContain('pass keyword_variants: ["rural water","\\"rural water\\""]');
+        expect(output).toContain(
+            'Ran the keyword_variants given, with the query as typed first; no new variants were made.',
+        );
     });
 });
 

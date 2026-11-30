@@ -87,7 +87,7 @@ describe('search_documents: the Q1 query shapes (expected-queries doc)', () => {
             expect.stringContaining('The EdTech Readiness Index'),
         ]);
         expect(output).toContain(
-            "Matching document records, per keyword search (separate searches that overlap, so their totals can't be added): 0 for digital learning in Uganda since 2020 (the query as typed); 1 for \"digital learning\"; 1 for \"education technology\" EdTech.\nMerged: the first 10 of each search, taken in turn by each search’s relevance rank; 2 fetched, 2 after removing duplicates.\nShowing 1–2, relevance (not date order).",
+            'Matching document records, per keyword search (separate searches that overlap, so their totals can\'t be added): 0 for digital learning in Uganda since 2020 (the query as typed); 1 for "digital learning"; 1 for "education technology" EdTech.\nMerged: the first 10 of each search, taken in turn by each search’s relevance rank; 2 fetched, 2 after removing duplicates.\nShowing 1–2, relevance (not date order).',
         );
         expect(output).toContain(
             '- keywords "digital learning": 1 matching records · count_exact=Uganda&strdate=2020-01-01&qterm="digital learning"&rows=10&os=0&enddate=2099-12-31',
@@ -278,6 +278,225 @@ describe('search_documents: the Q1 query shapes (expected-queries doc)', () => {
         expect(output).toContain('Showing 11–20');
         expect(output).toContain('call again with the same inputs, keyword_variants as listed above, and offset 20');
         expect(output).toMatch(/^1[1-9]\. |^20\. /m);
+    });
+});
+
+// Records for a qterm: `n` of them (newest first from `year`), with the total the search reports.
+const records = (prefix: string, n: number, total: number, year = 2019) =>
+    json({
+        total,
+        documents: Object.fromEntries(
+            Array.from({ length: n }, (_, i) => [
+                `${prefix}${i}`,
+                {
+                    id: `${prefix}${i}`,
+                    display_title: `${prefix} record ${i}`,
+                    docdt: `${year - i}-06-30T00:00:00Z`,
+                },
+            ]),
+        ),
+    });
+
+const byQterm = (table: Record<string, () => ReturnType<typeof json>>): Parameters<typeof routed>[0] =>
+    Object.entries(table).map(([qterm, reply]) => [(p: Params) => p.qterm === qterm, reply]);
+
+const ids = (output: string): string[] => [...output.matchAll(/Document ID: (\S+)/g)].map((m) => m[1]);
+
+describe('search_documents: search and term handling (MCP-161)', () => {
+    it('Q1-09: gives each search its own total and what was merged, never a cap read as the total', async () => {
+        scriptHaiku({ variants: ['"school connectivity" broadband', 'connectivity schools "digital learning"'] });
+        const { output } = await run(
+            { query: 'school connectivity' },
+            byQterm({
+                'school connectivity': () => records('T', 10, 3744),
+                '"school connectivity" broadband': () => records('B', 10, 10),
+                'connectivity schools "digital learning"': () => records('T', 2, 2),
+            }),
+        );
+        expect(output).toContain(
+            'Matching document records, per keyword search (separate searches that overlap, so their totals can\'t be added): 3,744 for school connectivity (the query as typed); 10 for "school connectivity" broadband; 2 for connectivity schools "digital learning".\nMerged: the first 10 of each search, taken in turn by each search’s relevance rank; 22 fetched, 20 after removing duplicates.\nShowing 1–10, relevance (not date order).',
+        );
+        expect(output).not.toMatch(/up to [\d,]+ per keyword/);
+        expect(output).toContain('- keywords school connectivity: 3,744 matching records ·');
+    });
+
+    it('Q1-09: the next page repeats the same keyword searches, whatever Haiku would answer now', async () => {
+        const routes = byQterm({
+            'school connectivity': () => records('T', 20, 3744),
+            A: () => records('A', 20, 50),
+            B: () => records('B', 20, 40),
+            'internet in schools': () => records('I', 20, 30),
+        });
+        scriptHaiku({ variants: ['A', 'B'] });
+        const first = await run({ query: 'school connectivity', language: 'English' }, routes);
+        const line = /pass keyword_variants: (\[.*\])$/m.exec(first.output);
+        const listedVariants = JSON.parse(line?.[1] ?? '[]') as string[];
+        expect(listedVariants).toEqual(['school connectivity', 'A', 'B']);
+        expect(first.output).toContain(
+            'For the next 10 records, call again with the same inputs, keyword_variants as listed above, and offset 10.',
+        );
+
+        // Another instance, or the same one later, would make other variants.
+        bedrock.reset();
+        forgetReformulations();
+        scriptHaiku({ variants: ['C', 'D'] });
+        const next = await run(
+            { query: 'school connectivity', language: 'English', keyword_variants: listedVariants, offset: 10 },
+            routes,
+        );
+        expect(haikuCalls()).toHaveLength(0);
+        expect(next.requests.map((p) => [p.qterm, p.rows, p.os])).toEqual([
+            ['school connectivity', '20', '0'],
+            ['A', '20', '0'],
+            ['B', '20', '0'],
+        ]);
+        expect(next.output).toContain(
+            'Ran the keyword_variants given, with the query as typed first; no new variants were made.',
+        );
+        expect(next.output).toContain('Showing 11–20');
+        // The same merged list: page 2 continues page 1.
+        const both = await run(
+            { query: 'school connectivity', language: 'English', keyword_variants: listedVariants, limit: 20 },
+            routes,
+        );
+        expect(ids(both.output)).toEqual([...ids(first.output), ...ids(next.output)]);
+
+        // A changed query stays the first search; the given variants fill the rest.
+        const changed = await run(
+            { query: 'internet in schools', keyword_variants: ['A', 'B', 'C'] },
+            routes.concat(byQterm({ C: () => records('C', 1, 1) })),
+        );
+        expect(changed.requests.map((p) => p.qterm)).toEqual(['internet in schools', 'A', 'B']);
+        const given = await run(
+            { keyword_variants: ['A', ' a ', '"unbalanced'] },
+            routes.concat(byQterm({ unbalanced: () => records('U', 1, 1) })),
+        );
+        expect(given.requests.map((p) => p.qterm)).toEqual(['A', 'unbalanced']);
+        expect(given.output).toContain('Ran the keyword_variants given; no new variants were made.');
+    });
+
+    it('Q4-10: merges newest first across searches, so a capped search does not crowd out the others', async () => {
+        scriptHaiku({ variants: ['"bus rapid transit" metro'] });
+        const { output } = await run(
+            { query: 'urban transport', sort: 'newest' },
+            byQterm({
+                // 10 of 5,000 records fetched, 2019 back to 2010.
+                'urban transport': () => records('U', 10, 5000),
+                // Its newest record is newer than all of them.
+                '"bus rapid transit" metro': () => records('M', 2, 2, 2026),
+            }),
+        );
+        const dates = [...output.matchAll(/Document date: (\S+)/g)].map((m) => m[1]);
+        expect(dates).toEqual([...dates].sort().reverse());
+        expect(ids(output).slice(0, 3)).toEqual(['M0', 'M1', 'U0']);
+        expect(output).toContain(
+            'Merged: the first 10 of each search, newest first, by document date; 12 fetched, 12 after removing duplicates.\nShowing 1–10, newest first, by document date.',
+        );
+    });
+
+    it('merges by relevance in turn, so every search contributes to the first page', async () => {
+        scriptHaiku({ variants: ['"bus rapid transit" metro'] });
+        const { output } = await run(
+            { query: 'urban transport' },
+            byQterm({
+                'urban transport': () => records('U', 10, 5000),
+                '"bus rapid transit" metro': () => records('M', 2, 2, 2026),
+            }),
+        );
+        expect(ids(output).slice(0, 5)).toEqual(['U0', 'M0', 'U1', 'M1', 'U2']);
+    });
+
+    it('Q4-11: runs a quoted search that matched nothing again without quotes, and says so', async () => {
+        scriptHaiku({});
+        const single = await run(
+            { query: '"electricity tariff reform"', countries: ['Uganda'] },
+            byQterm({
+                '"electricity tariff reform"': () => records('Q', 0, 0),
+                'electricity tariff reform': () => records('P', 5, 120),
+            }),
+        );
+        expect(single.requests.map((p) => [p.qterm, p.rows, p.os, p.count_exact])).toEqual([
+            ['"electricity tariff reform"', '10', '0', 'Uganda'],
+            ['electricity tariff reform', '10', '0', 'Uganda'],
+        ]);
+        expect(single.output).toContain(
+            'Matching document records: 0 for "electricity tariff reform", so the same words without quotes were searched too: 120. The records below are from that search.',
+        );
+        expect(single.output).toContain(
+            '- keywords electricity tariff reform ("electricity tariff reform" matched nothing, so it also ran without quotes): 120 matching records ·',
+        );
+        expect(ids(single.output)).toEqual(['P0', 'P1', 'P2', 'P3', 'P4']);
+        expect(single.output).toContain('and offset 5.');
+
+        bedrock.reset();
+        scriptHaiku({ variants: ['"tariff reform" Uzbekistan', 'energy tariffs'] });
+        const merged = await run(
+            { query: 'electricity tariff', facet: 'language' },
+            byQterm({
+                'electricity tariff': () => records('E', 3, 3),
+                '"tariff reform" Uzbekistan': () => records('Q', 0, 0),
+                'energy tariffs': () => records('T', 2, 2),
+                'tariff reform Uzbekistan': () => records('R', 4, 4),
+            }),
+        );
+        const broadened = merged.requests.find((p) => p.qterm === 'tariff reform Uzbekistan');
+        expect(broadened).toMatchObject({ rows: '10', os: '0' });
+        expect(broadened?.fct).toBeUndefined();
+        expect(merged.output).toContain(
+            '0 for "tariff reform" Uzbekistan; 2 for energy tariffs; 4 for tariff reform Uzbekistan ("tariff reform" Uzbekistan without quotes, because it matched nothing).',
+        );
+        expect(ids(merged.output)).toEqual(expect.arrayContaining(['R0', 'R1', 'R2', 'R3']));
+    });
+
+    it('does not broaden a search whose unquoted form already ran, or one without quotes', async () => {
+        scriptHaiku({ variants: ['"road fund"', 'maintenance'] });
+        const { requests } = await run(
+            { query: 'road fund' },
+            byQterm({
+                'road fund': () => records('A', 1, 1),
+                '"road fund"': () => records('Q', 0, 0),
+                maintenance: () => records('M', 0, 0),
+            }),
+        );
+        expect(requests.map((p) => p.qterm)).toEqual(['road fund', '"road fund"', 'maintenance']);
+    });
+
+    it('uses the facet of the unquoted search when the query as typed matched nothing', async () => {
+        scriptHaiku({});
+        const { output } = await run({ query: '"x y"', facet: 'country' }, [
+            [(p) => p.qterm === '"x y"', () => json({ total: 0, documents: {} })],
+            [
+                (p) => p.qterm === 'x y',
+                () => json({ total: 3, documents: { facets: { count_exact: { 0: { name: 'Kenya', count: 3 } } } } }),
+            ],
+        ]);
+        expect(output).toContain('- Kenya: 3');
+    });
+
+    it.each([
+        ['Al-Samarrai', '"Al-Samarrai"'],
+        ['Al-Samarrai, Samer', '"Al-Samarrai, Samer"'],
+        ['Samer  Al-Samarrai', 'Samer "Al-Samarrai"'],
+        ['"Samer Al-Samarrai"', '"Samer Al-Samarrai"'],
+        ['Patrinos', 'Patrinos'],
+    ])('Q1-07: sends author %j as %j', async (author, sent) => {
+        const { output, requests } = await run({ author }, [[() => true, () => records('A', 1, 1)]]);
+        expect(requests[0].authr).toBe(sent);
+        expect(output).toContain(`Filters: author: ${sent}`);
+        if (sent === author.replace(/\s+/g, ' ')) {
+            expect(output).not.toContain('Interpreted as');
+        } else {
+            expect(output).toContain(
+                `Author '${author}' was searched as ${sent}: the API matches each word of an author name on its own, so a hyphenated name or "Surname, First name" is sent as a phrase.`,
+            );
+        }
+    });
+
+    it('checks keyword_variants with its schema', () => {
+        const schema = searchDocuments.inputSchema;
+        expect(schema.safeParse({ keyword_variants: ['a', 'b', 'c', 'd'] }).success).toBe(false);
+        expect(schema.safeParse({ keyword_variants: ['x'.repeat(501)] }).success).toBe(false);
+        expect(schema.safeParse({ keyword_variants: ['a', 'b'] }).success).toBe(true);
     });
 });
 

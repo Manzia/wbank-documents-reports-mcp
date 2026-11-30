@@ -346,9 +346,7 @@ export const runSearchProjects = async (
         });
         const several = merged.depth !== undefined;
         const inWindow =
-            several && inCode && window
-                ? ` ${number(merged.inWindow ?? 0)} of them are in the closing-date window.`
-                : '';
+            several && inCode && window ? ` In the closing-date window: ${number(merged.inWindow ?? 0)}.` : '';
         const sections = [
             'World Bank Projects & Operations search: matching projects.',
             [
