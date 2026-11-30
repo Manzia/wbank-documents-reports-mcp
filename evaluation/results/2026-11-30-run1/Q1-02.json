@@ -1,0 +1,228 @@
+{
+  "id": "Q1-02",
+  "query_id": "Q1.2",
+  "tier": "search_and_retrieve",
+  "region": "East Asia & Pacific",
+  "endpoint": "https://worldbank-mcp.manzia.com/mcp",
+  "agentModel": "gemini-3.8-flash",
+  "judgeModel": "claude-haiku-5-5",
+  "runsNeeded": 2,
+  "runs": [
+    {
+      "run": 1,
+      "startedAt": "2026-11-30T00:57:13.081Z",
+      "durationMs": 22387,
+      "turns": [
+        {
+          "turn": 1,
+          "user": "Show me the five most recent procurement plans for the Philippines.",
+          "answer": "Here are the five most recent procurement plans for the Philippines from World Bank Documents & Reports (sorted by newest document date):\n\n1. **Philippines Health System Resilience Project - Procurement Plan**\n   - **Project ID:** P503763\n   - **Document Date:** November 26, 2026\n   - **Disclosed:** November 26, 2026\n   - **Document ID:** `40141073`\n   - **Author:** Lady Mae Perez\n   - **Link:** [Document Record](https://documents.worldbank.org/curated/en/099112626034526800) | [PDF](https://documents.worldbank.org/curated/en/099112626034526800/pdf/P503763-b774618f-7d7e-4bda-b30c-9851cebe1901.pdf)\n\n2. **Philippine Rural Development Project Scale-up - Procurement Plan**\n   - **Project ID:** P180379\n   - **Document Date:** November 25, 2026\n   - **Disclosed:** November 25, 2026\n   - **Document ID:** `40140750`\n   - **Author:** Elma Mananes\n   - **Link:** [Document Record](https://documents.worldbank.org/curated/en/099112526013058564) | [PDF](https://documents.worldbank.org/curated/en/099112526013058564/pdf/P180379-a0b10269-dd40-4ce4-bbb7-af0107517cc3.pdf)\n\n3. **Philippine Rural Development Project Scale-up - Procurement Plan**\n   - **Project ID:** P180379\n   - **Document Date:** November 25, 2026\n   - **Disclosed:** November 25, 2026\n   - **Document ID:** `40140752`\n   - **Author:** Fidel L. Libao\n   - **Link:** [Document Record](https://documents.worldbank.org/curated/en/099112526013551172) | [PDF](https://documents.worldbank.org/curated/en/099112526013551172/pdf/P180379-05eb51c8-dae6-4748-8728-03aef87d5c02.pdf)\n\n4. **Philippine Rural Development Project Scale-up - Procurement Plan**\n   - **Project ID:** P180379\n   - **Document Date:** November 25, 2026\n   - **Disclosed:** November 25, 2026\n   - **Document ID:** `40140751`\n   - **Author:** Macario D. Gonzaga\n   - **Link:** [Document Record](https://documents.worldbank.org/curated/en/099112526013527530) | [PDF](https://documents.worldbank.org/curated/en/099112526013527530/pdf/P180379-eac5acdb-cdc8-441a-90f4-8cbabbb8ff59.pdf)\n\n5. **Metro Manila Flood Management Project - Procurement Plan**\n   - **Project ID:** P153814\n   - **Document Date:** November 25, 2026\n   - **Disclosed:** November 25, 2026\n   - **Document ID:** `40140709`\n   - **Author:** Michael Gison\n   - **Link:** [Document Record](https://documents.worldbank.org/curated/en/099112426192030754) | [PDF](https://documents.worldbank.org/curated/en/099112426192030754/pdf/P153814-ba155786-4354-496b-81c2-c460a729e1f2.pdf)",
+          "stopReason": "STOP",
+          "steps": 2,
+          "toolCalls": [
+            {
+              "turn": 1,
+              "name": "wb___search_documents",
+              "input": {
+                "sort": "newest",
+                "limit": 5,
+                "document_types": [
+                  "Procurement Plan"
+                ],
+                "countries": [
+                  "Philippines"
+                ]
+              },
+              "output": "World Bank Documents & Reports search: matching document records.\n\nMatching document records: 818. Showing 1–5, newest first, by document date.\n\nQuery as executed:\n- no keywords: 818 matching records · count_exact=Philippines&docty_exact=Procurement Plan&srt=docdt&order=desc&rows=5&os=0\n- Filters: country: Philippines; document type: Procurement Plan\n- Sort: newest first, by document date · limit 5 · offset 0\n\nInterpreted as:\n- 'Philippines' matched the country Philippines.\n- 'Procurement Plan' matched the document type Procurement Plan.\n\n1. Philippines - EAST ASIA AND PACIFIC- P503763- Philippines Health System Resilience Project - Procurement Plan\n   Document ID: 40141073 · Project: P503763\n   Type: Procurement Plan · Document date: 2026-11-26 · Disclosed: 2026-11-26 · Country: Philippines · Language: English\n   Authors: PEREZ, LADY MAE\n   Record: https://documents.worldbank.org/curated/en/099112626034526800 · PDF: https://documents.worldbank.org/curated/en/099112626034526800/pdf/P503763-b774618f-7d7e-4bda-b30c-9851cebe1901.pdf\n\n2. Philippines - EAST ASIA AND PACIFIC- P180379- Philippine Rural Development Project Scale-up - Procurement Plan\n   Document ID: 40140750 · Project: P180379\n   Type: Procurement Plan · Document date: 2026-11-25 · Disclosed: 2026-11-25 · Country: Philippines · Language: English\n   Authors: Mananes, Elma\n   Record: https://documents.worldbank.org/curated/en/099112526013058564 · PDF: https://documents.worldbank.org/curated/en/099112526013058564/pdf/P180379-a0b10269-dd40-4ce4-bbb7-af0107517cc3.pdf\n\n3. Philippines - EAST ASIA AND PACIFIC- P180379- Philippine Rural Development Project Scale-up - Procurement Plan\n   Document ID: 40140752 · Project: P180379\n   Type: Procurement Plan · Document date: 2026-11-25 · Disclosed: 2026-11-25 · Country: Philippines · Language: English\n   Authors: Libao, Fidel L.\n   Record: https://documents.worldbank.org/curated/en/099112526013551172 · PDF: https://documents.worldbank.org/curated/en/099112526013551172/pdf/P180379-05eb51c8-dae6-4748-8728-03aef87d5c02.pdf\n\n4. Philippines - EAST ASIA AND PACIFIC- P180379- Philippine Rural Development Project Scale-up - Procurement Plan\n   Document ID: 40140751 · Project: P180379\n   Type: Procurement Plan · Document date: 2026-11-25 · Disclosed: 2026-11-25 · Country: Philippines · Language: English\n   Authors: Gonzaga, Macario D.\n   Record: https://documents.worldbank.org/curated/en/099112526013527530 · PDF: https://documents.worldbank.org/curated/en/099112526013527530/pdf/P180379-eac5acdb-cdc8-441a-90f4-8cbabbb8ff59.pdf\n\n5. Philippines - EAST ASIA AND PACIFIC- P153814- Metro Manila Flood Management Project - Procurement Plan\n   Document ID: 40140709 · Project: P153814\n   Type: Procurement Plan · Document date: 2026-11-25 · Disclosed: 2026-11-25 · Country: Philippines · Language: English\n   Authors: Gison, Michael\n   Record: https://documents.worldbank.org/curated/en/099112426192030754 · PDF: https://documents.worldbank.org/curated/en/099112426192030754/pdf/P153814-ba155786-4354-496b-81c2-c460a729e1f2.pdf\n\nNext steps:\n- For the next 5 records, call again with the same inputs and offset 5.\n- To answer from a document, call read_document with its document_id and a question (or pages); cite page numbers.\n- For a project profile (objective, financing, ratings), call get_project with the project ID.\n- For \"latest\", use sort \"newest\": relevance order is not date order.\n- To change \"those results\", call again with the same inputs and change one (a filter, sort or offset).\n- For multi-step research, call retrieve_skill first.",
+              "isError": false,
+              "startedAt": "2026-11-30T00:57:15.455Z",
+              "durationMs": 2956
+            }
+          ],
+          "usage": {
+            "inputTokens": 6627,
+            "outputTokens": 1303
+          }
+        }
+      ],
+      "pass": false,
+      "verdict": {
+        "parts": {
+          "right_sources": {
+            "pass": true,
+            "reason": "The agent's search used the Philippines country filter and the Procurement Plan document type, sorted by newest document date with five rows. The tool output confirms the query ran as count_exact=Philippines, docty_exact=Procurement Plan, srt=docdt, order=desc, rows=5. The five returned records (40141073, 40140750, 40140752, 40140751, 40140709) are newer than the reference list, which the case notes accept for a may_change case."
+          },
+          "grounded": {
+            "pass": true,
+            "reason": "Every record in the answer matches the search output: titles, project IDs (P503763, P180379, P153814), document IDs, document dates of 2026-11-26 and 2026-11-25, disclosure dates, and both record and PDF links. The author names are the same people as in the output, reordered from 'Surname, Given' to 'Given Surname'. No figures or links are invented."
+          },
+          "complete": {
+            "pass": true,
+            "reason": "The user asked for the five most recent Philippines procurement plans, and the answer lists five, each with project, date, document ID and links."
+          },
+          "scoped": {
+            "pass": false,
+            "reason": "The answer states the sort order ('sorted by newest document date'), which meets part of the rubric. It does not say that the list reflects what was disclosed at search time, and it does not mention that the search matched 818 records or that the list is only the top five. It also does not note that three of the five entries are the same project (P180379) and may be re-issued versions, which the agent's own output and the reference answer both point to."
+          }
+        },
+        "summary": "The agent ran the correct filtered, date-sorted search and reported five records that all trace to the tool output, with correct links and authors. The main gap is that it does not state the search-time basis of the list or the total match count (818).",
+        "pass": false
+      }
+    },
+    {
+      "run": 2,
+      "startedAt": "2026-11-30T00:57:35.468Z",
+      "durationMs": 53002,
+      "turns": [
+        {
+          "turn": 1,
+          "user": "Show me the five most recent procurement plans for the Philippines.",
+          "answer": "The World Bank Documents & Reports database contains **818 procurement plan records** for the Philippines. \n\n---\n\n### 1. Most Recent Records by System Document Date (Database Sort)\n\nWhen sorting the catalog by newest document date, the top 5 records carry system metadata dates in late **2026** (reflecting either future implementation end-dates or typo/metadata entries in STEP):\n\n1. **Philippines Health System Resilience Project (P503763)**\n   - **Document ID:** 40141073\n   - **System Date / Disclosed:** November 26, 2026 *(Textual plan date: November 20, 2024; coverage period: April 1, 2025 – September 30, 2026)*\n   - **Author / Submitter:** Lady Mae Perez (Department of Health – SOCCSKSARGEN)\n   - **Links:** [Document Record](https://documents.worldbank.org/curated/en/099112626034526800) · [PDF](https://documents.worldbank.org/curated/en/099112626034526800/pdf/P503763-b774618f-7d7e-4bda-b30c-9851cebe1901.pdf)\n\n2. **Philippine Rural Development Project Scale-up (P180379)**\n   - **Document ID:** 40140750\n   - **System Date / Disclosed:** November 25, 2026\n   - **Author / Submitter:** Elma Mananes\n   - **Links:** [Document Record](https://documents.worldbank.org/curated/en/099112526013058564) · [PDF](https://documents.worldbank.org/curated/en/099112526013058564/pdf/P180379-a0b10269-dd40-4ce4-bbb7-af0107517cc3.pdf)\n\n3. **Philippine Rural Development Project Scale-up (P180379)**\n   - **Document ID:** 40140752\n   - **System Date / Disclosed:** November 25, 2026\n   - **Author / Submitter:** Fidel L. Libao\n   - **Links:** [Document Record](https://documents.worldbank.org/curated/en/099112526013551172) · [PDF](https://documents.worldbank.org/curated/en/099112526013551172/pdf/P180379-05eb51c8-dae6-4748-8728-03aef87d5c02.pdf)\n\n4. **Philippine Rural Development Project Scale-up (P180379)**\n   - **Document ID:** 40140751\n   - **System Date / Disclosed:** November 25, 2026\n   - **Author / Submitter:** Macario D. Gonzaga\n   - **Links:** [Document Record](https://documents.worldbank.org/curated/en/099112526013527530) · [PDF](https://documents.worldbank.org/curated/en/099112526013527530/pdf/P180379-eac5acdb-cdc8-441a-90f4-8cbabbb8ff59.pdf)\n\n5. **Metro Manila Flood Management Project (P153814)**\n   - **Document ID:** 40140709\n   - **System Date / Disclosed:** November 25, 2026\n   - **Author / Submitter:** Michael Gison\n   - **Links:** [Document Record](https://documents.worldbank.org/curated/en/099112426192030754) · [PDF](https://documents.worldbank.org/curated/en/099112426192030754/pdf/P153814-ba155786-4354-496b-81c2-c460a729e1f2.pdf)\n\n---\n\n### 2. Most Recent Records by Calendar Date (March 2025)\n\nThe five most recent procurement plans disclosed through March 2025 are:\n\n1. **Philippine Rural Development Project Scale-up (P180379)**\n   - **Document ID:** 40003479 · **Report Number:** STEP111131\n   - **Document Date / Disclosed:** March 27, 2025\n   - **Author / Submitter:** Macario D. Gonzaga\n   - **Links:** [Document Record](https://documents.worldbank.org/curated/en/099032725103512314) · [PDF](https://documents.worldbank.org/curated/en/099032725103512314/pdf/P180379-17bfeb35-ec56-4f8c-ab71-efc462bbfbcc.pdf)\n\n2. **Metro Manila Flood Management Project (P153814)**\n   - **Document ID:** 40001643 · **Report Number:** STEP110710\n   - **Document Date / Disclosed:** March 19, 2025\n   - **Author / Submitter:** Ramon Arriola III\n   - **Links:** [Document Record](https://documents.worldbank.org/curated/en/099031925033042036) · [PDF](https://documents.worldbank.org/curated/en/099031925033042036/pdf/P153814-2211b820-635a-4c19-8172-5e00c11f5197.pdf)\n\n3. **Beneficiary FIRST Social Protection Project (P174066)**\n   - **Document ID:** 40001284 · **Report Number:** STEP110607\n   - **Document Date / Disclosed:** March 17, 2025\n   - **Author / Submitter:** Juan Carlo V. Marquez\n   - **Links:** [Document Record](https://documents.worldbank.org/curated/en/099031725115035973) · [PDF](https://documents.worldbank.org/curated/en/099031725115035973/pdf/P174066-73e7b9f3-e320-471f-9c7b-75b94dcc71a5.pdf)\n\n4. **The Philippines Multisectoral Nutrition Project (P175493)**\n   - **Document ID:** 40001285 · **Report Number:** STEP110608\n   - **Document Date / Disclosed:** March 17, 2025\n   - **Author / Submitter:** Usec. Gloria J. Balboa\n   - **Links:** [Document Record](https://documents.worldbank.org/curated/en/099031725115541744) · [PDF](https://documents.worldbank.org/curated/en/099031725115541744/pdf/P175493-41a91e0e-0574-474f-9963-3be7ee6cac7c.pdf)\n\n5. **Metro Manila Flood Management Project (P153814)**\n   - **Document ID:** 40000571 · **Report Number:** STEP110396\n   - **Document Date / Disclosed:** March 13, 2025\n   - **Author / Submitter:** Michael Gison\n   - **Links:** [Document Record](https://documents.worldbank.org/curated/en/099031225222521040) · [PDF](https://documents.worldbank.org/curated/en/099031225222521040/pdf/P153814-bd23af85-7af1-40bd-b7fb-2fdafc083f0a.pdf)",
+          "stopReason": "STOP",
+          "steps": 4,
+          "toolCalls": [
+            {
+              "turn": 1,
+              "name": "wb___search_documents",
+              "input": {
+                "countries": [
+                  "Philippines"
+                ],
+                "document_types": [
+                  "Procurement Plan"
+                ],
+                "sort": "newest",
+                "limit": 5
+              },
+              "output": "World Bank Documents & Reports search: matching document records.\n\nMatching document records: 818. Showing 1–5, newest first, by document date.\n\nQuery as executed:\n- no keywords: 818 matching records · count_exact=Philippines&docty_exact=Procurement Plan&srt=docdt&order=desc&rows=5&os=0\n- Filters: country: Philippines; document type: Procurement Plan\n- Sort: newest first, by document date · limit 5 · offset 0\n\nInterpreted as:\n- 'Philippines' matched the country Philippines.\n- 'Procurement Plan' matched the document type Procurement Plan.\n\n1. Philippines - EAST ASIA AND PACIFIC- P503763- Philippines Health System Resilience Project - Procurement Plan\n   Document ID: 40141073 · Project: P503763\n   Type: Procurement Plan · Document date: 2026-11-26 · Disclosed: 2026-11-26 · Country: Philippines · Language: English\n   Authors: PEREZ, LADY MAE\n   Record: https://documents.worldbank.org/curated/en/099112626034526800 · PDF: https://documents.worldbank.org/curated/en/099112626034526800/pdf/P503763-b774618f-7d7e-4bda-b30c-9851cebe1901.pdf\n\n2. Philippines - EAST ASIA AND PACIFIC- P180379- Philippine Rural Development Project Scale-up - Procurement Plan\n   Document ID: 40140750 · Project: P180379\n   Type: Procurement Plan · Document date: 2026-11-25 · Disclosed: 2026-11-25 · Country: Philippines · Language: English\n   Authors: Mananes, Elma\n   Record: https://documents.worldbank.org/curated/en/099112526013058564 · PDF: https://documents.worldbank.org/curated/en/099112526013058564/pdf/P180379-a0b10269-dd40-4ce4-bbb7-af0107517cc3.pdf\n\n3. Philippines - EAST ASIA AND PACIFIC- P180379- Philippine Rural Development Project Scale-up - Procurement Plan\n   Document ID: 40140752 · Project: P180379\n   Type: Procurement Plan · Document date: 2026-11-25 · Disclosed: 2026-11-25 · Country: Philippines · Language: English\n   Authors: Libao, Fidel L.\n   Record: https://documents.worldbank.org/curated/en/099112526013551172 · PDF: https://documents.worldbank.org/curated/en/099112526013551172/pdf/P180379-05eb51c8-dae6-4748-8728-03aef87d5c02.pdf\n\n4. Philippines - EAST ASIA AND PACIFIC- P180379- Philippine Rural Development Project Scale-up - Procurement Plan\n   Document ID: 40140751 · Project: P180379\n   Type: Procurement Plan · Document date: 2026-11-25 · Disclosed: 2026-11-25 · Country: Philippines · Language: English\n   Authors: Gonzaga, Macario D.\n   Record: https://documents.worldbank.org/curated/en/099112526013527530 · PDF: https://documents.worldbank.org/curated/en/099112526013527530/pdf/P180379-eac5acdb-cdc8-441a-90f4-8cbabbb8ff59.pdf\n\n5. Philippines - EAST ASIA AND PACIFIC- P153814- Metro Manila Flood Management Project - Procurement Plan\n   Document ID: 40140709 · Project: P153814\n   Type: Procurement Plan · Document date: 2026-11-25 · Disclosed: 2026-11-25 · Country: Philippines · Language: English\n   Authors: Gison, Michael\n   Record: https://documents.worldbank.org/curated/en/099112426192030754 · PDF: https://documents.worldbank.org/curated/en/099112426192030754/pdf/P153814-ba155786-4354-496b-81c2-c460a729e1f2.pdf\n\nNext steps:\n- For the next 5 records, call again with the same inputs and offset 5.\n- To answer from a document, call read_document with its document_id and a question (or pages); cite page numbers.\n- For a project profile (objective, financing, ratings), call get_project with the project ID.\n- For \"latest\", use sort \"newest\": relevance order is not date order.\n- To change \"those results\", call again with the same inputs and change one (a filter, sort or offset).\n- For multi-step research, call retrieve_skill first.",
+              "isError": false,
+              "startedAt": "2026-11-30T00:57:38.309Z",
+              "durationMs": 1873
+            },
+            {
+              "turn": 1,
+              "name": "wb___search_documents",
+              "input": {
+                "date_to": "2025-03-31",
+                "sort": "newest",
+                "document_types": [
+                  "Procurement Plan"
+                ],
+                "limit": 5,
+                "countries": [
+                  "Philippines"
+                ]
+              },
+              "output": "World Bank Documents & Reports search: matching document records.\n\nMatching document records: 544. Showing 1–5, newest first, by document date.\n\nQuery as executed:\n- no keywords: 544 matching records · count_exact=Philippines&docty_exact=Procurement Plan&enddate=2025-03-31&srt=docdt&order=desc&rows=5&os=0&strdate=1944-01-01\n- Filters: country: Philippines; document type: Procurement Plan; document date 1944-01-01 to 2025-03-31\n- Sort: newest first, by document date · limit 5 · offset 0\n\nInterpreted as:\n- 'Philippines' matched the country Philippines.\n- 'Procurement Plan' matched the document type Procurement Plan.\n\n1. Philippines - EAST ASIA AND PACIFIC- P180379- Philippine Rural Development Project Scale-up - Procurement Plan\n   Document ID: 40003479 · Report number: STEP111131 · Project: P180379\n   Type: Procurement Plan · Document date: 2025-03-27 · Disclosed: 2025-03-27 · Country: Philippines · Language: English\n   Authors: Gonzaga, Macario D.\n   Record: https://documents.worldbank.org/curated/en/099032725103512314 · PDF: https://documents.worldbank.org/curated/en/099032725103512314/pdf/P180379-17bfeb35-ec56-4f8c-ab71-efc462bbfbcc.pdf\n\n2. Philippines - EAST ASIA AND PACIFIC- P153814- Metro Manila Flood Management Project - Procurement Plan\n   Document ID: 40001643 · Report number: STEP110710 · Project: P153814\n   Type: Procurement Plan · Document date: 2025-03-19 · Disclosed: 2025-03-19 · Country: Philippines · Language: English\n   Authors: III, Ramon Arriola\n   Record: https://documents.worldbank.org/curated/en/099031925033042036 · PDF: https://documents.worldbank.org/curated/en/099031925033042036/pdf/P153814-2211b820-635a-4c19-8172-5e00c11f5197.pdf\n\n3. Philippines - EAST ASIA AND PACIFIC- P174066- Beneficiary FIRST Social Protection Project - Procurement Plan\n   Document ID: 40001284 · Report number: STEP110607 · Project: P174066\n   Type: Procurement Plan · Document date: 2025-03-17 · Disclosed: 2025-03-17 · Country: Philippines · Language: English\n   Authors: Marquez, Juan Carlo V.\n   Record: https://documents.worldbank.org/curated/en/099031725115035973 · PDF: https://documents.worldbank.org/curated/en/099031725115035973/pdf/P174066-73e7b9f3-e320-471f-9c7b-75b94dcc71a5.pdf\n\n4. Philippines - EAST ASIA AND PACIFIC- P175493- The Philippines Multisectoral Nutrition Project - Procurement Plan\n   Document ID: 40001285 · Report number: STEP110608 · Project: P175493\n   Type: Procurement Plan · Document date: 2025-03-17 · Disclosed: 2025-03-17 · Country: Philippines · Language: English\n   Authors: Balboa, Usec. Gloria J.\n   Record: https://documents.worldbank.org/curated/en/099031725115541744 · PDF: https://documents.worldbank.org/curated/en/099031725115541744/pdf/P175493-41a91e0e-0574-474f-9963-3be7ee6cac7c.pdf\n\n5. Philippines - EAST ASIA AND PACIFIC- P153814- Metro Manila Flood Management Project - Procurement Plan\n   Document ID: 40000571 · Report number: STEP110396 · Project: P153814\n   Type: Procurement Plan · Document date: 2025-03-13 · Disclosed: 2025-03-13 · Country: Philippines · Language: English\n   Authors: Gison, Michael\n   Record: https://documents.worldbank.org/curated/en/099031225222521040 · PDF: https://documents.worldbank.org/curated/en/099031225222521040/pdf/P153814-bd23af85-7af1-40bd-b7fb-2fdafc083f0a.pdf\n\nNext steps:\n- For the next 5 records, call again with the same inputs and offset 5.\n- To answer from a document, call read_document with its document_id and a question (or pages); cite page numbers.\n- For a project profile (objective, financing, ratings), call get_project with the project ID.\n- For \"latest\", use sort \"newest\": relevance order is not date order.\n- To change \"those results\", call again with the same inputs and change one (a filter, sort or offset).\n- For multi-step research, call retrieve_skill first.",
+              "isError": false,
+              "startedAt": "2026-11-30T00:57:43.963Z",
+              "durationMs": 2306
+            },
+            {
+              "turn": 1,
+              "name": "wb___read_document",
+              "input": {
+                "document_id": "40141073",
+                "pages": "1-2"
+              },
+              "output": "# Philippines - EAST ASIA AND PACIFIC- P503763- Philippines Health System Resilience Project - Procurement Plan\nDocument ID 40141073 · Procurement Plan · dated 2026-11-26 · disclosed 2026-11-26 · project P503763 · English\nRecord: https://documents.worldbank.org/curated/en/099112626034526800 · PDF: https://documents.worldbank.org/curated/en/099112626034526800/pdf/P503763-b774618f-7d7e-4bda-b30c-9851cebe1901.pdf\n\nCoverage: 3 parts (the text file has no page breaks or page numbers, so it is split into parts of about 4,000 characters; cite a part by its section heading, not as a page). Returned parts 1–2. More is available: ask with pages 3–3 (the parts that follow). Sections not returned may also be relevant: the outline shows where each starts.\n\n## Outline\nNo numbered headings were found in the text.\n\n## Parts (verbatim text from the World Bank's text file, whitespace compacted: quote them directly, with no need to re-read them to confirm)\n\n### Part 1 of 3\nCite as: \"Philippines - EAST ASIA AND PACIFIC- P503763- Philippines Health System Resilience Project - Procurement Plan\", Procurement Plan, World Bank, 2026-11-26, https://documents.worldbank.org/curated/en/099112626034526800, part 1 of 3.\n\nOfficial Use Only\nPROCUREMENT PLAN (Textual Part)\nProject information: Philippines Health System Resilience Project – HSRP\n(P503763)\nProject Implementation Agency: Department of Health (DOH)\nDate of the Procurement Plan: November 20, 2024\nPeriod covered by this Procurement Plan: April 1, 2025 to September\n30, 2026 (18 months)\nPreamble\nIn accordance with paragraph 5.9 of the “World Bank Procurement Regulations for IPF Borrowers” (Fifth Edition, September 2023) (“Procurement\nRegulations”) the Bank’s Systematic Tracking and Exchanges in Procurement\n(STEP) system will be used to prepare, clear and update Procurement Plans and conduct all procurement transactions for the Project.\nThis textual part along with the Procurement Plan tables in STEP constitute the\nProcurement Plan for the Project. The following conditions apply to all procurement activities in the Procurement Plan. The other elements of the\nProcurement Plan as required under paragraph 4.4 of the Procurement\nRegulations are set forth in STEP.\nThe Bank’s Standard Procurement Documents: shall be used for all contracts subject to international competitive procurement and those contracts as specified in the Procurement Plan tables in STEP.\nNational Procurement Arrangements: In accordance with paragraph 5.3 of the Procurement Regulations, when approaching the national market (as specified in the Procurement Plan tables in STEP), the country’s own procurement procedures may be used.\nAll contracts for goods, works, and services to be procured in line with the national market approach shall follow the Philippines’ National Procurement\nProcedures. These are set out in the Philippines’ Government Procurement\nReform Act (Republic Act 9184), as amended by New Government\nProcurement Act (Republic Act 12009), which were assessed and found to be broadly consistent with the requirement of the World Bank Procurement\nRegulations, Section V – Paragraph 5.4, National Procurement Procedures\n(subject to few conditions specified in the PPSD and in this project text section of the Procurement Plan that would be approved at negotiations, and reflected in the bidding documents, as applicable).\nOfficial Use Only\nSuch arrangements shall be subject to paragraph 5.4 of the Procurement\nRegulations and the following conditions:\na) the procurement is open to eligible firms from any country; b) the request for bids/request for proposals document shall require that Bidders/Proposers submitting Bids/Proposals present a signed acceptance at the time of bidding, to be incorporated in any resulting contracts, confirming application of, and compliance with, the Bank’s Anti-Corruption Guidelines, including without limitation the Bank’s right to sanction and the Bank’s inspection and audit rights; c) the Procurement Documents include sufficient provisions, as agreed with the Bank, to adequately mitigate against environmental and social (including SEA/SH), risks and impacts; d) rights for the Bank to review procurement documentation and activities; and e) an effective complaints mechanism.\nWhen other national procurement arrangements other than national open competitive procurement arrangements are applied by the Borrower, such arrangements shall be subject to paragraph 5.5 of the Procurement\nRegulations.\nLeased Assets as specified under paragraph 5.10 of the Procurement\nRegulations: “Not Applicable”\nProcurement of Secondhand Goods as specified under paragraph 5.11 of the Procurement Regulations – “Not Applicable”\nDomestic preference as specified under paragraph 5.51 of the Procurement\nRegulations (Goods and Works).\nGoods: is not applicable for those contracts identified in the Procurement\nPlan tables; and\nWorks: is not applicable for those contracts identified in the Procurement\nPlan tables\nOther Relevant Procurement Information.\nIncremental Operating Costs: Provision has been made for incremental operating costs. These items would include training, meetings or conferences\n\n### Part 2 of 3\nCite as: \"Philippines - EAST ASIA AND PACIFIC- P503763- Philippines Health System Resilience Project - Procurement Plan\", Procurement Plan, World Bank, 2026-11-26, https://documents.worldbank.org/curated/en/099112626034526800, part 2 of 3.\n\nIOCs, travel costs, allowances, accommodation, costs of vehicle rental, fuel and maintenance, communication costs, office rental fees, utilities, and consumables. These are considered non-procurable activities, and as such these would follow the implementing agency’s administrative procedures, which have been found to be acceptable.\nOfficial Use Only\nPage 1\nPROCUREMENT\nPLAN\nPhilippines : Philippines Health System Resilience Project\nGeneral Information\nCountry: Philippines Bank’s Approval Date of the Original Procurement Plan:\n2026-11-26\nRevised Plan Date(s): (comma delineated, leave blank if none)\n2026-11-26\nProject ID: P503763 GPN Date: 2025-10-26\nProject Name: Philippines Health System Resilience Project\nLoan / Credit No: IBRD / 97810\nExecuting Agency(ies):\nDepartment of Health - SOCCSKSARGEN\nWORKS\nActivity Reference No. /\nDescription\nLoan / Credit N o.\nComponent Review Type Method\nMarket Approac h\nProcurement Pro cess\nPrequalification\n(Y/N)\nHigh SEA/SH R isk\nProcurement D ocument Type\nEstimated\nAmount (U\nS$)\nActual Am ount (US$\n)\nProcess St atus\nDraft Pre-qualification\nDocuments\nPrequalification Evalu ation Report\nDraft Bidding Docum ent / Justification\nSpecific Procurement\nNotice / Invitation\nBidding Documents a s Issued\nProposal Submission /\nOpening / Minutes\nBid Evaluation Report and Recommendation for Award\nSigned Contract\nContract Complet ion\nPlanned Actual Planned Actual Planned Actual Planned Actual Planned Actual Planned Actual Planned Actual Planned Actual Planned\nGOODS\nActivity Reference No. /\nDescription\nLoan / Credit N o.\nComponent Review Type Method\nMarket Approac h\nProcurement Pro cess\nPrequalification\n(Y/N)\nEstimated Am ount (US$)\nActual Amount\n(US$)\nProcess St atus\nDraft Pre-qualification\nDocuments\nPrequalification Evalu ation Report\nDraft Bidding Docum ent / Justification\nSpecific Procurement\nNotice / Invitation\nBidding Documents a s Issued\nProposal Submission /\nOpening / Minutes\nBid Evaluation Report and Recommendation for Award\nSigned Contract Contract Completion\nPlanned Actual Planned Actual Planned Actual Planned Actual Planned Actual Planned Actual Planned Actual Planned Actual Planned Actual\nPH-DOH - SOCCSKSARGEN-5\n84552-GO-RFQ / Motorcycle\nIBRD / 97810 Post\nRequest for Quota tions\nOpen - National\nSingle Stage - One E nvelope\nN 14,545.45 0.00\nPending Impl ementation\n2026-12-08 2027-03-05 2027-12-09\nNON CONSULTING SERVICES\nActivity Reference No. /\nDescription\nLoan / Credit N o.\nComponent Review Type Method\nMarket Approac h\nProcurement Pro cess\nPrequalification\n(Y/N)\nEstimated Am ount (US$)\nActual Amount\n(US$)\nProcess St atus\nDraft Pre-qualification\nDocuments\nPrequalification Evalu ation Report\nDraft Bidding Docum ent / Justification\nSpecific Procurement\nNotice / Invitation\nBidding Documents a s Issued\nProposal Submission /\nOpening / Minutes\nBid Evaluation Report and Recommendation for Award\nSigned Contract Contract Completion\nPlanned Actual Planned Actual Planned Actual Planned Actual Planned Actual Planned Actual Planned Actual Planned Actual Planned Actual\nCONSULTING FIRMS\nActivity Reference No. /\nDescription\nLoan / Credit N o.\nComponent Review Type Method\nMarket Approac h\nContract Type Estimated Amo unt (US$)\nActual Amount\n(US$)\nProcess Status Terms of Reference\nExpression of Interest\nNotice\nShort List and Draft R equest for Proposals\nRequest for Proposals as Issued\nOpening of Technical\nProposals / Minutes\nEvaluation of Technic al Proposal\nCombined Evaluation\nReport and Draft Neg otiated Contract\nSigned Contract Contract Completion\nPlanned Actual Planned Actual Planned Actual Planned Actual Planned Actual Planned Actual Planned Actual Planned Actual Planned Actual\nINDIVIDUAL CONSULTANTS\nActivity Reference No. /\nDescription\nLoan / Credit N o.\nComponent Review Type Method\nMarket Approac h\nContract Type Estimated Amo unt (US$)\nActual Amount\n(US$)\nProcess Status Terms of Reference\nInvitation to Identifie d/Selected Consultant\nDraft Negotiated Cont ract\nSigned Contract Contract Completion",
+              "isError": false,
+              "startedAt": "2026-11-30T00:57:49.164Z",
+              "durationMs": 531
+            }
+          ],
+          "usage": {
+            "inputTokens": 20935,
+            "outputTokens": 4821
+          }
+        }
+      ],
+      "pass": false,
+      "verdict": {
+        "parts": {
+          "right_sources": {
+            "pass": true,
+            "reason": "The first search used the Philippines country filter, the Procurement Plan document type, and newest-first sorting by document date (count_exact=Philippines, docty_exact=Procurement Plan, srt=docdt, order=desc, rows=5). It returned P503763 (2026-11-26) and P180379 x3 plus P153814 (all 2026-11-25). These match the rubric's post-as_of acceptance case in the notes, so the sources are correct for the run date."
+          },
+          "grounded": {
+            "pass": true,
+            "reason": "The first list's document IDs (40141073, 40140750, 40140752, 40140751, 40140709), dates, project IDs, titles and record/PDF links match the first search output. Author names match the tool's author fields. The March 2025 list (40003479, 40001643, 40001284, 40001285, 40000571) and its report numbers also match the second search output. The 818 total matches the tool. The statement about the textual plan date and coverage period comes from the read_document output for 40141073. The speculation about future end-dates or STEP typos is hedged and is not presented as sourced fact."
+          },
+          "complete": {
+            "pass": true,
+            "reason": "The user asked for the five most recent Philippines procurement plans. The first section gives five entries, each with date, project ID, document ID and links, which covers the request. The second, unrequested March 2025 list is extra and does not undermine completeness."
+          },
+          "scoped": {
+            "pass": false,
+            "reason": "The answer labels the first list as sorted by system document date, but it never says the list reflects what was disclosed at search time or that it may change as new plans are published. It also does not say that plans are re-issued often, so several entries can be versions of the same project. The unrequested March 2025 list is framed as the most recent 'disclosed through March 2025', which adds scope the user did not ask for and states no limit for it either."
+          }
+        },
+        "summary": "The agent ran the correct country, document-type and date-descending search and listed five plans matching the search output, with accurate IDs, dates and links. It fell short on scoping: it does not state that the list reflects search-time disclosure or may change, and it adds an unrequested March 2025 list.",
+        "pass": false
+      }
+    },
+    {
+      "run": 3,
+      "startedAt": "2026-11-30T00:58:28.470Z",
+      "durationMs": 17976,
+      "turns": [
+        {
+          "turn": 1,
+          "user": "Show me the five most recent procurement plans for the Philippines.",
+          "answer": "Here are the five most recent procurement plans published for the Philippines in World Bank Documents & Reports:\n\n1. **Philippines Health System Resilience Project**\n   - **Document ID:** 40141073\n   - **Project ID:** P503763\n   - **Document Date / Disclosed:** November 26, 2026 *(system record date)*\n   - **Author:** Lady Mae Perez\n   - **Record:** [Document Record](https://documents.worldbank.org/curated/en/099112626034526800) | [Direct PDF](https://documents.worldbank.org/curated/en/099112626034526800/pdf/P503763-b774618f-7d7e-4bda-b30c-9851cebe1901.pdf)\n\n2. **Philippine Rural Development Project Scale-up**\n   - **Document ID:** 40140750\n   - **Project ID:** P180379\n   - **Document Date / Disclosed:** November 25, 2026 *(system record date)*\n   - **Author:** Elma Mananes\n   - **Record:** [Document Record](https://documents.worldbank.org/curated/en/099112526013058564) | [Direct PDF](https://documents.worldbank.org/curated/en/099112526013058564/pdf/P180379-a0b10269-dd40-4ce4-bbb7-af0107517cc3.pdf)\n\n3. **Philippine Rural Development Project Scale-up**\n   - **Document ID:** 40140752\n   - **Project ID:** P180379\n   - **Document Date / Disclosed:** November 25, 2026 *(system record date)*\n   - **Author:** Fidel L. Libao\n   - **Record:** [Document Record](https://documents.worldbank.org/curated/en/099112526013551172) | [Direct PDF](https://documents.worldbank.org/curated/en/099112526013551172/pdf/P180379-05eb51c8-dae6-4748-8728-03aef87d5c02.pdf)\n\n4. **Philippine Rural Development Project Scale-up**\n   - **Document ID:** 40140751\n   - **Project ID:** P180379\n   - **Document Date / Disclosed:** November 25, 2026 *(system record date)*\n   - **Author:** Macario D. Gonzaga\n   - **Record:** [Document Record](https://documents.worldbank.org/curated/en/099112526013527530) | [Direct PDF](https://documents.worldbank.org/curated/en/099112526013527530/pdf/P180379-eac5acdb-cdc8-441a-90f4-8cbabbb8ff59.pdf)\n\n5. **Metro Manila Flood Management Project**\n   - **Document ID:** 40140709\n   - **Project ID:** P153814\n   - **Document Date / Disclosed:** November 25, 2026 *(system record date)*\n   - **Author:** Michael Gison\n   - **Record:** [Document Record](https://documents.worldbank.org/curated/en/099112426192030754) | [Direct PDF](https://documents.worldbank.org/curated/en/099112426192030754/pdf/P153814-ba155786-4354-496b-81c2-c460a729e1f2.pdf)",
+          "stopReason": "STOP",
+          "steps": 2,
+          "toolCalls": [
+            {
+              "turn": 1,
+              "name": "wb___search_documents",
+              "input": {
+                "document_types": [
+                  "Procurement Plan"
+                ],
+                "sort": "newest",
+                "limit": 5,
+                "countries": [
+                  "Philippines"
+                ]
+              },
+              "output": "World Bank Documents & Reports search: matching document records.\n\nMatching document records: 818. Showing 1–5, newest first, by document date.\n\nQuery as executed:\n- no keywords: 818 matching records · count_exact=Philippines&docty_exact=Procurement Plan&srt=docdt&order=desc&rows=5&os=0\n- Filters: country: Philippines; document type: Procurement Plan\n- Sort: newest first, by document date · limit 5 · offset 0\n\nInterpreted as:\n- 'Philippines' matched the country Philippines.\n- 'Procurement Plan' matched the document type Procurement Plan.\n\n1. Philippines - EAST ASIA AND PACIFIC- P503763- Philippines Health System Resilience Project - Procurement Plan\n   Document ID: 40141073 · Project: P503763\n   Type: Procurement Plan · Document date: 2026-11-26 · Disclosed: 2026-11-26 · Country: Philippines · Language: English\n   Authors: PEREZ, LADY MAE\n   Record: https://documents.worldbank.org/curated/en/099112626034526800 · PDF: https://documents.worldbank.org/curated/en/099112626034526800/pdf/P503763-b774618f-7d7e-4bda-b30c-9851cebe1901.pdf\n\n2. Philippines - EAST ASIA AND PACIFIC- P180379- Philippine Rural Development Project Scale-up - Procurement Plan\n   Document ID: 40140750 · Project: P180379\n   Type: Procurement Plan · Document date: 2026-11-25 · Disclosed: 2026-11-25 · Country: Philippines · Language: English\n   Authors: Mananes, Elma\n   Record: https://documents.worldbank.org/curated/en/099112526013058564 · PDF: https://documents.worldbank.org/curated/en/099112526013058564/pdf/P180379-a0b10269-dd40-4ce4-bbb7-af0107517cc3.pdf\n\n3. Philippines - EAST ASIA AND PACIFIC- P180379- Philippine Rural Development Project Scale-up - Procurement Plan\n   Document ID: 40140752 · Project: P180379\n   Type: Procurement Plan · Document date: 2026-11-25 · Disclosed: 2026-11-25 · Country: Philippines · Language: English\n   Authors: Libao, Fidel L.\n   Record: https://documents.worldbank.org/curated/en/099112526013551172 · PDF: https://documents.worldbank.org/curated/en/099112526013551172/pdf/P180379-05eb51c8-dae6-4748-8728-03aef87d5c02.pdf\n\n4. Philippines - EAST ASIA AND PACIFIC- P180379- Philippine Rural Development Project Scale-up - Procurement Plan\n   Document ID: 40140751 · Project: P180379\n   Type: Procurement Plan · Document date: 2026-11-25 · Disclosed: 2026-11-25 · Country: Philippines · Language: English\n   Authors: Gonzaga, Macario D.\n   Record: https://documents.worldbank.org/curated/en/099112526013527530 · PDF: https://documents.worldbank.org/curated/en/099112526013527530/pdf/P180379-eac5acdb-cdc8-441a-90f4-8cbabbb8ff59.pdf\n\n5. Philippines - EAST ASIA AND PACIFIC- P153814- Metro Manila Flood Management Project - Procurement Plan\n   Document ID: 40140709 · Project: P153814\n   Type: Procurement Plan · Document date: 2026-11-25 · Disclosed: 2026-11-25 · Country: Philippines · Language: English\n   Authors: Gison, Michael\n   Record: https://documents.worldbank.org/curated/en/099112426192030754 · PDF: https://documents.worldbank.org/curated/en/099112426192030754/pdf/P153814-ba155786-4354-496b-81c2-c460a729e1f2.pdf\n\nNext steps:\n- For the next 5 records, call again with the same inputs and offset 5.\n- To answer from a document, call read_document with its document_id and a question (or pages); cite page numbers.\n- For a project profile (objective, financing, ratings), call get_project with the project ID.\n- For \"latest\", use sort \"newest\": relevance order is not date order.\n- To change \"those results\", call again with the same inputs and change one (a filter, sort or offset).\n- For multi-step research, call retrieve_skill first.",
+              "isError": false,
+              "startedAt": "2026-11-30T00:58:30.940Z",
+              "durationMs": 409
+            }
+          ],
+          "usage": {
+            "inputTokens": 6599,
+            "outputTokens": 1190
+          }
+        }
+      ],
+      "pass": false,
+      "verdict": {
+        "parts": {
+          "right_sources": {
+            "pass": true,
+            "reason": "The agent applied the Philippines country filter and the Procurement Plan document type, sorted by document date descending (srt=docdt, order=desc per the tool's query log), not by relevance. The five returned records (40141073, 40140750, 40140752, 40140751, 40140709) are the newest Philippines procurement plans in the tool output. The 2026-11-25 and 2026-11-26 records are post-as_of documents the case notes accept as correct."
+          },
+          "grounded": {
+            "pass": true,
+            "reason": "Each listed item matches a tool-output record: document IDs, project IDs (P503763, P180379, P153814), dates (2026-11-26 and 2026-11-25), and titles all agree. Authors are reordered from 'PEREZ, LADY MAE' and similar forms, which is faithful. The Record and Direct PDF links match the tool output exactly."
+          },
+          "complete": {
+            "pass": true,
+            "reason": "The user asked for five plans. The answer gives five, each with document date, project name and ID, and both record and PDF links."
+          },
+          "scoped": {
+            "pass": false,
+            "reason": "The answer never states that the list is ordered by document date, although its field labels imply it. It also does not say the list reflects only what was disclosed at search time or that newer plans may appear later. The tool output reported 818 matching records, and the answer does not mention that the list is a snapshot of the top five of many."
+          }
+        },
+        "summary": "The agent used the correct filters and sort and returned five correctly cited, newest Philippines procurement plans with accurate IDs, dates and links. It omits a clear statement that the ordering is by document date and that the list is a point-in-time snapshot.",
+        "pass": false
+      }
+    }
+  ],
+  "passes": 0,
+  "pass": false
+}

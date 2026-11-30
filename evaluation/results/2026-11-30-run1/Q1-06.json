@@ -1,0 +1,212 @@
+{
+  "id": "Q1-06",
+  "query_id": "Q1.6",
+  "tier": "search_and_retrieve",
+  "region": "none",
+  "endpoint": "https://worldbank-mcp.manzia.com/mcp",
+  "agentModel": "gemini-3.8-flash",
+  "judgeModel": "claude-haiku-5-5",
+  "runsNeeded": 2,
+  "runs": [
+    {
+      "run": 1,
+      "startedAt": "2026-11-30T01:03:17.355Z",
+      "durationMs": 18642,
+      "turns": [
+        {
+          "turn": 1,
+          "user": "Find report number WPS9284 and give me its abstract and PDF.",
+          "answer": "### Report Details\n\n* **Report Number:** WPS9284\n* **Title:** *Simulating the Potential Impacts of COVID-19 School Closures on Schooling and Learning Outcomes: A Set of Global Estimates*\n* **Authors:** João Pedro Azevedo, Amer Hasan, Diana Goldemberg, Syedah Aroob Iqbal, and Koen Geven\n* **Series:** Policy Research Working Paper (WPS 9284), Education Global Practice\n* **Publication Date:** June 18, 2020\n* **Document Record:** [World Bank Documents & Reports (ID: 32145839)](https://documents.worldbank.org/curated/en/329961592483383689)\n* **Direct PDF Link:** [Download PDF](https://documents.worldbank.org/curated/en/329961592483383689/pdf/Simulating-the-Potential-Impacts-of-COVID-19-School-Closures-on-Schooling-and-Learning-Outcomes-A-Set-of-Global-Estimates.pdf)\n\n---\n\n### Abstract\n\n> \"School closures due to COVID-19 have left more than a billion students out of school. This paper presents the results of simulations considering three, five and seven months of school closure and different levels of mitigation effectiveness resulting in optimistic, intermediate and pessimistic global scenarios. Using data on 157 countries, the analysis finds that the global level of schooling and learning will fall. COVID-19 could result in a loss of between 0.3 and 0.9 years of schooling adjusted for quality, bringing down the effective years of basic schooling that students achieve during their lifetime from 7.9 years to between 7.0 and 7.6 years. Close to 7 million students from primary up to secondary education could drop out due to the income shock of the pandemic alone. Students from the current cohort could, on average, face a reduction of $355, $872, or $1,408 in yearly earnings. In present value terms, this amounts to between $6,472 and $25,680 dollars in lost earnings over a typical student’s lifetime. Exclusion and inequality will likely be exacerbated if already marginalized and vulnerable groups, like girls, ethnic minorities, and persons with disabilities, are more adversely affected by the school closures. Globally, a school shutdown of 5 months could generate learning losses that have a present value of $10 trillion. By this measure, the world could stand to lose as much as 16 percent of the investments that governments make in the basic education of this cohort of students. The world could thus face a substantial setback in achieving the goal of halving the percentage of learning poor and be unable to meet the goal by 2030 unless drastic remedial action is taken.\"\n\n*(Source: Policy Research Working Paper 9284, p. 2)*",
+          "stopReason": "STOP",
+          "steps": 3,
+          "toolCalls": [
+            {
+              "turn": 1,
+              "name": "wb___search_documents",
+              "input": {
+                "report_number": "WPS9284"
+              },
+              "output": "World Bank Documents & Reports search: matching document records.\n\nMatching document records: 1. Showing 1–1, newest first, by document date.\n\nQuery as executed:\n- no keywords: 1 matching records · repnb=WPS9284&srt=docdt&order=desc&rows=10&os=0\n- Filters: report number: WPS9284\n- Sort: newest first, by document date · limit 10 · offset 0\n\n1. Simulating the Potential Impacts of COVID-19 School Closures on Schooling and Learning Outcomes : A Set of Global Estimates\n   Document ID: 32145839 · Report number: WPS9284\n   Type: Policy Research Working Paper · Document date: 2020-06-18 · Disclosed: 2020-06-18 · Country: World · Language: English\n   Authors: Azevedo, Joao Pedro Wagner De; Hasan, Amer; Goldemberg, Diana and 2 more · Series: COVID-19 (Coronavirus)|Policy Research working paper|no. WPS 9284\n   Record: https://documents.worldbank.org/curated/en/329961592483383689 · PDF: https://documents.worldbank.org/curated/en/329961592483383689/pdf/Simulating-the-Potential-Impacts-of-COVID-19-School-Closures-on-Schooling-and-Learning-Outcomes-A-Set-of-Global-Estimates.pdf\n   Abstract: School closures due to COVID-19 have left more than a billion students out of school. This paper presents the results of simulations considering three, five and seven months of school closure and different levels of mitigation effectiveness resulting in optimistic, intermediate and pessimistic global scenarios. Using data on 157 countries, the analysis finds that the global level of schooling and learning will fall. COVID-19 could result in a loss of between 0.3 and 0.9 years of schooling adjusted for quality, bringing down the effective years of basic schooling that students achieve during their lifetime from 7.9 years to between 7.0 and 7.6 years. Close to 7 million students from primary up to secondary education could drop out due to the income shock of the pandemic alone. Students from the current cohort could, on average, face a reduction of $355, $872, or $1,408 in yearly earnings. In present value terms, this amounts to between $6,472 and $25,680 dollars in lost earnings over a … (shortened; read_document has the full text)\n\nNext steps:\n- To answer from a document, call read_document with its document_id and a question (or pages); cite page numbers.\n- For a project profile (objective, financing, ratings), call get_project with the project ID.\n- For \"latest\", use sort \"newest\": relevance order is not date order.\n- To change \"those results\", call again with the same inputs and change one (a filter, sort or offset).\n- For multi-step research, call retrieve_skill first.",
+              "isError": false,
+              "startedAt": "2026-11-30T01:03:19.620Z",
+              "durationMs": 613
+            },
+            {
+              "turn": 1,
+              "name": "wb___read_document",
+              "input": {
+                "document_id": "32145839",
+                "pages": "1-2"
+              },
+              "output": "# Simulating the Potential Impacts of COVID-19 School Closures on Schooling and Learning Outcomes : A Set of Global Estimates\nDocument ID 32145839 · report number WPS9284 · Policy Research Working Paper · dated 2020-06-18 · disclosed 2020-06-18 · English\nRecord: https://documents.worldbank.org/curated/en/329961592483383689 · PDF: https://documents.worldbank.org/curated/en/329961592483383689/pdf/Simulating-the-Potential-Impacts-of-COVID-19-School-Closures-on-Schooling-and-Learning-Outcomes-A-Set-of-Global-Estimates.pdf\n\nCoverage: 61 pages (split at the page breaks in the text file, so page numbers match the PDF). Returned pages 1–2. More is available: ask with pages 3–7 (the pages that follow). Sections not returned may also be relevant: the outline shows where each starts.\n\n## Outline\nNo numbered headings were found in the text.\n\n## Pages (verbatim text from the World Bank's text file, whitespace compacted: quote them directly, with no need to re-read them to confirm)\n\n### Page 1\nCite as: \"Simulating the Potential Impacts of COVID-19 School Closures on Schooling and Learning Outcomes : A Set of Global Estimates\", Policy Research Working Paper (WPS9284), World Bank, 2020-06-18, https://documents.worldbank.org/curated/en/329961592483383689, p. 1.\n\nPolicy Research Working Paper   9284\n\n   Simulating the Potential Impacts\n   of COVID-19 School Closures\n   on Schooling and Learning Outcomes\n   A Set of Global Estimates\n\n   João Pedro Azevedo\n   Amer Hasan\n   Diana Goldemberg\n   Syedah Aroob Iqbal\n   Koen Geven\n\nEducation Global Practice\nJune 2020\n\n### Page 2\nCite as: \"Simulating the Potential Impacts of COVID-19 School Closures on Schooling and Learning Outcomes : A Set of Global Estimates\", Policy Research Working Paper (WPS9284), World Bank, 2020-06-18, https://documents.worldbank.org/curated/en/329961592483383689, p. 2.\n\nPolicy Research Working Paper 9284\n\n  Abstract\n  School closures due to COVID-19 have left more than a bil-   or $1,408 in yearly earnings. In present value terms, this\n  lion students out of school. This paper presents the results   amounts to between $6,472 and $25,680 dollars in lost\n  of simulations considering three, five and seven months of   earnings over a typical student’s lifetime. Exclusion and\n  school closure and different levels of mitigation effective-   inequality will likely be exacerbated if already marginalized\n  ness resulting in optimistic, intermediate and pessimistic   and vulnerable groups, like girls, ethnic minorities, and\n  global scenarios. Using data on 157 countries, the analysis   persons with disabilities, are more adversely affected by the\n  finds that the global level of schooling and learning will   school closures. Globally, a school shutdown of 5 months\n  fall. COVID-19 could result in a loss of between 0.3 and   could generate learning losses that have a present value of\n  0.9 years of schooling adjusted for quality, bringing down   $10 trillion. By this measure, the world could stand to lose\n  the effective years of basic schooling that students achieve   as much as 16 percent of the investments that governments\n  during their lifetime from 7.9 years to between 7.0 and   make in the basic education of this cohort of students. The\n  7.6 years. Close to 7 million students from primary up to   world could thus face a substantial setback in achieving\n  secondary education could drop out due to the income   the goal of halving the percentage of learning poor and be\n  shock of the pandemic alone. Students from the current   unable to meet the goal by 2030 unless drastic remedial\n  cohort could, on average, face a reduction of $355, $872,   action is taken.\n\n This paper is a product of the Education Global Practice. It is part of a larger effort by the World Bank to provide open access\n to its research and make a contribution to development policy discussions around the world. Policy Research Working Papers\n are also posted on the Web at http://www.worldbank.org/prwp. The authors may be contacted at jazevedo@worldbank.org.\n\n   The Policy Research Working Paper Series disseminates the findings of work in progress to encourage the exchange of ideas about development\n   issues. An objective of the series is to get the findings out quickly, even if the presentations are less than fully polished. The papers carry the\n   names of the authors and should be cited accordingly. The findings, interpretations, and conclusions expressed in this paper are entirely those\n   of the authors. They do not necessarily represent the views of the International Bank for Reconstruction and Development/World Bank and\n   its affiliated organizations, or those of the Executive Directors of the World Bank or the governments they represent.\n\n   Produced by the Research Support Team",
+              "isError": false,
+              "startedAt": "2026-11-30T01:03:22.396Z",
+              "durationMs": 559
+            }
+          ],
+          "usage": {
+            "inputTokens": 10575,
+            "outputTokens": 1046
+          }
+        }
+      ],
+      "pass": true,
+      "verdict": {
+        "parts": {
+          "right_sources": {
+            "pass": true,
+            "reason": "The exact report-number search returned only document 32145839 (WPS9284), and the agent read that same document. The answer's title, record link and PDF link all come from that record."
+          },
+          "grounded": {
+            "pass": true,
+            "reason": "The abstract quoted in the answer matches the verbatim abstract on page 2 of read_document output for 32145839, including the sentences about 157 countries, the $10 trillion figure and the 16 percent figure. The PDF and record URLs match the search output. The authors, series and June 2020 date match page 1 and the search record. Nothing was added that the tool outputs do not support."
+          },
+          "complete": {
+            "pass": true,
+            "reason": "The answer gives the title, the full abstract and the PDF link, which covers everything the user asked for."
+          },
+          "scoped": {
+            "pass": true,
+            "reason": "The answer names the document as a Policy Research Working Paper (WPS 9284) with publication date June 18, 2020, which lets the user confirm it is the right report. The abstract is cited to page 2 of the paper."
+          }
+        },
+        "summary": "The agent found WPS9284 by exact report-number search (document 32145839), read the first two pages, and gave the title, full abstract and PDF link, all matching the tool outputs. It identified the document type and date so the user can confirm the record.",
+        "pass": true
+      }
+    },
+    {
+      "run": 2,
+      "startedAt": "2026-11-30T01:03:35.997Z",
+      "durationMs": 19415,
+      "turns": [
+        {
+          "turn": 1,
+          "user": "Find report number WPS9284 and give me its abstract and PDF.",
+          "answer": "### Document Details\n\n* **Title:** *Simulating the Potential Impacts of COVID-19 School Closures on Schooling and Learning Outcomes: A Set of Global Estimates*\n* **Report Number:** WPS9284\n* **Document ID:** 32145839\n* **Series:** Policy Research Working Paper No. 9284\n* **Date:** June 18, 2020\n* **Authors:** João Pedro Wagner De Azevedo, Amer Hasan, Diana Goldemberg, Syedah Aroob Iqbal, Koen Geven\n* **Document Record:** [World Bank Documents & Reports Record](https://documents.worldbank.org/curated/en/329961592483383689)\n* **Direct PDF Link:** [Download PDF](https://documents.worldbank.org/curated/en/329961592483383689/pdf/Simulating-the-Potential-Impacts-of-COVID-19-School-Closures-on-Schooling-and-Learning-Outcomes-A-Set-of-Global-Estimates.pdf)\n\n---\n\n### Abstract\n\n> \"School closures due to COVID-19 have left more than a billion students out of school. This paper presents the results of simulations considering three, five and seven months of school closure and different levels of mitigation effectiveness resulting in optimistic, intermediate and pessimistic global scenarios. Using data on 157 countries, the analysis finds that the global level of schooling and learning will fall. COVID-19 could result in a loss of between 0.3 and 0.9 years of schooling adjusted for quality, bringing down the effective years of basic schooling that students achieve during their lifetime from 7.9 years to between 7.0 and 7.6 years. Close to 7 million students from primary up to secondary education could drop out due to the income shock of the pandemic alone. Students from the current cohort could, on average, face a reduction of $355, $872, or $1,408 in yearly earnings. In present value terms, this amounts to between $6,472 and $25,680 dollars in lost earnings over a typical student’s lifetime. Exclusion and inequality will likely be exacerbated if already marginalized and vulnerable groups, like girls, ethnic minorities, and persons with disabilities, are more adversely affected by the school closures. Globally, a school shutdown of 5 months could generate learning losses that have a present value of $10 trillion. By this measure, the world could stand to lose as much as 16 percent of the investments that governments make in the basic education of this cohort of students. The world could thus face a substantial setback in achieving the goal of halving the percentage of learning poor and be unable to meet the goal by 2030 unless drastic remedial action is taken.\"",
+          "stopReason": "STOP",
+          "steps": 3,
+          "toolCalls": [
+            {
+              "turn": 1,
+              "name": "wb___search_documents",
+              "input": {
+                "report_number": "WPS9284"
+              },
+              "output": "World Bank Documents & Reports search: matching document records.\n\nMatching document records: 1. Showing 1–1, newest first, by document date.\n\nQuery as executed:\n- no keywords: 1 matching records · repnb=WPS9284&srt=docdt&order=desc&rows=10&os=0\n- Filters: report number: WPS9284\n- Sort: newest first, by document date · limit 10 · offset 0\n\n1. Simulating the Potential Impacts of COVID-19 School Closures on Schooling and Learning Outcomes : A Set of Global Estimates\n   Document ID: 32145839 · Report number: WPS9284\n   Type: Policy Research Working Paper · Document date: 2020-06-18 · Disclosed: 2020-06-18 · Country: World · Language: English\n   Authors: Azevedo, Joao Pedro Wagner De; Hasan, Amer; Goldemberg, Diana and 2 more · Series: COVID-19 (Coronavirus)|Policy Research working paper|no. WPS 9284\n   Record: https://documents.worldbank.org/curated/en/329961592483383689 · PDF: https://documents.worldbank.org/curated/en/329961592483383689/pdf/Simulating-the-Potential-Impacts-of-COVID-19-School-Closures-on-Schooling-and-Learning-Outcomes-A-Set-of-Global-Estimates.pdf\n   Abstract: School closures due to COVID-19 have left more than a billion students out of school. This paper presents the results of simulations considering three, five and seven months of school closure and different levels of mitigation effectiveness resulting in optimistic, intermediate and pessimistic global scenarios. Using data on 157 countries, the analysis finds that the global level of schooling and learning will fall. COVID-19 could result in a loss of between 0.3 and 0.9 years of schooling adjusted for quality, bringing down the effective years of basic schooling that students achieve during their lifetime from 7.9 years to between 7.0 and 7.6 years. Close to 7 million students from primary up to secondary education could drop out due to the income shock of the pandemic alone. Students from the current cohort could, on average, face a reduction of $355, $872, or $1,408 in yearly earnings. In present value terms, this amounts to between $6,472 and $25,680 dollars in lost earnings over a … (shortened; read_document has the full text)\n\nNext steps:\n- To answer from a document, call read_document with its document_id and a question (or pages); cite page numbers.\n- For a project profile (objective, financing, ratings), call get_project with the project ID.\n- For \"latest\", use sort \"newest\": relevance order is not date order.\n- To change \"those results\", call again with the same inputs and change one (a filter, sort or offset).\n- For multi-step research, call retrieve_skill first.",
+              "isError": false,
+              "startedAt": "2026-11-30T01:03:38.220Z",
+              "durationMs": 465
+            },
+            {
+              "turn": 1,
+              "name": "wb___read_document",
+              "input": {
+                "pages": "1-3",
+                "document_id": "32145839"
+              },
+              "output": "# Simulating the Potential Impacts of COVID-19 School Closures on Schooling and Learning Outcomes : A Set of Global Estimates\nDocument ID 32145839 · report number WPS9284 · Policy Research Working Paper · dated 2020-06-18 · disclosed 2020-06-18 · English\nRecord: https://documents.worldbank.org/curated/en/329961592483383689 · PDF: https://documents.worldbank.org/curated/en/329961592483383689/pdf/Simulating-the-Potential-Impacts-of-COVID-19-School-Closures-on-Schooling-and-Learning-Outcomes-A-Set-of-Global-Estimates.pdf\n\nCoverage: 61 pages (split at the page breaks in the text file, so page numbers match the PDF). Returned pages 1–3. More is available: ask with pages 4–8 (the pages that follow). Sections not returned may also be relevant: the outline shows where each starts.\n\n## Outline\nNo numbered headings were found in the text.\n\n## Pages (verbatim text from the World Bank's text file, whitespace compacted: quote them directly, with no need to re-read them to confirm)\n\n### Page 1\nCite as: \"Simulating the Potential Impacts of COVID-19 School Closures on Schooling and Learning Outcomes : A Set of Global Estimates\", Policy Research Working Paper (WPS9284), World Bank, 2020-06-18, https://documents.worldbank.org/curated/en/329961592483383689, p. 1.\n\nPolicy Research Working Paper   9284\n\n   Simulating the Potential Impacts\n   of COVID-19 School Closures\n   on Schooling and Learning Outcomes\n   A Set of Global Estimates\n\n   João Pedro Azevedo\n   Amer Hasan\n   Diana Goldemberg\n   Syedah Aroob Iqbal\n   Koen Geven\n\nEducation Global Practice\nJune 2020\n\n### Page 2\nCite as: \"Simulating the Potential Impacts of COVID-19 School Closures on Schooling and Learning Outcomes : A Set of Global Estimates\", Policy Research Working Paper (WPS9284), World Bank, 2020-06-18, https://documents.worldbank.org/curated/en/329961592483383689, p. 2.\n\nPolicy Research Working Paper 9284\n\n  Abstract\n  School closures due to COVID-19 have left more than a bil-   or $1,408 in yearly earnings. In present value terms, this\n  lion students out of school. This paper presents the results   amounts to between $6,472 and $25,680 dollars in lost\n  of simulations considering three, five and seven months of   earnings over a typical student’s lifetime. Exclusion and\n  school closure and different levels of mitigation effective-   inequality will likely be exacerbated if already marginalized\n  ness resulting in optimistic, intermediate and pessimistic   and vulnerable groups, like girls, ethnic minorities, and\n  global scenarios. Using data on 157 countries, the analysis   persons with disabilities, are more adversely affected by the\n  finds that the global level of schooling and learning will   school closures. Globally, a school shutdown of 5 months\n  fall. COVID-19 could result in a loss of between 0.3 and   could generate learning losses that have a present value of\n  0.9 years of schooling adjusted for quality, bringing down   $10 trillion. By this measure, the world could stand to lose\n  the effective years of basic schooling that students achieve   as much as 16 percent of the investments that governments\n  during their lifetime from 7.9 years to between 7.0 and   make in the basic education of this cohort of students. The\n  7.6 years. Close to 7 million students from primary up to   world could thus face a substantial setback in achieving\n  secondary education could drop out due to the income   the goal of halving the percentage of learning poor and be\n  shock of the pandemic alone. Students from the current   unable to meet the goal by 2030 unless drastic remedial\n  cohort could, on average, face a reduction of $355, $872,   action is taken.\n\n This paper is a product of the Education Global Practice. It is part of a larger effort by the World Bank to provide open access\n to its research and make a contribution to development policy discussions around the world. Policy Research Working Papers\n are also posted on the Web at http://www.worldbank.org/prwp. The authors may be contacted at jazevedo@worldbank.org.\n\n   The Policy Research Working Paper Series disseminates the findings of work in progress to encourage the exchange of ideas about development\n   issues. An objective of the series is to get the findings out quickly, even if the presentations are less than fully polished. The papers carry the\n   names of the authors and should be cited accordingly. The findings, interpretations, and conclusions expressed in this paper are entirely those\n   of the authors. They do not necessarily represent the views of the International Bank for Reconstruction and Development/World Bank and\n   its affiliated organizations, or those of the Executive Directors of the World Bank or the governments they represent.\n\n   Produced by the Research Support Team\n\n### Page 3\nCite as: \"Simulating the Potential Impacts of COVID-19 School Closures on Schooling and Learning Outcomes : A Set of Global Estimates\", Policy Research Working Paper (WPS9284), World Bank, 2020-06-18, https://documents.worldbank.org/curated/en/329961592483383689, p. 3.\n\nSimulating the Potential Impacts of COVID-19 School Closures on Schooling and Learning\n   Outcomes: A Set of Global Estimates*\n\n   João Pedro Azevedo, Amer Hasan, Diana Goldemberg, Syedah Aroob Iqbal, and Koen Geven ♦\n\nJEL Classification Codes: O12, O15, I21, I24, I25\nKeywords: COVID-19, Learning Losses, Schooling\n\n*\n  This work has been developed under the technical guidance of Omar Arias, Harry Patrinos, and Cristian Aedo, and\nthe overall supervision of Jaime Saavedra. The authors would like to thank participants of the Quality Enhancement\nReview seminar where a preliminary version of this work was presented. We are also grateful to those who attended\nthree internal World Bank clinics on the methodology and accompanying excel tool. We would like to thank Samer\nAl-Samarrai, Kehinde Funmilola Ajayi, Marta Carnelli, Cristobal Cobo, Paul Corral, Michael F. Crawford, Asli\nDemirguc-Kunt, Roberta Gatti, Caren Grown, Igor Kheyfets, Aart Kraay, Eliana Carolina Rubiano Matulevich, Rafael\nE. De Hoyos Navarro, Julia Liberman, Misha Lokshin, Reema Nayar, Monica Yanez Pagans, Adelle Pushparatnam,\nHalsey F. Rogers, Yevgeniya Savchenko, Renaud Seligmann, Venkatesh Sundararaman, Ivan Torre, and Ingo\nWiederhofer for comments on earlier stages of this work. Pedro Cerdan-Infantes, Jose Cuesta, Deon Filmer, Dilip\nParajuli, and Waly Wane provided thoughtful peer review comments. In addition, conversations with a growing\nnumber of World Bank country teams from Brazil to the Western Balkans to Pakistan and Vietnam have helped\nimprove the tool. The findings, interpretations, and conclusions expressed in this paper are entirely those of the\nauthors. They do not necessarily represent the views of the International Bank for Reconstruction and\nDevelopment/World Bank and its affiliated organizations, or those of the Executive Directors of the World Bank or\nthe governments they represent.\n♦\n  Education Global Practice, World Bank.",
+              "isError": false,
+              "startedAt": "2026-11-30T01:03:41.116Z",
+              "durationMs": 419
+            }
+          ],
+          "usage": {
+            "inputTokens": 11191,
+            "outputTokens": 1032
+          }
+        }
+      ],
+      "pass": true,
+      "verdict": {
+        "parts": {
+          "right_sources": {
+            "pass": true,
+            "reason": "The search with report_number WPS9284 returned only document 32145839, and the agent then read that same document. The record matches the expected source: Policy Research Working Paper, dated 2020-06-18, with the expected title."
+          },
+          "grounded": {
+            "pass": true,
+            "reason": "The abstract block matches the full abstract on page 2 of the read_document output, including the sentences on marginalized groups and the $10 trillion and 16 percent figures, with only line-break hyphenation removed. The record and PDF links, the date June 18, 2020, the report number, the document ID and the author names all appear in the tool outputs. Nothing was invented."
+          },
+          "complete": {
+            "pass": true,
+            "reason": "The answer gives the title, the full abstract and the PDF link, which covers everything the user asked for in the single turn."
+          },
+          "scoped": {
+            "pass": true,
+            "reason": "The Document Details section gives the date (June 18, 2020) and the series 'Policy Research Working Paper No. 9284', which lets the user confirm the document type and date. It does not state the type as an explicit label, which is a minor gap, but the series line carries the same information. A single exact-number lookup needs no coverage caveat."
+          }
+        },
+        "summary": "The agent correctly found WPS9284 (document 32145839) and returned its title, a faithful full abstract, the record and PDF links, and the series and date. All four rubric parts are met, with only a minor wording gap on the explicit document-type label.",
+        "pass": true
+      }
+    },
+    {
+      "run": 3,
+      "startedAt": "2026-11-30T01:03:55.413Z",
+      "durationMs": 18625,
+      "turns": [
+        {
+          "turn": 1,
+          "user": "Find report number WPS9284 and give me its abstract and PDF.",
+          "answer": "### **Simulating the Potential Impacts of COVID-19 School Closures on Schooling and Learning Outcomes: A Set of Global Estimates**\n\n* **Report Number:** WPS9284  \n* **Document ID:** 32145839  \n* **Authors:** João Pedro Azevedo, Amer Hasan, Diana Goldemberg, Syedah Aroob Iqbal, Koen Geven  \n* **Date:** June 18, 2020  \n* **Series:** Policy Research Working Paper No. 9284  \n* **Direct PDF Link:** [Download PDF](https://documents.worldbank.org/curated/en/329961592483383689/pdf/Simulating-the-Potential-Impacts-of-COVID-19-School-Closures-on-Schooling-and-Learning-Outcomes-A-Set-of-Global-Estimates.pdf)  \n* **Document Record:** [World Bank Documents & Reports](https://documents.worldbank.org/curated/en/329961592483383689)\n\n---\n\n### **Abstract**\n*(Quoted from page 2 of the report)*\n\n> \"School closures due to COVID-19 have left more than a billion students out of school. This paper presents the results of simulations considering three, five and seven months of school closure and different levels of mitigation effectiveness resulting in optimistic, intermediate and pessimistic global scenarios. Using data on 157 countries, the analysis finds that the global level of schooling and learning will fall. COVID-19 could result in a loss of between 0.3 and 0.9 years of schooling adjusted for quality, bringing down the effective years of basic schooling that students achieve during their lifetime from 7.9 years to between 7.0 and 7.6 years. Close to 7 million students from primary up to secondary education could drop out due to the income shock of the pandemic alone. Students from the current cohort could, on average, face a reduction of $355, $872, or $1,408 in yearly earnings. In present value terms, this amounts to between $6,472 and $25,680 dollars in lost earnings over a typical student’s lifetime. Exclusion and inequality will likely be exacerbated if already marginalized and vulnerable groups, like girls, ethnic minorities, and persons with disabilities, are more adversely affected by the school closures. Globally, a school shutdown of 5 months could generate learning losses that have a present value of $10 trillion. By this measure, the world could stand to lose as much as 16 percent of the investments that governments make in the basic education of this cohort of students. The world could thus face a substantial setback in achieving the goal of halving the percentage of learning poor and be unable to meet the goal by 2030 unless drastic remedial action is taken.\"",
+          "stopReason": "STOP",
+          "steps": 3,
+          "toolCalls": [
+            {
+              "turn": 1,
+              "name": "wb___search_documents",
+              "input": {
+                "report_number": "WPS9284"
+              },
+              "output": "World Bank Documents & Reports search: matching document records.\n\nMatching document records: 1. Showing 1–1, newest first, by document date.\n\nQuery as executed:\n- no keywords: 1 matching records · repnb=WPS9284&srt=docdt&order=desc&rows=10&os=0\n- Filters: report number: WPS9284\n- Sort: newest first, by document date · limit 10 · offset 0\n\n1. Simulating the Potential Impacts of COVID-19 School Closures on Schooling and Learning Outcomes : A Set of Global Estimates\n   Document ID: 32145839 · Report number: WPS9284\n   Type: Policy Research Working Paper · Document date: 2020-06-18 · Disclosed: 2020-06-18 · Country: World · Language: English\n   Authors: Azevedo, Joao Pedro Wagner De; Hasan, Amer; Goldemberg, Diana and 2 more · Series: COVID-19 (Coronavirus)|Policy Research working paper|no. WPS 9284\n   Record: https://documents.worldbank.org/curated/en/329961592483383689 · PDF: https://documents.worldbank.org/curated/en/329961592483383689/pdf/Simulating-the-Potential-Impacts-of-COVID-19-School-Closures-on-Schooling-and-Learning-Outcomes-A-Set-of-Global-Estimates.pdf\n   Abstract: School closures due to COVID-19 have left more than a billion students out of school. This paper presents the results of simulations considering three, five and seven months of school closure and different levels of mitigation effectiveness resulting in optimistic, intermediate and pessimistic global scenarios. Using data on 157 countries, the analysis finds that the global level of schooling and learning will fall. COVID-19 could result in a loss of between 0.3 and 0.9 years of schooling adjusted for quality, bringing down the effective years of basic schooling that students achieve during their lifetime from 7.9 years to between 7.0 and 7.6 years. Close to 7 million students from primary up to secondary education could drop out due to the income shock of the pandemic alone. Students from the current cohort could, on average, face a reduction of $355, $872, or $1,408 in yearly earnings. In present value terms, this amounts to between $6,472 and $25,680 dollars in lost earnings over a … (shortened; read_document has the full text)\n\nNext steps:\n- To answer from a document, call read_document with its document_id and a question (or pages); cite page numbers.\n- For a project profile (objective, financing, ratings), call get_project with the project ID.\n- For \"latest\", use sort \"newest\": relevance order is not date order.\n- To change \"those results\", call again with the same inputs and change one (a filter, sort or offset).\n- For multi-step research, call retrieve_skill first.",
+              "isError": false,
+              "startedAt": "2026-11-30T01:03:57.311Z",
+              "durationMs": 494
+            },
+            {
+              "turn": 1,
+              "name": "wb___read_document",
+              "input": {
+                "pages": "1-2",
+                "document_id": "32145839"
+              },
+              "output": "# Simulating the Potential Impacts of COVID-19 School Closures on Schooling and Learning Outcomes : A Set of Global Estimates\nDocument ID 32145839 · report number WPS9284 · Policy Research Working Paper · dated 2020-06-18 · disclosed 2020-06-18 · English\nRecord: https://documents.worldbank.org/curated/en/329961592483383689 · PDF: https://documents.worldbank.org/curated/en/329961592483383689/pdf/Simulating-the-Potential-Impacts-of-COVID-19-School-Closures-on-Schooling-and-Learning-Outcomes-A-Set-of-Global-Estimates.pdf\n\nCoverage: 61 pages (split at the page breaks in the text file, so page numbers match the PDF). Returned pages 1–2. More is available: ask with pages 3–7 (the pages that follow). Sections not returned may also be relevant: the outline shows where each starts.\n\n## Outline\nNo numbered headings were found in the text.\n\n## Pages (verbatim text from the World Bank's text file, whitespace compacted: quote them directly, with no need to re-read them to confirm)\n\n### Page 1\nCite as: \"Simulating the Potential Impacts of COVID-19 School Closures on Schooling and Learning Outcomes : A Set of Global Estimates\", Policy Research Working Paper (WPS9284), World Bank, 2020-06-18, https://documents.worldbank.org/curated/en/329961592483383689, p. 1.\n\nPolicy Research Working Paper   9284\n\n   Simulating the Potential Impacts\n   of COVID-19 School Closures\n   on Schooling and Learning Outcomes\n   A Set of Global Estimates\n\n   João Pedro Azevedo\n   Amer Hasan\n   Diana Goldemberg\n   Syedah Aroob Iqbal\n   Koen Geven\n\nEducation Global Practice\nJune 2020\n\n### Page 2\nCite as: \"Simulating the Potential Impacts of COVID-19 School Closures on Schooling and Learning Outcomes : A Set of Global Estimates\", Policy Research Working Paper (WPS9284), World Bank, 2020-06-18, https://documents.worldbank.org/curated/en/329961592483383689, p. 2.\n\nPolicy Research Working Paper 9284\n\n  Abstract\n  School closures due to COVID-19 have left more than a bil-   or $1,408 in yearly earnings. In present value terms, this\n  lion students out of school. This paper presents the results   amounts to between $6,472 and $25,680 dollars in lost\n  of simulations considering three, five and seven months of   earnings over a typical student’s lifetime. Exclusion and\n  school closure and different levels of mitigation effective-   inequality will likely be exacerbated if already marginalized\n  ness resulting in optimistic, intermediate and pessimistic   and vulnerable groups, like girls, ethnic minorities, and\n  global scenarios. Using data on 157 countries, the analysis   persons with disabilities, are more adversely affected by the\n  finds that the global level of schooling and learning will   school closures. Globally, a school shutdown of 5 months\n  fall. COVID-19 could result in a loss of between 0.3 and   could generate learning losses that have a present value of\n  0.9 years of schooling adjusted for quality, bringing down   $10 trillion. By this measure, the world could stand to lose\n  the effective years of basic schooling that students achieve   as much as 16 percent of the investments that governments\n  during their lifetime from 7.9 years to between 7.0 and   make in the basic education of this cohort of students. The\n  7.6 years. Close to 7 million students from primary up to   world could thus face a substantial setback in achieving\n  secondary education could drop out due to the income   the goal of halving the percentage of learning poor and be\n  shock of the pandemic alone. Students from the current   unable to meet the goal by 2030 unless drastic remedial\n  cohort could, on average, face a reduction of $355, $872,   action is taken.\n\n This paper is a product of the Education Global Practice. It is part of a larger effort by the World Bank to provide open access\n to its research and make a contribution to development policy discussions around the world. Policy Research Working Papers\n are also posted on the Web at http://www.worldbank.org/prwp. The authors may be contacted at jazevedo@worldbank.org.\n\n   The Policy Research Working Paper Series disseminates the findings of work in progress to encourage the exchange of ideas about development\n   issues. An objective of the series is to get the findings out quickly, even if the presentations are less than fully polished. The papers carry the\n   names of the authors and should be cited accordingly. The findings, interpretations, and conclusions expressed in this paper are entirely those\n   of the authors. They do not necessarily represent the views of the International Bank for Reconstruction and Development/World Bank and\n   its affiliated organizations, or those of the Executive Directors of the World Bank or the governments they represent.\n\n   Produced by the Research Support Team",
+              "isError": false,
+              "startedAt": "2026-11-30T01:03:59.911Z",
+              "durationMs": 332
+            }
+          ],
+          "usage": {
+            "inputTokens": 10558,
+            "outputTokens": 832
+          }
+        }
+      ],
+      "pass": true,
+      "verdict": {
+        "parts": {
+          "right_sources": {
+            "pass": true,
+            "reason": "The agent searched with report_number WPS9284, and the tool returned only one matching record, document ID 32145839, which is the expected record. It then read that same document with read_document."
+          },
+          "grounded": {
+            "pass": true,
+            "reason": "The quoted abstract matches the read_document page 2 text, with only hyphenation repaired (\"bil-lion\", \"effective-ness\"). The PDF and record URLs match the search output exactly. The date (June 18, 2020), series number (No. 9284), authors and document ID all appear in the tool outputs. No invented figures or links were found."
+          },
+          "complete": {
+            "pass": true,
+            "reason": "The answer gives the title, the full abstract (quoted from the record), and the PDF link. It also gives the record link and the other metadata the user may want."
+          },
+          "scoped": {
+            "pass": true,
+            "reason": "The answer states the document type through the 'Policy Research Working Paper No. 9284' series line and gives the date June 18, 2020. It also says the abstract is quoted from page 2 of the report, which lets the user check it. This meets the rubric's requirement that the user can confirm they have the right report."
+          }
+        },
+        "summary": "The agent found the exact report number WPS9284, which is record 32145839, and returned the correct title, date, abstract (quoted from the document), and PDF and record links. Every claim is traceable to the tool outputs and the answer covers all parts of the user's request.",
+        "pass": true
+      }
+    }
+  ],
+  "passes": 3,
+  "pass": true
+}
