@@ -742,8 +742,7 @@ full set, unless you ask.
    summarised in the PR: peak counted requests per 5 minutes per rule, and whether any of that run's
    requests were counted. Both rules move to **Block**, with thresholds adjusted only if those numbers
    show a need, and the reason stated. The template's comments about the COUNT week change with them.
-   *Changed 2026-11-29 (OPS-005): was at least 7 days after
-   MCP-114's deploy.*
+   *Changed 2026-11-29 (OPS-005): was at least 7 days after MCP-114's deploy.*
 2. Gateway rate limits are set to their final values, with the evidence from the gateway metrics.
 3. The `diagnostic` tool is removed; `tools/list` returns the five tools.
 4. `README.md` has the one-page guide from design §4.1 and the "unofficial, not affiliated" notice.
