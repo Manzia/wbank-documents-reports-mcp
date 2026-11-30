@@ -12,7 +12,7 @@
 
 ## 1. Summary
 
-- **23 tasks** (`MCP-100` … `MCP-180`) in waves 0–6: **16 local, 7 human. No cloud tasks.** This
+- **24 tasks** (`MCP-100` … `MCP-180`) in waves 0–6: **17 local, 7 human. No cloud tasks.** This
   project runs Claude Code sessions **on Roy's Mac only**: no cloud sessions, scheduled tasks, routines
   or remote agents (§2.1).
 - **One dispatcher, no manual assignment.** `scripts/dispatch/dispatch-local.sh` is run every 15
@@ -35,7 +35,7 @@
   the three web apps, reviewing evaluation results, sign-off, the least-privilege switch).
 - **Peak parallelism:** waves 1–3 overlap. The evaluation set (MCP-120) runs alongside the skeleton,
   and the search and reading tools (MCP-132, MCP-133) run in parallel. `local_capacity` is 2.
-- **Critical path:** 100 → 101 → 102 → 112 → 113 → 114 → 135 → 140 → 150 → 170 → 172.
+- **Critical path:** 100 → 101 → 102 → 112 → 113 → 114 → 135 → 140 → 150 → 160 → 170 → 172.
   The NS delegation (MCP-111) and the tool code (MCP-130…134) must be ready by the time their
   dependants reach the front.
 
@@ -722,15 +722,56 @@ onwards) and in `wbank-mcp-tasks.yaml`, and their place before MCP-170 in `depen
 
 ### 5.8 Fix tasks (added by MCP-150)
 
-None yet. Each fix task follows §5 and ends in a re-run of the affected cases (`--case`), which you
+Each fix task follows §5 and ends in a re-run of the affected cases (`--case`), which you
 run on your Mac and attach to the PR (sessions can't run evaluations), never the
 full set, unless you ask.
+
+| ID | Title | Runs | Depends on | Infra |
+|---|---|---|---|---|
+| MCP-160 | Projects API v3 | 💻 | 150 | no |
+
+#### MCP-160 — Projects API v3 (💻)
+
+Found in MCP-150: the server reads Projects API **v2** (`upstream/params.ts`), whose records are old copies.
+**v3**, which the query design names, has the current values. For example, P170132 has closing date
+2025-12-31 and US$31.7m in v2, but 2027-06-30 and US$41.7m in v3. Six of run 1's eight failing cases trace
+to this. MCP-102 checked the Projects API's behaviour on v2 only.
+
+**Owns:** `mcp-server/server/src/upstream/{params,normalise,search}.ts`,
+`mcp-server/server/src/tools/{get-project,search-projects}.ts`, the Projects lists in
+`mcp-server/server/src/vocabulary/`, their tests; record.
+
+**Acceptance:**
+1. The record checks, against live v3 as MCP-102 did for v2, every parameter, filter and sort the server
+   sends to the Projects API (`fl`, `rows`, `os`, `srt`, `order`, `fct`, `qterm`, `id`, each `_exact`
+   filter, dates), with counts. It names each behaviour that differs from v2 and says how the server
+   handles it. Known differences: `sector_exact=Health` gives v2 1,678 and v3 195;
+   `countrycode_exact=KE` gives v2 282 and v3 370.
+2. Every Projects call uses `https://search.worldbank.org/api/v3/projects`; no v2 call remains.
+3. Fields come from v3: closing date, status, commitments and cost; financiers (`financers`); ISR ratings
+   with their date (`isr_ratings`); results indicators (`indicators`); the project link. They replace
+   the v2 fields v3 lacks (`totalcommamt`, `fincrname`, `fincr_usd_amt`, `ibrdcommamt`,
+   `performance_*`, `overall_currentrating`, `statusdate`, `laststatusdate`, `url`, `projectid`).
+   Tests use recorded v3 responses.
+4. Amounts are labelled by what they are: World Bank commitment (IBRD, IDA) kept separate from
+   co-financing and trust-fund grants, and from total project cost. Two test cases:
+   - P176619 (Q3-02): US$200m IBRD, US$50m GCFF, US$50m AFD. Today it is shown as a "US$100 million"
+     grant commitment.
+   - P176374 (Q4-09): US$500m Bank financing plus a US$43m grant. Today it is shown as a "US$543 million"
+     commitment.
+5. The vocabulary snapshot's Projects lists (regions, statuses, years) come from v3 facets, and the
+   snapshot refresh after deploy still passes.
+6. The record shows a live check of `get_project` and `search_projects` for P170132, P169342, P161534,
+   P504400 and P508323, with their v3 closing dates and commitments (compare the table in the MCP-150
+   record).
+7. After the deploy, you re-run `--case Q3-02,Q3-04,Q3-09,Q4-01,Q4-02,Q4-03,Q4-05,Q4-07,Q4-09` and attach
+   the result to the PR.
 
 ### 5.9 Wave 6 — Harden, accept, launch (design §14 step 6)
 
 | ID | Title | Runs | Depends on | Infra |
 |---|---|---|---|---|
-| MCP-170 | Hardening | 💻 | 150 (and the fix tasks) | yes |
+| MCP-170 | Hardening | 💻 | 150, 160 (and the other fix tasks) | yes |
 | MCP-172 | Launch sample, acceptance and sign-off | 👤 (after deploy) | 170 | no |
 | MCP-180 | Least-privilege deploy role | 👤 | 172 | no |
 
