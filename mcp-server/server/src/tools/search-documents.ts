@@ -666,17 +666,16 @@ const byDate =
         return direction === 'asc' ? x.localeCompare(y) : y.localeCompare(x);
     };
 
-// WDS matches each word of an author name on its own, so "Al-Samarrai" also matched every "Al" (MCP-161, Q1-07).
-// A name as on the record ("Surname, First name") is sent as one phrase, and so is each hyphenated word. Live
-// 2026-11-30: authr=Al-Samarrai 1,137 records, 4 of the first 20 by him; "Al-Samarrai" 89, all by him.
+// WDS matches any word of an author name, so "Al-Samarrai" also matched every "Al" (MCP-161, Q1-07). A name as on
+// the record ("Surname, First name") is sent as one phrase. Otherwise a hyphenated surname is sent alone, as a
+// phrase: with its first name it would also match everyone of that first name. Live 2026-11-30: authr=Al-Samarrai
+// 1,137 records, 4 of the first 20 by him; Samer "Al-Samarrai" 118, with other Samers; "Al-Samarrai" 89, all by him.
 export const authorQuery = (author: string | undefined): string | undefined => {
     const name = author?.replace(/\s+/g, ' ').trim();
     if (!name || name.includes('"')) return name || undefined;
     if (name.includes(',')) return `"${name}"`;
-    return name
-        .split(' ')
-        .map((word) => (/\p{L}[-‐‑]\p{L}/u.test(word) ? `"${word}"` : word))
-        .join(' ');
+    const hyphenated = name.split(' ').filter((word) => /\p{L}[-‐‑]\p{L}/u.test(word));
+    return hyphenated.length ? hyphenated.map((word) => `"${word}"`).join(' ') : name;
 };
 
 const filterLines = (
@@ -878,7 +877,7 @@ export const runSearchDocuments = async (
         const author = authorQuery(input.author);
         if (author && author !== input.author?.replace(/\s+/g, ' ').trim()) {
             resolved.interpretedAs.push(
-                `Author '${input.author?.trim()}' was searched as ${author}: the API matches each word of an author name on its own, so a hyphenated name or "Surname, First name" is sent as a phrase.`,
+                `Author '${input.author?.trim()}' was searched as ${author}: the API matches any word of an author name, so a hyphenated surname or "Surname, First name" is sent as one phrase. For one person, give "Surname, First name" as on the record.`,
             );
         }
         const hasKeywords = keywords.qterms.some(Boolean);
@@ -978,7 +977,7 @@ export const searchDocuments = defineTool({
     name: 'search_documents',
     title: 'Search World Bank documents',
     description:
-        'Finds World Bank Documents & Reports records (reports, project documents, working papers) by keywords, project ID, country, region, document type, language, dates, author, report number, document ID or series. With project_id it lists that project\'s documents; group_by_stage groups them by stage. sort "newest" gives the latest by document date. facet counts matching records by country, type, language or year. Every result echoes the query it ran and how each term was interpreted: to refine, call again changing one input. Expand informal names yourself where you can. For multi-step research, call retrieve_skill first.',
+        'Finds World Bank Documents & Reports records (reports, project documents, working papers) by keywords, project ID, country, region, document type, language, dates, author, report number, document ID or series. With project_id it lists that project\'s documents; group_by_stage groups them by stage. sort "newest" gives the latest by document date. facet counts matching records by country, type, language or year. Every result echoes the query it ran (with its keyword_variants) and how each term was interpreted: to refine or page, call again changing one input and passing the same keyword_variants. Expand informal names yourself where you can. For multi-step research, call retrieve_skill first.',
     inputSchema,
     annotations: READ_ONLY_ANNOTATIONS,
     handler: (args, ctx) => runSearchDocuments(args, {}, ctx),

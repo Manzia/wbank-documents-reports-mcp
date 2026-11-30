@@ -476,9 +476,11 @@ describe('search_documents: search and term handling (MCP-161)', () => {
     it.each([
         ['Al-Samarrai', '"Al-Samarrai"'],
         ['Al-Samarrai, Samer', '"Al-Samarrai, Samer"'],
-        ['Samer  Al-Samarrai', 'Samer "Al-Samarrai"'],
+        ['Samer  Al-Samarrai', '"Al-Samarrai"'],
+        ['Jean-Pierre Dupont-Martin', '"Jean-Pierre" "Dupont-Martin"'],
         ['"Samer Al-Samarrai"', '"Samer Al-Samarrai"'],
         ['Patrinos', 'Patrinos'],
+        ['Harry Patrinos', 'Harry Patrinos'],
     ])('Q1-07: sends author %j as %j', async (author, sent) => {
         const { output, requests } = await run({ author }, [[() => true, () => records('A', 1, 1)]]);
         expect(requests[0].authr).toBe(sent);
@@ -487,7 +489,7 @@ describe('search_documents: search and term handling (MCP-161)', () => {
             expect(output).not.toContain('Interpreted as');
         } else {
             expect(output).toContain(
-                `Author '${author}' was searched as ${sent}: the API matches each word of an author name on its own, so a hyphenated name or "Surname, First name" is sent as a phrase.`,
+                `Author '${author}' was searched as ${sent}: the API matches any word of an author name, so a hyphenated surname or "Surname, First name" is sent as one phrase. For one person, give "Surname, First name" as on the record.`,
             );
         }
     });

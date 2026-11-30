@@ -399,7 +399,7 @@ export const searchProjects = defineTool({
     name: 'search_projects',
     title: 'Search World Bank projects',
     description:
-        'Finds World Bank projects (Projects & Operations) by keywords, country, region, status, sector, theme, approval dates and closing dates. Each project shows its ID, name, country, region, status, approval and closing dates, commitment (kept separate from total project cost), lending instrument, implementing agency and record link. Use it to build a set of comparable operations, or a portfolio scan (e.g. status Active, sort closing_soonest). Every result echoes the query it ran and how each term was interpreted: to refine, call again changing one input. For multi-step research, call retrieve_skill first.',
+        'Finds World Bank projects (Projects & Operations) by keywords, country, region, status, sector, theme, approval dates and closing dates. Each project shows its ID, name, country, region, status, approval and closing dates, commitment (kept separate from total project cost), lending instrument, implementing agency and record link. Use it to build a set of comparable operations, or a portfolio scan (e.g. status Active, sort closing_soonest). Every result echoes the query it ran (with its keyword_variants) and how each term was interpreted: to refine or page, call again changing one input and passing the same keyword_variants. For multi-step research, call retrieve_skill first.',
     inputSchema,
     annotations: READ_ONLY_ANNOTATIONS,
     handler: (args, ctx) => runSearchProjects(args, {}, ctx),
