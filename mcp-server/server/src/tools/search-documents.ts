@@ -1,7 +1,7 @@
 import type { CallToolResult, ServerContext } from '@modelcontextprotocol/server';
 import * as z from 'zod';
 import type { HaikuOptions } from '../haiku/client';
-import { reformulateQuery } from '../haiku/reformulate';
+import { MAX_QUERY_CHARS, MAX_VARIANTS, reformulateQuery, variantOf } from '../haiku/reformulate';
 import { isUpstreamError } from '../upstream/errors';
 import type { DocumentRecord, FacetValue, ProvenanceRecord } from '../upstream/normalise';
 import { DATE_CEILING, DATE_FLOOR, MAX_OFFSET, type ParamValue, type QueryParams } from '../upstream/params';
@@ -159,33 +159,84 @@ export const resolveInputs = async (requests: readonly TermRequest[], deps: Sear
 export interface Keywords {
     // One qterm per search to run; [undefined] for a search without keywords.
     qterms: (string | undefined)[];
-    method?: 'haiku' | 'keywords';
+    // The variants before free-text filter terms were added: what keyword_variants repeats.
+    variants?: string[];
+    // The first variant is the query as typed.
+    typed?: boolean;
+    method?: 'haiku' | 'keywords' | 'given';
     note?: string;
 }
+
+// keyword_variants: the variants a result lists, passed back to repeat that search exactly (MCP-161: Haiku's
+// variants differ between calls, so "the next ten" was another search). Nothing is stored on the server.
+export const KEYWORD_VARIANTS_INPUT = z
+    .array(z.string().max(MAX_QUERY_CHARS))
+    .max(MAX_VARIANTS)
+    .optional()
+    .describe(
+        'To repeat a search exactly (next page, another filter or sort): the keyword_variants its result lists. The query is then not reformulated.',
+    );
 
 export const keywordSearches = async (
     query: string | undefined,
     freeText: readonly string[],
     deps: SearchDeps,
-    reformulate = true,
+    options: { reformulate?: boolean; given?: readonly string[] } = {},
 ): Promise<Keywords> => {
     const extra = freeText.map((t) => (/\s/.test(t) ? `"${t.replace(/"/g, '')}"` : t)).join(' ');
     const withExtra = (qterm: string) => [qterm, extra].filter(Boolean).join(' ');
+    const typed = query?.trim() ? variantOf(query, MAX_QUERY_CHARS) : undefined;
+    const given = (options.given ?? []).map((v) => variantOf(v, MAX_QUERY_CHARS)).filter((v): v is string => !!v);
+    if (given.length) {
+        // The query as typed stays one of them; the given variants are run as they are.
+        const variants: string[] = [];
+        for (const v of [typed, ...given]) {
+            if (v && variants.length < MAX_VARIANTS && !variants.some((x) => x.toLowerCase() === v.toLowerCase())) {
+                variants.push(v);
+            }
+        }
+        return {
+            qterms: variants.map(withExtra),
+            variants,
+            typed: Boolean(typed),
+            method: 'given',
+            note: `Ran the keyword_variants given${typed ? ', with the query as typed first' : ''}; no new variants were made.`,
+        };
+    }
     if (!query?.trim()) return { qterms: [extra || undefined] };
-    if (!reformulate) return { qterms: [withExtra(query.trim())] };
+    if (options.reformulate === false) return { qterms: [withExtra(query.trim())], typed: true };
     const reformulation = await reformulateQuery(query, deps.haiku);
     const variants = reformulation.variants.length ? reformulation.variants : [query.trim()];
+    const others = variants.length - 1;
     const note =
         reformulation.method === 'haiku'
-            ? `The query was run as ${variants.length} keyword variant${variants.length > 1 ? 's' : ''}; results are merged and duplicates removed.`
+            ? `The query was run as typed${others ? ` and as ${others} other keyword variant${others > 1 ? 's' : ''} (made automatically); results are merged and duplicates removed` : ''}.`
             : 'Automatic keyword variants were unavailable; the query was run as typed and as its keywords.';
-    return { qterms: variants.map(withExtra), method: reformulation.method, note };
+    return { qterms: variants.map(withExtra), variants, typed: true, method: reformulation.method, note };
 };
+
+export const nextPageLine = (limit: number, nextOffset: number, keywords: Keywords, noun: string): string =>
+    `- For the next ${limit} ${noun}, call again with the same inputs${keywords.variants?.length ? ', keyword_variants as listed above,' : ''} and offset ${nextOffset}.`;
+
+// One search in "Query as executed".
+export const echoLine = (run: Run<unknown>, noun: string): string => {
+    const label = run.qterm ? `keywords ${run.qterm}` : 'no keywords';
+    const broadened = run.broadens ? ` (${run.broadens} matched nothing, so it also ran without quotes)` : '';
+    return `${label}${broadened}: ${number(run.result.total)} ${noun} · ${sentQuery(run.result.query.params)}`;
+};
+
+// The line that lets the client repeat the same keyword searches.
+export const repeatLine = (keywords: Keywords): string | undefined =>
+    keywords.variants?.length
+        ? `To repeat these keyword searches exactly (next page, another filter or sort), pass keyword_variants: ${JSON.stringify(keywords.variants)}`
+        : undefined;
 
 // --- Searching and merging ---------------------------------------------------------------------------------
 
 export interface Run<R> {
     qterm?: string;
+    // Set on a search that broadens a quoted variant which matched nothing: that variant's qterm.
+    broadens?: string;
     result: SearchResult<R>;
 }
 
@@ -194,7 +245,42 @@ export interface Merged<R> {
     // The page asked for: records offset to offset + limit of the merged list.
     records: R[];
     more: boolean;
+    // Several runs: how many records each run was asked for, how many came back in all, and how many were left
+    // after removing duplicates.
+    depth?: number;
+    fetched?: number;
+    unique?: number;
 }
+
+// A quoted variant that matches nothing is also run without its quotes (MCP-161, Q4-11).
+export const unquoted = (qterm: string | undefined): string | undefined => {
+    if (!qterm?.includes('"')) return undefined;
+    const plain = qterm.replace(/"/g, ' ').replace(/\s+/g, ' ').trim();
+    return plain || undefined;
+};
+
+// Runs each qterm, then once more without quotes each quoted one that matched nothing. `request` gets the index
+// of the variant a search stands for.
+export const runVariants = async <R>(
+    qterms: (string | undefined)[],
+    request: (qterm: string | undefined, index: number) => Promise<SearchResult<R>>,
+): Promise<Run<R>[]> => {
+    const runs: Run<R>[] = await Promise.all(
+        qterms.map(async (qterm, i) => ({ qterm, result: await request(qterm, i) })),
+    );
+    const ran = new Set(qterms.map((q) => q?.toLowerCase()));
+    const broader: { qterm: string; broadens: string; index: number }[] = [];
+    runs.forEach((run, index) => {
+        const plain = run.result.total === 0 ? unquoted(run.qterm) : undefined;
+        if (!plain || ran.has(plain.toLowerCase())) return;
+        ran.add(plain.toLowerCase());
+        broader.push({ qterm: plain, broadens: run.qterm as string, index });
+    });
+    const more = await Promise.all(
+        broader.map(async (b) => ({ qterm: b.qterm, broadens: b.broadens, result: await request(b.qterm, b.index) })),
+    );
+    return [...runs, ...more];
+};
 
 export type Order<R> = 'rank' | ((a: R, b: R) => number);
 
@@ -230,12 +316,10 @@ export const searchMerged = async <R extends ProvenanceRecord>(
 ): Promise<Merged<R>> => {
     const { offset, limit, order } = page;
     if (qterms.length === 1) {
-        const result = await search({ ...base, qterm: qterms[0], rows: limit, os: offset });
-        return {
-            runs: [{ qterm: qterms[0], result }],
-            records: result.records,
-            more: offset + result.records.length < result.total,
-        };
+        // One search, paged upstream; its unquoted form takes over when it matched nothing.
+        const runs = await runVariants(qterms, (qterm) => search({ ...base, qterm, rows: limit, os: offset }));
+        const shown = runs[runs.length - 1].result;
+        return { runs, records: shown.records, more: offset + shown.records.length < shown.total };
     }
     const depth = offset + limit;
     if (depth > MAX_MERGED_DEPTH) {
@@ -243,20 +327,53 @@ export const searchMerged = async <R extends ProvenanceRecord>(
             `results merged from several keyword variants can be paged to record ${MAX_MERGED_DEPTH}; offset + limit is ${depth}. Narrow the search with filters or a date range, or sort by newest.`,
         );
     }
-    // Only the first search asks for facets: counts from several variants can't be added up.
-    const runs = await Promise.all(
-        qterms.map(async (qterm, i) => {
-            const params: Record<string, ParamValue> = { ...base, qterm, rows: depth, os: 0 };
-            if (i > 0) delete params.fct;
-            return { qterm, result: await search(params) };
-        }),
-    );
+    // Only the first variant asks for facets: counts from several variants can't be added up.
+    const runs = await runVariants(qterms, (qterm, i) => {
+        const params: Record<string, ParamValue> = { ...base, qterm, rows: depth, os: 0 };
+        if (i > 0) delete params.fct;
+        return search(params);
+    });
     const merged = mergeRuns(runs, order);
     return {
         runs,
         records: merged.slice(offset, depth),
         more: merged.length > depth || runs.some((run) => run.result.total > run.result.records.length),
+        depth,
+        fetched: runs.reduce((n, run) => n + run.result.records.length, 0),
+        unique: merged.length,
     };
+};
+
+// The facets of the first variant, or of its unquoted form when it matched nothing.
+export const facetRun = <R>(runs: Run<R>[]): Run<R> =>
+    (runs[0].result.total === 0 && runs.find((run) => run.broadens === runs[0].qterm)) || runs[0];
+
+const variantLabel = (run: Run<unknown>, index: number, keywords: Keywords): string => {
+    const words = run.qterm ?? 'no keywords';
+    if (run.broadens) return `${words} (${run.broadens} without quotes, because it matched nothing)`;
+    return index === 0 && keywords.typed ? `${words} (the query as typed)` : words;
+};
+
+// The count line (MCP-161, Q1-09): each search's own total, never a cap read as a total, and what was merged.
+export const countLine = (
+    merged: Merged<unknown>,
+    keywords: Keywords,
+    noun: string,
+    how: { order: string; suffix?: string },
+): string => {
+    const { runs } = merged;
+    const suffix = how.suffix ?? '';
+    if (runs.length === 1) return `Matching ${noun}: ${number(runs[0].result.total)}${suffix}.`;
+    if (merged.depth === undefined) {
+        // One variant, broadened: its records come from the unquoted search.
+        const shown = runs[runs.length - 1];
+        return `Matching ${noun}: ${number(runs[0].result.total)} for ${runs[0].qterm}, so the same words without quotes were searched too: ${number(shown.result.total)}${suffix}. The records below are from that search.`;
+    }
+    const totals = runs.map((run, i) => `${number(run.result.total)} for ${variantLabel(run, i, keywords)}`);
+    return [
+        `Matching ${noun}, per keyword search${suffix} (separate searches that overlap, so their totals can't be added): ${totals.join('; ')}.`,
+        `Merged: the first ${number(merged.depth)} of each search, ${how.order}; ${number(merged.fetched ?? 0)} fetched, ${number(merged.unique ?? 0)} after removing duplicates.`,
+    ].join('\n');
 };
 
 // --- Rendering ---------------------------------------------------------------------------------------------
@@ -509,7 +626,11 @@ const inputSchema = z.object({
     language: z.string().max(100).optional().describe('e.g. "French".'),
     date_from: DATE_INPUT.optional(),
     date_to: DATE_INPUT.optional(),
-    author: z.string().max(200).optional().describe('Surname or full name, as on the record.'),
+    author: z
+        .string()
+        .max(200)
+        .optional()
+        .describe('Surname, or "Surname, First name" as on the record, e.g. "Al-Samarrai, Samer".'),
     report_number: z.string().max(100).optional().describe('e.g. "ICR00185".'),
     document_id: z
         .string()
@@ -517,6 +638,7 @@ const inputSchema = z.object({
         .optional()
         .describe('e.g. "40079232".'),
     collection: z.string().max(200).optional().describe('Series, e.g. "Policy Research working paper".'),
+    keyword_variants: KEYWORD_VARIANTS_INPUT,
     sort: z
         .enum(['relevance', 'newest', 'oldest'])
         .optional()
@@ -544,6 +666,19 @@ const byDate =
         return direction === 'asc' ? x.localeCompare(y) : y.localeCompare(x);
     };
 
+// WDS matches each word of an author name on its own, so "Al-Samarrai" also matched every "Al" (MCP-161, Q1-07).
+// A name as on the record ("Surname, First name") is sent as one phrase, and so is each hyphenated word. Live
+// 2026-11-30: authr=Al-Samarrai 1,137 records, 4 of the first 20 by him; "Al-Samarrai" 89, all by him.
+export const authorQuery = (author: string | undefined): string | undefined => {
+    const name = author?.replace(/\s+/g, ' ').trim();
+    if (!name || name.includes('"')) return name || undefined;
+    if (name.includes(',')) return `"${name}"`;
+    return name
+        .split(' ')
+        .map((word) => (/\p{L}[-‐‑]\p{L}/u.test(word) ? `"${word}"` : word))
+        .join(' ');
+};
+
 const filterLines = (
     input: SearchDocumentsInput,
     filters: Record<string, string[]>,
@@ -556,7 +691,7 @@ const filterLines = (
         filters.docty_exact && `document type: ${filters.docty_exact.join(' or ')}`,
         filters.lang_exact && `language: ${filters.lang_exact.join(' or ')}`,
         (window.from || window.to) && `document date ${window.from ?? DATE_FLOOR} to ${window.to ?? DATE_CEILING}`,
-        input.author && `author: ${input.author}`,
+        input.author?.trim() && `author: ${authorQuery(input.author)}`,
         input.report_number && `report number: ${input.report_number}`,
         input.document_id && `document ID: ${input.document_id}`,
         input.collection && `series: ${input.collection}`,
@@ -570,11 +705,10 @@ const queryEcho = (
     page: { offset: number; limit: number },
 ): string[] => {
     const lines = ['Query as executed:'];
-    for (const run of runs) {
-        const label = run.qterm ? `keywords ${run.qterm}` : 'no keywords';
-        lines.push(`- ${label}: ${number(run.result.total)} matching records · ${sentQuery(run.result.query.params)}`);
-    }
+    for (const run of runs) lines.push(`- ${echoLine(run, 'matching records')}`);
     if (keywords.note) lines.push(`- ${keywords.note}`);
+    const repeat = repeatLine(keywords);
+    if (repeat) lines.push(`- ${repeat}`);
     lines.push(`- Filters: ${filters.length ? filters.join('; ') : 'none'}`);
     lines.push(`- Sort: ${sortLabel} · limit ${page.limit} · offset ${page.offset}`);
     return lines;
@@ -737,7 +871,16 @@ export const runSearchDocuments = async (
             ],
             deps,
         );
-        const keywords = await keywordSearches(input.query, resolved.freeText, deps, !input.group_by_stage);
+        const keywords = await keywordSearches(input.query, resolved.freeText, deps, {
+            reformulate: !input.group_by_stage,
+            given: input.group_by_stage ? undefined : input.keyword_variants,
+        });
+        const author = authorQuery(input.author);
+        if (author && author !== input.author?.replace(/\s+/g, ' ').trim()) {
+            resolved.interpretedAs.push(
+                `Author '${input.author?.trim()}' was searched as ${author}: the API matches each word of an author name on its own, so a hyphenated name or "Surname, First name" is sent as a phrase.`,
+            );
+        }
         const hasKeywords = keywords.qterms.some(Boolean);
         const sort = input.sort ?? (hasKeywords ? 'relevance' : 'newest');
         const offset = input.offset ?? 0;
@@ -749,7 +892,7 @@ export const runSearchDocuments = async (
             ...resolved.filters,
             strdate: window.from,
             enddate: window.to,
-            authr: input.author?.trim(),
+            authr: author,
             repnb: input.report_number?.trim(),
             id: input.document_id,
             colti: input.collection?.trim(),
@@ -775,7 +918,6 @@ export const runSearchDocuments = async (
         ]);
 
         const several = merged.runs.length > 1;
-        const totals = merged.runs.map((run) => run.result.total);
         const sortLabel =
             sort === 'relevance'
                 ? 'relevance (not date order)'
@@ -784,41 +926,38 @@ export const runSearchDocuments = async (
         const sections = [
             'World Bank Documents & Reports search: matching document records.',
             [
-                several
-                    ? `Matching document records: up to ${number(Math.max(...totals))} per keyword variant (${totals.map(number).join(', ')}); a record matching several variants is listed once.`
-                    : `Matching document records: ${number(totals[0])}.`,
+                countLine(merged as Merged<unknown>, keywords, 'document records', {
+                    order: sort === 'relevance' ? 'taken in turn by each search’s relevance rank' : sortLabel,
+                }),
                 merged.records.length
                     ? `Showing ${offset + 1}–${shownTo}, ${sortLabel}.`
                     : `No records at offset ${offset}.`,
-            ].join(' '),
+            ].join(several && merged.depth !== undefined ? '\n' : ' '),
             queryEcho(merged.runs as Run<unknown>[], keywords, filters, sortLabel, { offset, limit }).join('\n'),
         ];
         if (resolved.interpretedAs.length) {
             sections.push(['Interpreted as:', ...resolved.interpretedAs.map((s) => `- ${s}`)].join('\n'));
         }
+        const counted = facetRun(merged.runs);
+        const facetOf = several ? ` for one keyword search only (${counted.qterm})` : '';
         if (input.facet && input.facet !== 'year') {
             const facetName = FACETS[input.facet];
             const note = [
-                several ? ` for the first keyword variant (${merged.runs[0].qterm})` : '',
+                facetOf,
                 input.facet === 'country' ? '; a record listing several countries counts toward each' : '',
             ].join('');
-            sections.push(facetSection(input.facet, merged.runs[0].result.facets[facetName] ?? [], note));
+            sections.push(facetSection(input.facet, counted.result.facets[facetName] ?? [], note));
         }
         if (years) {
             const note = several
-                ? ` for the first keyword variant (${merged.runs[0].qterm}), by document date`
+                ? ` for one keyword search only (${merged.runs[0].qterm}), by document date`
                 : ', by document date';
             sections.push(facetSection('year', years, note));
         }
 
         const nextOffset = offset + merged.records.length;
         const steps = [...NEXT_STEPS];
-        if (merged.more)
-            steps.splice(
-                1,
-                0,
-                `- For the next ${limit} records, call again with the same inputs and offset ${nextOffset}.`,
-            );
+        if (merged.more) steps.splice(1, 0, nextPageLine(limit, nextOffset, keywords, 'records'));
         const footer = steps.join('\n');
         const items = merged.records.map((record, i) => renderDocument(record, offset + i + 1, true));
         if (!items.length) items.push('No records matched. Try fewer filters, other keywords, or a wider date range.');

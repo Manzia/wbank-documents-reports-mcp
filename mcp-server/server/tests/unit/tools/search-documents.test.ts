@@ -56,6 +56,7 @@ describe('search_documents: the Q1 query shapes (expected-queries doc)', () => {
         scriptHaiku({ variants: ['"digital learning"', '"education technology" EdTech'] });
         const { ctx, notify } = progressContext();
         const { upstream, recorder } = routed([
+            [(p) => p.qterm === 'digital learning in Uganda since 2020', () => json({ total: 0, documents: {} })],
             [(p) => p.qterm === '"digital learning"', 'wds-uganda-digital-learning'],
             [(p) => p.qterm === '"education technology" EdTech', 'wds-uganda-edtech'],
         ]);
@@ -66,19 +67,34 @@ describe('search_documents: the Q1 query shapes (expected-queries doc)', () => {
         );
         const output = text(result);
         expect(result.isError).toBeUndefined();
-        expect(recorder.requests.map((p) => without(p, 'qterm'))).toEqual([
-            { count_exact: 'Uganda', strdate: '2020-01-01', enddate: '2099-12-31', rows: '10', os: '0' },
-            { count_exact: 'Uganda', strdate: '2020-01-01', enddate: '2099-12-31', rows: '10', os: '0' },
+        expect(recorder.unmatched).toEqual([]);
+        expect(recorder.requests.map((p) => p.qterm)).toEqual([
+            'digital learning in Uganda since 2020',
+            '"digital learning"',
+            '"education technology" EdTech',
         ]);
+        for (const params of recorder.requests) {
+            expect(without(params, 'qterm')).toEqual({
+                count_exact: 'Uganda',
+                strdate: '2020-01-01',
+                enddate: '2099-12-31',
+                rows: '10',
+                os: '0',
+            });
+        }
         expect(listed(output)).toEqual([
             expect.stringContaining('Enhancing Uganda’s E-Learning System'),
             expect.stringContaining('The EdTech Readiness Index'),
         ]);
-        expect(output).toContain('Matching document records: up to 1 per keyword variant (1, 1)');
+        expect(output).toContain(
+            "Matching document records, per keyword search (separate searches that overlap, so their totals can't be added): 0 for digital learning in Uganda since 2020 (the query as typed); 1 for \"digital learning\"; 1 for \"education technology\" EdTech.\nMerged: the first 10 of each search, taken in turn by each search’s relevance rank; 2 fetched, 2 after removing duplicates.\nShowing 1–2, relevance (not date order).",
+        );
         expect(output).toContain(
             '- keywords "digital learning": 1 matching records · count_exact=Uganda&strdate=2020-01-01&qterm="digital learning"&rows=10&os=0&enddate=2099-12-31',
         );
-        expect(output).toContain('The query was run as 2 keyword variants; results are merged and duplicates removed.');
+        expect(output).toContain(
+            'The query was run as typed and as 2 other keyword variants (made automatically); results are merged and duplicates removed.',
+        );
         expect(output).toContain("Interpreted as:\n- 'Uganda' matched the country Uganda.");
         expect(output).toContain('Filters: country: Uganda; document date 2020-01-01 to 2099-12-31');
         expect(output).toContain('Sort: relevance (not date order) · limit 10 · offset 0');
@@ -88,7 +104,7 @@ describe('search_documents: the Q1 query shapes (expected-queries doc)', () => {
         expect(output).toContain('call retrieve_skill first');
         expect(notify).toHaveBeenCalledWith({
             method: 'notifications/progress',
-            params: { progressToken: 'p1', progress: 0, message: 'searching 2 keyword variants' },
+            params: { progressToken: 'p1', progress: 0, message: 'searching 3 keyword variants' },
         });
     });
 
@@ -140,6 +156,7 @@ describe('search_documents: the Q1 query shapes (expected-queries doc)', () => {
         const { output, requests } = await run(
             { query: 'teacher training', countries: ['Morocco', 'Tunisia'], language: 'french' },
             [
+                [(p) => p.qterm === 'teacher training', () => json({ total: 0, documents: {} })],
                 [(p) => p.qterm === '"teacher training"', 'wds-french-teacher-training'],
                 [(p) => p.qterm === '"formation des enseignants"', 'wds-french-formation-enseignants'],
             ],
@@ -218,9 +235,13 @@ describe('search_documents: the Q1 query shapes (expected-queries doc)', () => {
             { query: 'education finance', author: 'Patrinos', collection: 'Policy Research working paper' },
             [[(p) => p.authr === 'Patrinos', 'wds-author-education-finance']],
         );
-        expect(requests).toHaveLength(2);
+        expect(requests.map((p) => p.qterm)).toEqual([
+            'education finance',
+            '"education finance"',
+            '"education financing"',
+        ]);
         expect(requests[0]).toMatchObject({ authr: 'Patrinos', colti: 'Policy Research working paper' });
-        // Both variants returned the same records: each is listed once.
+        // All variants returned the same records: each is listed once.
         expect(listed(output)).toHaveLength(4);
         expect(output).toContain('Series: Policy Research working paper ; no. WPS 5185');
         expect(output).toContain('Filters: author: Patrinos; series: Policy Research working paper');
@@ -235,7 +256,7 @@ describe('search_documents: the Q1 query shapes (expected-queries doc)', () => {
         expect(requests[0].fct).toBe('count_exact');
         expect(requests[1].fct).toBeUndefined();
         expect(output).toContain(
-            'Facet "country": counts of matching document records for the first keyword variant (school connectivity); a record listing several countries counts toward each.',
+            'Facet "country": counts of matching document records for one keyword search only (school connectivity); a record listing several countries counts toward each.',
         );
         expect(output).toContain('- World: 430\n- India: 233\n- Viet Nam: 152');
     });
@@ -255,7 +276,7 @@ describe('search_documents: the Q1 query shapes (expected-queries doc)', () => {
         }
         expect(listed(output)).toHaveLength(10);
         expect(output).toContain('Showing 11–20');
-        expect(output).toContain('call again with the same inputs and offset 20');
+        expect(output).toContain('call again with the same inputs, keyword_variants as listed above, and offset 20');
         expect(output).toMatch(/^1[1-9]\. |^20\. /m);
     });
 });

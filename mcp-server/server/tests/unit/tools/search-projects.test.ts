@@ -78,7 +78,10 @@ describe('search_projects: the Q3 and Q4 query shapes', () => {
         );
         expect(output).toContain('closing date 2025-11-24 to any (filtered by this server)');
         expect(output).toContain("'active' matched the status Active.");
-        expect(output).toContain('Matching projects: up to 6 per keyword variant (6, 6)');
+        // The query as typed is also the first variant, so two searches run.
+        expect(output).toContain(
+            "Matching projects, per keyword search before the closing-date filter (separate searches that overlap, so their totals can't be added): 6 for agriculture (the query as typed); 6 for \"agricultural development\".\nMerged: the first 300 of each search, newest approval first; 12 fetched, 6 after removing duplicates. 6 of them are in the closing-date window.\nShowing 1–6, soonest closing date first (projects without one last).",
+        );
         expect(output).toContain('never add them up or call one the other');
         expect(output).toContain('call get_project with its project ID');
         expect(notify).toHaveBeenCalledTimes(1);
@@ -89,7 +92,7 @@ describe('search_projects: the Q3 and Q4 query shapes', () => {
         const { output, requests } = await run({ query: 'rural water', region: 'south asia', status: 'Active' }, [
             [(p) => p.regionname_exact === 'South Asia', 'projects-south-asia-rural-water'],
         ]);
-        expect(requests).toHaveLength(2);
+        expect(requests.map((p) => p.qterm)).toEqual(['rural water', '"rural water"', '"rural water supply" sanitation']);
         for (const params of requests) {
             expect(params).toMatchObject({
                 regionname_exact: 'South Asia',
@@ -120,7 +123,9 @@ describe('search_projects: the Q3 and Q4 query shapes', () => {
         expect(output).toContain('Filters: country: Peru or Bolivia or Ecuador or Colombia');
         expect(ids(output)).toHaveLength(10);
         expect(output).toContain('Matching projects: 17.');
-        expect(output).toContain('For the next 10 projects, call again with the same inputs and offset 10.');
+        expect(output).toContain(
+            'For the next 10 projects, call again with the same inputs, keyword_variants as listed above, and offset 10.',
+        );
         // P504400 (Q3-04): v2 showed US$0.3 million.
         expect(output).toContain(
             '1. Ecuador Guayas: Resilient Rural Roads (P504400)\n   Country: Ecuador · Region: Latin America and Caribbean · Status: Active\n   Approved: 2024-09-13 · Closing: 2029-12-31\n   World Bank commitment: US$100 million (IBRD)\n',
@@ -185,6 +190,7 @@ describe('search_projects: the Q3 and Q4 query shapes', () => {
     it('merges variants by approval date when sorting by it', async () => {
         scriptHaiku({ variants: ['"rural water"', 'sanitation'] });
         const { output } = await run({ query: 'rural water', sort: 'approval_newest' }, [
+            [(p) => p.qterm === 'rural water', () => json({ total: 0, projects: {} })],
             [(p) => p.qterm === '"rural water"', 'projects-south-asia-rural-water'],
             [(p) => p.qterm === 'sanitation', 'projects-andean-rural-roads'],
         ]);
