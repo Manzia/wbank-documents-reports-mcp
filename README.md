@@ -16,9 +16,9 @@ https://worldbank-mcp.manzia.com/mcp
 
 | App | Steps |
 |---|---|
-| **Claude** (web, desktop: Chat and Cowork) | Customize → Plugins → Add → **Add custom connector** → enter a name (e.g. "World Bank documents") and the URL → Continue. No sign-in. |
+| **Claude** (web, desktop) | Plugins → Add → **Add custom connector** → enter a name (e.g. "World Bank documents") and the URL → Continue. No sign-in. |
 | **ChatGPT** (web) | Plugins → Add → **Add custom MCP server** → enter the URL → choose **No authentication**. |
-| **Gemini** (web) | Connectors → **+ Custom** → enter the URL as the MCP Server URL → Next → Connect. |
+| **Gemini** (web) | More → Customize → Connectors → Custom → **Add the URL** → Connect. No sign-in. |
 | **Other clients** (Claude Code, Gemini CLI, …) | Add the same URL as a remote MCP server over Streamable HTTP, e.g. `claude mcp add --transport http worldbank https://worldbank-mcp.manzia.com/mcp`. |
 
 Once added, five tools appear (some apps prefix them with `wb___`). All are read-only: they never
